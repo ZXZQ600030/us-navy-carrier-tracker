@@ -1,0 +1,77 @@
+name: carrier-archive
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "collect（采集）/ approve（审核）/ rollback（回退）"
+        type: choice
+        choices: [collect, approve, rollback]
+        default: collect
+        required: true
+      review_digest:
+        description: "approve 模式使用的完整候选指纹"
+        type: string
+      rollback_sha:
+        description: "rollback 模式使用的完整 Git 提交 SHA"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'carrier-tracker-dashboard')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      ARCHIVE_MODE: ${{ inputs.mode || 'collect' }}
+      REVIEW_DIGEST: ${{ inputs.review_digest || '' }}
+      ROLLBACK_SHA: ${{ inputs.rollback_sha || '' }}
+      REVIEWER: ${{ github.triggering_actor }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test and validate
+        run: |
+          node --test
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/archive_ops.py validate
+
+      - name: Prepare archive artifacts
+        id: prepare
+        run: |
+          output=$(mktemp -d "$RUNNER_TEMP/carrier-archive.XXXXXX")
+          echo "output=$output" >> "$GITHUB_OUTPUT"
+          python3 scripts/archive_ops.py "$ARCHIVE_MODE" --output "$output" \
+            --digest "$REVIEW_DIGEST" --reviewer "$REVIEWER" --ref "$ROLLBACK_SHA"
+
+      - name: Add run summary
+        if: always()
+        env:
+          ARCHIVE_OUTPUT: ${{ steps.prepare.outputs.output }}
+        run: |
+          echo '## 历史资料归档' >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$ARCHIVE_OUTPUT" ] && [ -f "$ARCHIVE_OUTPUT/run.json" ]; then
+            printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$ARCHIVE_OUTPUT/run.json" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '归档未执行或日志未生成，请查看测试与准备步骤。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload archive results
+        if: always() && steps.prepare.outputs.output != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: carrier-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.prepare.outputs.output }}
+          retention-days: 14
+          if-no-files-found: warn
