@@ -70,11 +70,10 @@
           <p id="map-load-error" class="error" data-i18n="mapFailed" hidden>地图组件暂不可用。</p>
         </div>
         <aside class="map-sidebar">
-          <h3 data-i18n="regionTitle">已核验概略区域</h3>
-          <p data-i18n="regionHint">选择区域查看舰艇和原始报道。</p>
+          <h3 data-i18n="regionTitle">有历史区域的舰艇</h3>
+          <p data-i18n="regionHint">选择舰艇可查看历史资料。</p>
           <div id="regions" class="region-list"></div>
-          <div id="region-details" class="region-details" aria-live="polite"></div>
-          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">边界为概略示意。缺少足够区域依据的记录只列入历史表。</span></p>
+          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">图标仅标示历史概略区域，不代表精确或当前位置。</span></p>
         </aside>
       </div>
     </section>
@@ -85,7 +84,7 @@
           <span class="section-icon" data-icon="ship"></span>
           <div>
             <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
-            <p data-i18n="fleetSubtitle">逐项查看舰艇来源、日期及核验状态。</p>
+            <p data-i18n="fleetSubtitle">部分中文译名待核实。来源与核验记录见舰艇详情。</p>
           </div>
         </div>
         <div class="export-tools">
@@ -116,8 +115,6 @@
                 <th scope="col" data-i18n="class">舰级</th>
                 <th scope="col" data-i18n="homePort">母港</th>
                 <th scope="col" data-i18n="commissioned">服役日期</th>
-                <th scope="col" id="fleet-status-heading" data-i18n="serviceStatus">正式服役记录</th>
-                <th scope="col" data-i18n="recordDate">资料日期</th>
               </tr>
             </thead>
             <tbody id="fleet-rows"></tbody>

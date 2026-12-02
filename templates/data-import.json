@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "profileUpdates": [
     {
       "hull": null,
@@ -26,6 +26,23 @@
       "reportDate": null,
       "sourceId": null,
       "originalUrl": null,
+      "checkedOn": null,
+      "reviewState": "pending",
+      "evidenceNote": null,
+      "activityType": null,
+      "mapRegionId": null,
+      "affiliationZh": null,
+      "affiliationEn": null,
+      "affiliationUrl": null
+    }
+  ],
+  "rosterUpdates": [
+    {
+      "asOf": null,
+      "hulls": null,
+      "sourceUrl": null,
+      "sourceDescriptionZh": null,
+      "sourceDescriptionEn": null,
       "checkedOn": null,
       "reviewState": "pending",
       "evidenceNote": null

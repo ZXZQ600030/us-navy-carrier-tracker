@@ -28,6 +28,7 @@ export const researchCopy = {
     historicalSheet: '已核验公开记录', demoSheet: '演示记录', profileSheet: '舰艇档案', evidenceSheet: '字段核验', scopeSheet: '数据说明',
     archiveDate: '历史名录日期', nameZh: '中文舰名', nameEn: '英文舰名', scope: '数据口径',
     profileScope: '名录和字段的有效范围以各自标注的来源日期为准。当前完整正式名录待核实。',
+    affiliation: '行政隶属', affiliationSource: '行政隶属来源',
     regionScope: '演示记录只用于展示，无原始报道。', showOnMap: '在地图查看',
     datedRoster: '名录来源日期', rosterReview: '档案名录核验日期', rosterSource: '查看名录原文',
     demoExport: '导出演示 Excel', demoHistorySubtitle: '演示记录仅用于展示交互。'
@@ -58,6 +59,7 @@ export const researchCopy = {
     historicalSheet: 'Verified public records', demoSheet: 'Demo records', profileSheet: 'Ship profiles', evidenceSheet: 'Field verification', scopeSheet: 'Data notes',
     archiveDate: 'Historical roster date', nameZh: 'Chinese ship name', nameEn: 'English ship name', scope: 'Scope',
     profileScope: 'Roster and field coverage apply as of the cited source dates. The full current roster remains pending verification.',
+    affiliation: 'Administrative affiliation', affiliationSource: 'Administrative affiliation source',
     regionScope: 'Illustrative records have no original reports.', showOnMap: 'Show on map',
     datedRoster: 'Roster source date', rosterReview: 'Dated roster verified on', rosterSource: 'Open roster source',
     demoExport: 'Export demo Excel', demoHistorySubtitle: 'Demonstration records illustrate the interface.'
@@ -76,7 +78,7 @@ function secureUrl(value) {
 }
 
 export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
-  const verificationRows = Object.entries(fields).map(([key, label]) => {
+  const verificationRows = Object.entries(fields).filter(([key]) => key !== 'serviceStatus').map(([key, label]) => {
     const field = ship.fields[key];
     const links = field.sourceUrls.map(secureUrl).filter(Boolean).map((url) => `
       <a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url.hostname)}</a>`).join(' ');
@@ -85,16 +87,17 @@ export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
     return `<li><strong>${t(label)}</strong><span>${t(field.state)} · ${t('profileVerifiedAt')} ${field.verifiedAt ? time(field.verifiedAt) : t('noVerifiedDate')}${freshness}</span>
       <span>${t('attemptedAt')} ${field.attemptedAt ? time(field.attemptedAt) : t('missing')}</span>
       ${field.state === 'verified' ? `<span>${t('sourceAsOf')} ${field.asOf ? time(field.asOf) : t('missing')}</span>` : ''}
-      <span>${t(field.state === 'verified' ? 'reference' : 'candidate')} ${links}</span></li>`;
+      <span>${t(field.state === 'verified' ? 'reference' : 'candidate')} ${links}</span>
+      ${field.evidenceNote ? `<span>${escapeHtml(field.evidenceNote)}</span>` : ''}</li>`;
   }).join('');
   return `<details class="evidence"><summary>${t('evidence')}</summary><ul>${verificationRows}</ul></details>`;
 }
 
-export function createResearch({ archive, history, catalogue, log, archiveStatus, regions, demoMode, ships, filteredHistory, hasRegion, onHistoryResults }, { t, escapeHtml, time }) {
+export function createResearch({ archive, history, catalogue, log, archiveStatus, regions, demoMode, ships, profileShips, filteredHistory, hasRegion, onHistoryResults }, { t, escapeHtml, time }) {
   const select = (selector) => document.querySelector(selector);
   const form = select('#history-filters');
   const sources = new Map((catalogue?.sources ?? []).map((source) => [source.id, source]));
-  const shipsByHull = new Map(ships.map((ship) => [ship.hull, ship]));
+  const shipsByHull = new Map(profileShips.map((ship) => [ship.hull, ship]));
   let language = 'zh';
 
   const localized = (value) => value?.[language] ?? t('missing');
@@ -138,7 +141,7 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
       const source = sources.get(record.sourceId);
       return `<tr>
         <td><strong>${escapeHtml(localized(record.title))}</strong>${record.hull ? `<span class="table-secondary"><button class="table-link" type="button" data-filter-hull="${escapeHtml(record.hull)}">${escapeHtml(record.hull)}</button> · ${t(record.activityType) ?? t('missing')}</span>` : ''}</td>
-        <td>${escapeHtml(localized(record.region))}${hasRegion(record.mapRegionId) ? `<span class="table-secondary"><button class="table-link" type="button" data-history-region="${escapeHtml(record.mapRegionId)}">${t('showOnMap')}</button></span>` : ''}</td>
+        <td>${escapeHtml(localized(record.region))}${hasRegion(record) ? `<span class="table-secondary"><button class="table-link" type="button" data-history-record="${escapeHtml(record.id)}">${t('showOnMap')}</button></span>` : ''}</td>
         <td>${dateCell(record.eventDate)}${record.eventEndDate ? ` – ${dateCell(record.eventEndDate)}` : ''}</td>
         <td>${dateCell(record.reportDate, demoMode ? 'notApplicable' : 'missing')}</td>
         <td>${source ? escapeHtml(localized(source.name)) : t(demoMode ? 'notApplicable' : 'missing')}
@@ -183,12 +186,13 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
   function sheetData() {
     const maybe = (value) => value ?? t('missing');
     const names = ['profileSheet', 'evidenceSheet', 'historicalSheet', 'scopeSheet'];
-    const historyHeader = ['event', 'hull', 'activityKind', 'region', 'eventDate', 'eventEndDate', 'reportDate', 'sourceName', 'reference', 'verification', 'verifiedAt'];
+    const historyHeader = ['event', 'hull', 'activityKind', 'region', 'eventDate', 'eventEndDate', 'reportDate', 'sourceName', 'reference', 'verification', 'verifiedAt', 'affiliation', 'affiliationSource'];
     const historyRows = (records) => records.map((record) => [
       localized(record.title), maybe(record.hull), t(record.activityType) ?? t('missing'), localized(record.region), record.eventDate, record.eventEndDate ?? '',
       record.reportDate ?? (record.verification.state === 'demo' ? t('notApplicable') : t('missing')),
       sources.has(record.sourceId) ? localized(sources.get(record.sourceId).name) : t(demoMode ? 'notApplicable' : 'missing'),
-      record.originalUrl ?? '', stateLabel(record.verification.state), record.verification.verifiedAt ?? ''
+      record.originalUrl ?? '', stateLabel(record.verification.state), record.verification.verifiedAt ?? '',
+      localized(record.administrativeAffiliation), record.administrativeAffiliation?.sourceUrl ?? ''
     ]);
     if (demoMode) return [{ name: t('demoSheet'), rows: [historyHeader.map(t), ...historyRows(demos)] }];
     const profileRows = ships.map(({ fields: data }) => [

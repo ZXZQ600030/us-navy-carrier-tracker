@@ -3,13 +3,15 @@ const day = 86_400_000;
 export const activityTypes = ['deployment', 'maintenance', 'overhaul', 'exercise', 'ceremony', 'portVisit', 'transition'];
 
 export function toFleet(archive, demo) {
+  const profiles = archive.ships.map(({ id, fields }) => ({
+    ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])),
+    name: { zh: fields.nameZh.value, en: fields.nameEn.value },
+    demoStatus: demo?.shipStatuses[id] ?? 'unknown',
+    fields
+  }));
   return {
-    fleet: archive.ships.filter(({ id }) => demo || archive.verifiedRoster.hulls.includes(id)).map(({ id, fields }) => ({
-      ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])),
-      name: { zh: fields.nameZh.value, en: fields.nameEn.value },
-      demoStatus: demo?.shipStatuses[id] ?? 'unknown',
-      fields
-    })),
+    profiles,
+    fleet: profiles.filter(({ hull }) => demo || archive.verifiedRoster.hulls.includes(hull)),
     rosterDate: demo ? archive.snapshotDate : archive.verifiedRoster.asOf,
     freshnessDays: archive.freshnessDays,
     demoStatusDate: demo?.statusDate,
@@ -51,18 +53,6 @@ export function shipMatches(ship, query) {
   return haystack.includes(query.trim().toLowerCase());
 }
 
-export function groupRegions(records, catalogue) {
-  const groups = new Map();
-  for (const record of records) {
-    if (!record.mapRegionId || !Object.hasOwn(catalogue, record.mapRegionId)) continue;
-    if (!groups.has(record.mapRegionId)) {
-      groups.set(record.mapRegionId, { id: record.mapRegionId, ...catalogue[record.mapRegionId], records: [] });
-    }
-    groups.get(record.mapRegionId).records.push(record);
-  }
-  return [...groups.values()];
-}
-
 export function searchRecords(records, { query, from, to }, sources, ships = new Map()) {
   const needle = query.trim().toLowerCase();
   return records.filter((record) => {
@@ -73,4 +63,17 @@ export function searchRecords(records, { query, from, to }, sources, ships = new
     return searchable.includes(needle) &&
       (!from || (record.eventEndDate ?? record.eventDate) >= from) && (!to || record.eventDate <= to);
   }).sort((first, second) => second.eventDate.localeCompare(first.eventDate));
+}
+
+export function historicalMarkers(records, catalogue, preferredId) {
+  const eligible = records.filter(({ hull, mapRegionId }) => hull && Object.hasOwn(catalogue, mapRegionId));
+  eligible.sort((a, b) =>
+    Number(b.id === preferredId) - Number(a.id === preferredId) ||
+    (b.eventEndDate ?? b.eventDate).localeCompare(a.eventEndDate ?? a.eventDate) ||
+    b.reportDate.localeCompare(a.reportDate) || a.id.localeCompare(b.id));
+  const byHull = new Map();
+  for (const record of eligible) {
+    if (!byHull.has(record.hull)) byHull.set(record.hull, record);
+  }
+  return [...byHull.values()].sort((a, b) => a.hull.localeCompare(b.hull));
 }
