@@ -1,42 +1,47 @@
+import { toFleet } from './archive.mjs';
+import { createResearch, renderEvidence, researchCopy } from './research.js';
+
 const copy = {
   zh: {
     skip: '跳至主要内容', navOverview: '态势总览', navFleet: '舰队档案', navLabel: '页面导航',
-    demo: '演示数据', title: '美国海军航母监测', subtitle: '浏览现役舰艇公开档案与历史部署区域演示。',
-    snapshot: '名录快照', all: '全部', total: '现役航母总数', deployed: '部署中', training: '训练中',
+    navHistory: '历史资料', navUpdates: '更新日志',
+    demo: '演示数据', title: '美国海军航母监测', subtitle: '查询航母历史档案、公开资料核验情况与部署区域演示。',
+    snapshot: '历史名录快照', all: '全部', total: '快照舰艇总数', deployed: '部署中', training: '训练中',
     maintenance: '维护中', port: '在港', unknown: '状态未知', metricLabel: '舰队状态统计（演示）',
     mapTitle: '全球态势地图', mapSubtitle: '仅展示历史时期的概略区域示例。',
     mapLabel: '全球历史部署区域演示地图', resetMap: '重置视图', regionTitle: '历史区域示例',
     regionHint: '选择区域以查看地图。', regionNote: '区域为模拟示意，与具体舰艇无关联。',
     pacific: '太平洋', atlantic: '大西洋', indian: '印度洋', zoomIn: '放大地图', zoomOut: '缩小地图',
-    fleetTitle: '舰队档案', fleetSubtitle: '浏览舰艇档案。筛选依据为模拟状态。', filterLabel: '按状态筛选',
+    fleetTitle: '舰队档案', fleetSubtitle: '浏览历史舰艇档案。筛选依据为模拟状态。', filterLabel: '按状态筛选',
     tableTitle: '舰艇汇总表', hull: '舷号', shipName: '舰名', class: '舰级', homePort: '母港',
     commissioned: '服役日期', status: '演示状态', recordDate: '资料日期', demoDate: '演示状态日期',
     nimitz: '尼米兹级', ford: '杰拉尔德·R·福特级',
     notesTitle: '数据说明',
-    notes: '舰名、舰级、母港和服役日期按历史名录展示。所有舰艇状态与地图区域均为演示示例，未核验当前部署。资料日期指本页名录快照日期。',
-    nvr: '美国海军舰艇登记册', source: '查阅官方舰艇档案', close: '关闭详情',
-    detailNote: '状态为演示值。官方档案链接用于核对舰艇资料，不是状态来源。',
+    notes: '档案中的舰名、舰级、母港和服役日期沿用历史快照，尚未完成本期核实。状态筛选和地图区域使用演示数据。',
+    nvr: '美国海军舰艇登记册', close: '关闭详情',
+    detailNote: '正式服役情况与演示状态分开显示。展开逐项记录可查看核实日期和来源。',
     results: (shown, total) => `显示 ${shown} / ${total} 艘`,
     empty: '此状态下暂无舰艇。', failed: '舰队资料加载失败，请刷新页面重试。',
     mapFailed: '地图加载失败，舰队档案仍可浏览。'
   },
   en: {
     skip: 'Skip to content', navOverview: 'Overview', navFleet: 'Fleet', navLabel: 'Page navigation',
-    demo: 'Demo data', title: 'U.S. Navy Carrier Tracker', subtitle: 'Explore public carrier profiles and illustrative historical deployment regions.',
-    snapshot: 'Roster snapshot', all: 'All', total: 'Active carriers', deployed: 'Deployed', training: 'Training',
+    navHistory: 'History', navUpdates: 'Updates',
+    demo: 'Demo data', title: 'U.S. Navy Carrier Tracker', subtitle: 'Explore historical carrier profiles, source verification, and illustrative deployment regions.',
+    snapshot: 'Historical roster', all: 'All', total: 'Ships in snapshot', deployed: 'Deployed', training: 'Training',
     maintenance: 'Maintenance', port: 'In port', unknown: 'Unknown', metricLabel: 'Fleet status counts (demo)',
     mapTitle: 'Global overview map', mapSubtitle: 'Illustrative broad regions for historical periods.',
     mapLabel: 'Illustrative world map of historical deployment regions', resetMap: 'Reset view', regionTitle: 'Historical region examples',
     regionHint: 'Select a region to focus the map.', regionNote: 'Regions are simulated and unlinked to individual ships.',
     pacific: 'PACIFIC OCEAN', atlantic: 'ATLANTIC OCEAN', indian: 'INDIAN OCEAN', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
-    fleetTitle: 'Fleet profiles', fleetSubtitle: 'Browse carrier profiles. Filters use simulated statuses.', filterLabel: 'Filter by status',
+    fleetTitle: 'Fleet profiles', fleetSubtitle: 'Browse historical profiles. Filters use simulated statuses.', filterLabel: 'Filter by status',
     tableTitle: 'Fleet summary', hull: 'Hull number', shipName: 'Ship name', class: 'Class', homePort: 'Home port',
     commissioned: 'Commissioned', status: 'Demo status', recordDate: 'Profile date', demoDate: 'Demo status date',
     nimitz: 'Nimitz class', ford: 'Gerald R. Ford class',
     notesTitle: 'Data notes',
-    notes: 'Ship names, classes, home ports and commissioning dates are shown as a historical roster. All ship statuses and map regions are illustrative. Current deployments have not been verified. The profile date is the date of the roster snapshot.',
-    nvr: 'U.S. Naval Vessel Register', source: 'Official ship profile', close: 'Close details',
-    detailNote: 'This status is simulated. The official profile is a reference for ship particulars and does not substantiate the demo status.',
+    notes: 'Profile names, classes, home ports, and commissioning dates come from a historical roster and await verification. Status filters and map regions use demo data.',
+    nvr: 'U.S. Naval Vessel Register', close: 'Close details',
+    detailNote: 'Commissioning status and demo status are listed separately. Expand the field records for sources and verification dates.',
     results: (shown, total) => `Showing ${shown} of ${total} carriers`,
     empty: 'No carriers have this status.', failed: 'Could not load the fleet data. Try refreshing the page.',
     mapFailed: 'Could not load the map. Fleet profiles are still available.'
@@ -57,7 +62,7 @@ const icons = {
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8v.1"/>',
   table: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-16 5h16M10 10v9"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  external: '<path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/>'
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>'
 };
 
 const statuses = { all: 'ship', deployed: 'compass', training: 'target', maintenance: 'tool', port: 'anchor', unknown: 'help' };
@@ -73,13 +78,14 @@ let activeFilter = 'all';
 let activeShip;
 let activeRegion;
 let fleetData;
+let research;
 let map;
 let fleetFailed = false;
 let mapFailed = false;
 const mapRegions = new Map();
 const oceanLabels = [];
 
-const t = (key) => copy[language][key];
+const t = (key) => copy[language][key] ?? researchCopy[language][key];
 const otherLanguage = () => language === 'zh' ? 'en' : 'zh';
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 
@@ -89,7 +95,7 @@ function escapeHtml(value) {
 }
 
 function time(date) {
-  return `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
+  return date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : t('missing');
 }
 
 function statusPill(status) {
@@ -121,36 +127,37 @@ function renderFleet() {
     <article class="ship-card">
       <button type="button" class="card-button" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">
         <span class="card-top"><span class="hull">${escapeHtml(ship.hull)}</span>${statusPill(ship.demoStatus)}</span>
-        <span class="ship-name">${escapeHtml(ship.name[language])}</span>
-        <span class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</span>
-        <span class="card-bottom"><span>${t(ship.class)} · ${escapeHtml(ship.homePort[language])}</span><span class="card-arrow">${icon('chevron')}</span></span>
+        <span class="ship-name">${escapeHtml(ship.name?.[language] ?? t('missing'))}</span>
+        <span class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</span>
+        <span class="card-bottom"><span>${t(ship.class) ?? t('missing')} · ${escapeHtml(ship.homePort?.[language] ?? t('missing'))}</span><span class="card-arrow">${icon('chevron')}</span></span>
       </button>
     </article>`).join('') || `<p class="empty">${t('empty')}</p>`;
   select('#fleet-rows').innerHTML = ships.map((ship) => `
     <tr>
       <td class="hull">${escapeHtml(ship.hull)}</td>
-      <td><button type="button" class="table-link" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">${escapeHtml(ship.name[language])}</button>
-        <span class="table-secondary" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</span></td>
-      <td>${t(ship.class)}</td><td>${escapeHtml(ship.homePort[language])}</td>
+      <td><button type="button" class="table-link" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">${escapeHtml(ship.name?.[language] ?? t('missing'))}</button>
+        <span class="table-secondary" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</span></td>
+      <td>${t(ship.class) ?? t('missing')}</td><td>${escapeHtml(ship.homePort?.[language] ?? t('missing'))}</td>
       <td>${time(ship.commissioned)}</td><td>${statusPill(ship.demoStatus)}</td><td>${time(fleetData.rosterDate)}</td>
     </tr>`).join('') || `<tr><td colspan="7">${t('empty')}</td></tr>`;
 }
 
 function renderDetail(ship) {
   const particulars = [
-    ['class', t(ship.class)], ['homePort', escapeHtml(ship.homePort[language])],
+    ['class', t(ship.class) ?? t('missing')], ['homePort', escapeHtml(ship.homePort?.[language] ?? t('missing'))],
     ['commissioned', time(ship.commissioned)], ['recordDate', time(fleetData.rosterDate)],
+    ['serviceStatus', escapeHtml(ship.serviceStatus?.[language] ?? t('pending'))],
     ['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]
   ];
   select('#ship-detail').innerHTML = `
     <div class="hull">${escapeHtml(ship.hull)}</div>
-    <h2 id="detail-title">${escapeHtml(ship.name[language])}</h2>
-    <p class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</p>
+    <h2 id="detail-title">${escapeHtml(ship.name?.[language] ?? t('missing'))}</h2>
+    <p class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</p>
     <dl class="detail-list">
       ${particulars.map(([key, value]) => `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`).join('')}
     </dl>
     <p class="detail-note">${t('detailNote')}</p>
-    <a href="${escapeHtml(ship.profileSource)}" target="_blank" rel="noopener noreferrer">${t('source')} ${icon('external')}</a>`;
+    ${renderEvidence(ship, fleetData.freshnessDays, { t, escapeHtml, time })}`;
 }
 
 function formatPeriod(period) {
@@ -300,6 +307,7 @@ function renderLanguage() {
   renderFleet();
   renderRegions();
   translateMap();
+  research?.render(language);
 }
 
 document.querySelectorAll('[data-icon]').forEach((element) => {
@@ -344,7 +352,8 @@ select('#regions').addEventListener('click', (event) => {
 resetMap.addEventListener('click', resetView);
 
 function updateNavigation() {
-  const current = window.location.hash === '#fleet' ? '#fleet' : '#overview';
+  const section = window.location.hash === '#sources' ? '#updates' : window.location.hash;
+  const current = ['#fleet', '#history', '#updates'].includes(section) ? section : '#overview';
   select('.primary-nav').querySelectorAll('a').forEach((link) => {
     if (link.hash === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -355,14 +364,25 @@ window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
 async function loadJson(path) {
+  const embedded = document.getElementById(`data-${path.split('/').at(-1).replace('.json', '')}`);
+  if (embedded) return JSON.parse(embedded.textContent);
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Could not load ${path}: HTTP ${response.status}`);
   return response.json();
 }
 
 try {
-  fleetData = await loadJson('./data/fleet.json');
+  const [archive, demo] = await Promise.all(['profiles', 'demo'].map((name) => loadJson(`./data/${name}.json`)));
+  fleetData = toFleet(archive, demo);
   renderLanguage();
+  Promise.all(['public-history', 'sources', 'updates'].map((name) => loadJson(`./data/${name}.json`)))
+    .then(([history, catalogue, log]) => {
+      research = createResearch({ archive, history, catalogue, log, regions: demo.regions }, { t, escapeHtml, time });
+      research.render(language);
+    }).catch((error) => {
+      console.error(error);
+      select('#research-error').hidden = false;
+    });
 } catch (error) {
   console.error(error);
   fleetFailed = true;

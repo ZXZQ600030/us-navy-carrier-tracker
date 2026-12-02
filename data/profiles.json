@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2025-01-01",
+  "snapshotSourceUrl": "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json",
+  "freshnessDays": 365,
+  "currentRoster": {
+    "count": null,
+    "state": "pending",
+    "verifiedAt": null,
+    "attemptedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/",
+      "https://www.nvr.navy.mil/"
+    ]
+  },
+  "ships": [
+    {
+      "id": "CVN-68",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "尼米兹号",
+            "en": "USS Nimitz"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-68",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1975-05-03",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "布雷默顿，美国",
+            "en": "Bremerton, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-69",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "德怀特·D·艾森豪威尔号",
+            "en": "USS Dwight D. Eisenhower"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-69",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1977-10-18",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-70",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "卡尔·文森号",
+            "en": "USS Carl Vinson"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-70",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1982-03-13",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-71",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "西奥多·罗斯福号",
+            "en": "USS Theodore Roosevelt"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-71",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1986-10-25",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-72",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "亚伯拉罕·林肯号",
+            "en": "USS Abraham Lincoln"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-72",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1989-11-11",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-73",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "乔治·华盛顿号",
+            "en": "USS George Washington"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-73",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1992-07-04",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "横须贺，日本",
+            "en": "Yokosuka, Japan"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-74",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "约翰·C·斯坦尼斯号",
+            "en": "USS John C. Stennis"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-74",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1995-12-09",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-75",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "哈里·S·杜鲁门号",
+            "en": "USS Harry S. Truman"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-75",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "1998-07-25",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-76",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "罗纳德·里根号",
+            "en": "USS Ronald Reagan"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-76",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "2003-07-12",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "布雷默顿，美国",
+            "en": "Bremerton, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-77",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "乔治·H·W·布什号",
+            "en": "USS George H.W. Bush"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-77",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML"
+          ]
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "2009-01-10",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CVN-78",
+      "fields": {
+        "name": {
+          "value": {
+            "zh": "杰拉尔德·R·福特号",
+            "en": "USS Gerald R. Ford"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML"
+          ]
+        },
+        "hull": {
+          "value": "CVN-78",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML"
+          ]
+        },
+        "class": {
+          "value": "ford",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "commissioned": {
+          "value": "2017-07-22",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML"
+          ]
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        }
+      }
+    }
+  ]
+}
