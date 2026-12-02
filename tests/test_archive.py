@@ -21,6 +21,20 @@ RSS = b"<rss><channel><item/></channel></rss>"
 
 
 class ArchiveTests(TestCase):
+    def test_review_file_requires_a_single_explicit_action(self):
+        self.assertEqual(archive.review_request({"schemaVersion": 1, "intent": "approve",
+                                                "digest": "a" * 64}), ("approve", "a" * 64))
+        self.assertEqual(archive.review_request({"schemaVersion": 1, "intent": "rollback",
+                                                "ref": "b" * 40}), ("rollback", "b" * 40))
+        for packet in (
+            {"schemaVersion": 1, "intent": "approve", "digest": "a" * 63},
+            {"schemaVersion": 1, "intent": "rollback", "ref": "HEAD"},
+            {"schemaVersion": 1, "intent": "approve", "digest": "a" * 64, "reviewer": "someone"},
+            {"schemaVersion": 1, "intent": []},
+        ):
+            with self.assertRaises(ValueError):
+                archive.review_request(packet)
+
     def test_collection_normalizes_dates_and_deduplicates_tracking_urls(self):
         def fetch(url):
             return RSS if "/rss/" in url or url.endswith("/feed") else ARTICLE
@@ -93,6 +107,46 @@ class ArchiveTests(TestCase):
         with self.assertRaises(ValueError):
             archive.SameHostRedirect().redirect_request(
                 archive.Request(SRC), None, 302, "Redirect", {}, "https://example.org/blocked")
+
+    def test_malformed_article_does_not_become_a_candidate(self):
+        get = mock.Mock(side_effect=[RSS, RSS, b"<html>temporarily unavailable</html>"])
+        records, steps = archive.collect({"records": [ENTRY, ENTRY]}, EMPTY, CUTOFF, get)
+        self.assertEqual(records, [])
+        self.assertEqual(get.call_count, 3)
+        self.assertEqual(steps[-1]["result"], "error")
+        self.assertIn("published date", steps[-1]["detail"])
+
+    def test_repeat_approval_is_a_no_op_even_if_sources_are_unavailable(self):
+        pending = archive.normalize_candidate(ENTRY, archive.article_metadata("dvids", ARTICLE), CUTOFF)
+        digest = archive.fingerprint(pending)
+        approved = archive.approve(EMPTY, [{"record": pending, "digest": digest}], digest, "reviewer", NOW, {"dvids"})
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            data, output = base / "data", base / "output"
+            archive.write_json(data / "public-history.json", approved)
+            archive.write_json(data / "sources.json", {"sources": [{"id": "dvids"}]})
+            archive.write_json(data / "archive-status.json", {"databaseUpdatedAt": "2026-12-02T00:00:00Z"})
+            with mock.patch.object(archive, "DATA", data), mock.patch.object(archive, "fetch") as fetch, \
+                 mock.patch("sys.argv", ["archive_ops.py", "approve", "--digest", digest, "--output", str(output)]), \
+                 mock.patch("builtins.print"):
+                self.assertEqual(archive.main(), 0)
+            fetch.assert_not_called()
+            self.assertEqual(archive.read_json(data / "public-history.json"), approved)
+            self.assertEqual(archive.read_json(output / "run.json")["events"][0]["result"], "already-imported")
+            self.assertFalse((output / "reviewed").exists())
+
+    def test_failed_staging_does_not_expose_a_partial_import(self):
+        real_write = archive.write_json
+        def fail_after_history(path, data):
+            if path.name == "updates.json":
+                raise OSError("simulated disk failure")
+            return real_write(path, data)
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+            with mock.patch.object(archive, "write_json", side_effect=fail_after_history), self.assertRaises(OSError):
+                archive.stage(output, archive.utc_now(), "rollback", {}, EMPTY, "a" * 40)
+            self.assertFalse((output / "reviewed").exists())
 
     def test_rollback_reads_an_ancestor_without_writing_the_checkout(self):
         with TemporaryDirectory() as directory:

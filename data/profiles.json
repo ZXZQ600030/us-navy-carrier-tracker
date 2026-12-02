@@ -155,12 +155,13 @@
             "zh": "诺福克，美国",
             "en": "Norfolk, USA"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
-          ]
+            "https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments"
+          ],
+          "asOf": "2021-07-18"
         },
         "serviceStatus": {
           "value": null,
@@ -385,12 +386,13 @@
             "zh": "圣迭戈，美国",
             "en": "San Diego, USA"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
-          ]
+            "https://news.usni.org/2025/12/29/usni-news-fleet-and-marine-tracker-dec-29-2025"
+          ],
+          "asOf": "2025-12-29"
         },
         "serviceStatus": {
           "value": null,

@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -240,6 +241,24 @@ def approve(database, candidates, digest, reviewer, now, source_ids):
     return validate_database({**database, "records": [*database["records"], record]}, now, source_ids)
 
 
+def review_request(packet):
+    if not isinstance(packet, dict) or packet.get("schemaVersion") != 1:
+        raise ValueError("unsupported review request")
+    intent = packet.get("intent")
+    if intent not in ("approve", "rollback"):
+        raise ValueError("review request has an unsupported action")
+    key, length = ("digest", 64) if intent == "approve" else ("ref", 40)
+    value = packet.get(key)
+    if (set(packet) != {"schemaVersion", "intent", key} or not isinstance(value, str)
+            or not re.fullmatch(rf"[0-9a-f]{{{length}}}", value)):
+        raise ValueError("review request identifier is invalid")
+    return intent, value
+
+
+def previously_approved(database, digest):
+    return any(record["verification"].get("reviewDigest") == digest for record in database["records"])
+
+
 def rollback_version(database, ref, now, source_ids, root=ROOT):
     if not re.fullmatch(r"[0-9a-f]{40}", ref):
         raise ValueError("rollback requires a full 40-character Git commit SHA")
@@ -266,7 +285,6 @@ def stage(output, timestamp, mode, previous_state, history=None, reference=None)
         state["lastSuccessfulRun"] = run
     if history is not None:
         state["databaseUpdatedAt"] = utc_text(timestamp)
-        write_json(output / "reviewed/data/public-history.json", history)
         log = read_json(DATA / "updates.json")
         zh, en = (
             ("已审核导入一条历史公开记录。", "One historical public record was approved for import.")
@@ -277,19 +295,26 @@ def stage(output, timestamp, mode, previous_state, history=None, reference=None)
                  "date": timestamp.date().isoformat(), "type": "data", "state": "completed", "sourceIds": [],
                  "summary": {"zh": f"{zh} {reference}", "en": f"{en} {reference}"}}
         log["entries"] = [entry, *(item for item in log["entries"] if item["id"] != entry["id"])]
-        write_json(output / "reviewed/data/updates.json", log)
-        write_json(output / "reviewed/data/archive-status.json", state)
+        # Publish the directory only after all three files are ready.
+        output.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=output) as temporary:
+            staged = Path(temporary) / "reviewed"
+            write_json(staged / "data/public-history.json", history)
+            write_json(staged / "data/updates.json", log)
+            write_json(staged / "data/archive-status.json", state)
+            staged.rename(output / "reviewed")
     elif run:
         write_json(output / "status/data/archive-status.json", state)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["collect", "approve", "rollback", "validate"])
+    parser.add_argument("mode", choices=["collect", "approve", "rollback", "request", "validate"])
     parser.add_argument("--output", type=Path)
     parser.add_argument("--digest", default="")
     parser.add_argument("--reviewer", default="")
     parser.add_argument("--ref", default="")
+    parser.add_argument("--review-file", type=Path)
     args = parser.parse_args()
     now = utc_now()
     database = read_json(DATA / "public-history.json")
@@ -308,23 +333,33 @@ def main():
         "baseHistoryDigest": fingerprint(database),
     }
     try:
-        if args.mode == "rollback":
-            restored = rollback_version(database, args.ref, now.date(), source_ids)
-            stage(output, utc_now(), args.mode, previous_state, restored, args.ref)
+        mode = args.mode
+        reference = args.digest if mode == "approve" else args.ref
+        if mode == "request":
+            if args.review_file is None or args.review_file.stat().st_size > 4096:
+                raise ValueError("review request file is missing or oversized")
+            mode, reference = review_request(read_json(args.review_file))
+            summary["mode"] = mode
+        if mode == "rollback":
+            restored = rollback_version(database, reference, now.date(), source_ids)
+            stage(output, utc_now(), mode, previous_state, restored, reference)
+        elif mode == "approve" and previously_approved(database, reference):
+            summary["events"] = [{"action": "approve", "result": "already-imported"}]
+            stage(output, utc_now(), mode, previous_state)
         else:
             cutoff = now.date() - timedelta(days=database["minimumDelayDays"])
             candidates, events = collect(read_json(ROOT / "archive/queue.json"), database, cutoff)
             summary.update(candidateCount=len(candidates), events=events)
             if any(event["result"] == "error" for event in events):
                 raise ValueError("source check failed; the existing database and success timestamp were retained")
-            if args.mode == "approve":
-                approved = approve(database, candidates, args.digest, args.reviewer, now.date(), source_ids)
-                stage(output, utc_now(), args.mode, previous_state, approved, args.digest)
+            if mode == "approve":
+                approved = approve(database, candidates, reference, args.reviewer, now.date(), source_ids)
+                stage(output, utc_now(), mode, previous_state, approved, reference)
             else:
                 write_json(output / "candidates.json", {"schemaVersion": 1, "candidates": candidates})
-                stage(output, utc_now(), args.mode, previous_state)
+                stage(output, utc_now(), mode, previous_state)
         summary["result"] = "success"
-    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         summary["error"] = source_error(error)
     write_json(output / "run.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

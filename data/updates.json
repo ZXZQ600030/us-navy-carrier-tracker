@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "phase5-public-history",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "dvids",
+        "usni"
+      ],
+      "summary": {
+        "zh": "补核两条有日期的母港资料，并收录五条已结束部署或维护阶段的记录。",
+        "en": "Checked two dated homeport references and added five records of completed deployments or maintenance stages."
+      }
+    },
+    {
       "id": "phase4-history-verification",
       "date": "2026-12-02",
       "type": "verification",

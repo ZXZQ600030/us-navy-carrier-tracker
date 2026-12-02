@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
+  schedule:
+    - cron: '23 2 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +26,7 @@ permissions:
 
 jobs:
   archive:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'carrier-tracker-dashboard')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'carrier-tracker-dashboard')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -32,10 +34,11 @@ jobs:
       ARCHIVE_MODE: ${{ inputs.mode || 'collect' }}
       REVIEW_DIGEST: ${{ inputs.review_digest || '' }}
       ROLLBACK_SHA: ${{ inputs.rollback_sha || '' }}
-      REVIEWER: ${{ github.triggering_actor }}
+      REVIEWER: ${{ github.actor }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -50,8 +53,13 @@ jobs:
         run: |
           output=$(mktemp -d "$RUNNER_TEMP/carrier-archive.XXXXXX")
           echo "output=$output" >> "$GITHUB_OUTPUT"
-          python3 scripts/archive_ops.py "$ARCHIVE_MODE" --output "$output" \
-            --digest "$REVIEW_DIGEST" --reviewer "$REVIEWER" --ref "$ROLLBACK_SHA"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -f archive/review.json ]; then
+            python3 scripts/archive_ops.py request --output "$output" \
+              --review-file archive/review.json --reviewer "$REVIEWER"
+          else
+            python3 scripts/archive_ops.py "$ARCHIVE_MODE" --output "$output" \
+              --digest "$REVIEW_DIGEST" --reviewer "$REVIEWER" --ref "$ROLLBACK_SHA"
+          fi
 
       - name: Add run summary
         if: always()
