@@ -17,19 +17,18 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#main" class="brand">
-        <img src="./assets/anchor.svg" alt="" width="37" height="37">
-        <span>US Navy Carrier Tracker</span>
+        <span class="brand-name">
+          <span lang="zh-CN">中信证券</span>
+          <span lang="en">CITIC Securities</span>
+        </span>
       </a>
       <nav class="primary-nav" aria-label="页面导航">
         <a href="#overview" aria-current="location" data-i18n="navOverview">态势总览</a>
         <a href="#fleet" data-i18n="navFleet">舰队档案</a>
       </nav>
-      <div class="topbar-actions">
-        <span class="demo-badge"><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
-        <div class="languages" aria-label="语言 / Language">
-          <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
-          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-        </div>
+      <div class="languages" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
@@ -40,7 +39,10 @@
           <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
           <p data-i18n="subtitle">浏览现役舰艇公开档案与历史部署区域演示。</p>
         </div>
-        <div class="snapshot"><span data-icon="calendar"></span><span id="roster-date" data-i18n="snapshot">名录快照</span></div>
+        <div class="hero-meta">
+          <span class="demo-badge"><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
+          <div class="snapshot"><span data-icon="calendar"></span><span id="roster-date" data-i18n="snapshot">名录快照</span></div>
+        </div>
       </div>
       <div class="metrics" id="metrics" aria-label="舰队状态统计"></div>
       <p id="load-error" class="error" role="alert" hidden></p>
