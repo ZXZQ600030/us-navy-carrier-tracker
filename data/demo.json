@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "statusDate": "2025-01-01",
+  "shipStatuses": {
+    "CVN-68": "port",
+    "CVN-69": "maintenance",
+    "CVN-70": "deployed",
+    "CVN-71": "training",
+    "CVN-72": "deployed",
+    "CVN-73": "port",
+    "CVN-74": "maintenance",
+    "CVN-75": "deployed",
+    "CVN-76": "unknown",
+    "CVN-77": "training",
+    "CVN-78": "port"
+  },
+  "regions": [
+    {
+      "id": "western-pacific",
+      "name": {
+        "zh": "西太平洋",
+        "en": "Western Pacific"
+      },
+      "period": "2024-01/2024-03",
+      "bounds": [
+        [
+          11,
+          128
+        ],
+        [
+          32,
+          161
+        ]
+      ]
+    },
+    {
+      "id": "eastern-pacific",
+      "name": {
+        "zh": "东太平洋",
+        "en": "Eastern Pacific"
+      },
+      "period": "2024-04/2024-06",
+      "bounds": [
+        [
+          11,
+          -149
+        ],
+        [
+          35,
+          -120
+        ]
+      ]
+    },
+    {
+      "id": "north-atlantic",
+      "name": {
+        "zh": "北大西洋",
+        "en": "North Atlantic"
+      },
+      "period": "2024-07/2024-09",
+      "bounds": [
+        [
+          29,
+          -58
+        ],
+        [
+          51,
+          -32
+        ]
+      ]
+    },
+    {
+      "id": "mediterranean",
+      "name": {
+        "zh": "地中海",
+        "en": "Mediterranean Sea"
+      },
+      "period": "2024-10/2024-12",
+      "bounds": [
+        [
+          31,
+          7
+        ],
+        [
+          43,
+          30
+        ]
+      ]
+    }
+  ]
+}

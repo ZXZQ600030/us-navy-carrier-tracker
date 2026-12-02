@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>历史资料审核 · US Navy Carrier Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./review.css">
+  <script defer src="./review.js"></script>
+</head>
+<body>
+  <main class="container review-shell">
+    <h1>历史资料审核</h1>
+    <p>在本机查看归档产物并生成审核申请。下载文件后，按维护手册提交到开发分支。</p>
+
+    <section class="panel review-card" aria-labelledby="review-title">
+      <h2 id="review-title">审核候选记录</h2>
+      <label class="review-field">选择归档包中的 candidates.json
+        <input id="review-file" type="file" accept=".json,application/json">
+      </label>
+      <p id="review-message" role="status"></p>
+      <form id="review-form" hidden>
+        <label class="review-field">选择候选记录
+          <select id="review-choice"></select>
+        </label>
+        <dl id="review-details"></dl>
+        <a id="review-source" href="#" target="_blank" rel="noopener noreferrer">打开原始报道</a>
+        <label class="review-confirm">
+          <input id="review-confirm" type="checkbox" required>
+          我已核对原文、舰艇、事件日期、报道日期及概略区域，同意生成审核申请。
+        </label>
+        <button class="control" type="submit" id="review-download" disabled>下载审核申请</button>
+      </form>
+    </section>
+
+    <section class="panel review-card" aria-labelledby="rollback-title">
+      <h2 id="rollback-title">申请历史库回退</h2>
+      <form id="rollback-form">
+        <label class="review-field">目标版本的完整 Git 提交 SHA
+          <input id="rollback-ref" type="text" autocomplete="off" spellcheck="false" required
+                 pattern="[0-9a-fA-F]{40}" maxlength="40">
+        </label>
+        <label class="review-confirm">
+          <input type="checkbox" required>
+          我已确认目标版本，同意生成待审回退稿。
+        </label>
+        <button class="control" type="submit">下载回退申请</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

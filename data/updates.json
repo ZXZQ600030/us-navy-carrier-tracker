@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "phase5-public-history",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "dvids",
+        "usni"
+      ],
+      "summary": {
+        "zh": "补核两条有日期的母港资料，并收录五条已结束部署或维护阶段的记录。",
+        "en": "Checked two dated homeport references and added five records of completed deployments or maintenance stages."
+      }
+    },
+    {
+      "id": "phase4-history-verification",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "navsource",
+        "usni",
+        "hii"
+      ],
+      "summary": {
+        "zh": "依据独立舰史档案补核 8 条历史服役日期。新增 2 条已结束部署的公开报道，并补充 CVN-79 预验收佐证。",
+        "en": "Checked eight historical commissioning dates against an independent naval archive. Added two completed-deployment reports and corroboration of CVN-79 preliminary acceptance."
+      }
+    },
+    {
+      "id": "phase3-public-access-retry",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "navy",
+        "nvr",
+        "usni",
+        "dvids",
+        "navsea",
+        "hii",
+        "crs"
+      ],
+      "summary": {
+        "zh": "网络设置生效后，核对 41 个档案字段并收录 5 条达到时滞要求的历史资料。官网与 NAVSEA 仍拒绝访问，NVR 上游超时，当前正式名录仍待核实。",
+        "en": "After the network change, 41 profile fields were verified and five historical records met the delay. Navy.mil and NAVSEA still denied access, and NVR timed out upstream, so the official current roster remains unconfirmed."
+      }
+    },
+    {
+      "id": "phase3-source-check",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "blocked",
+      "sourceIds": [
+        "navy",
+        "nvr",
+        "usni",
+        "dvids",
+        "navsea",
+        "hii"
+      ],
+      "summary": {
+        "zh": "尝试访问六类来源的首页与资料入口，云代理返回 403。未更新现役名录，未新增已核验公开记录。",
+        "en": "The proxy returned 403 for the six source sites and the tested endpoints. The active roster was not updated and no verified public records were added."
+      }
+    },
+    {
+      "id": "phase3-archive-migration",
+      "date": "2026-12-02",
+      "type": "data",
+      "state": "completed",
+      "sourceIds": [],
+      "summary": {
+        "zh": "归档旧版 2025-01-01 快照，分离舰艇字段、历史公开资料、演示数据和更新日志。",
+        "en": "Archived the existing 2025-01-01 snapshot and split profiles, public history, presentation demos, and the update log."
+      }
+    }
+  ]
+}

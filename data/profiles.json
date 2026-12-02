@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2025-01-01",
+  "snapshotSourceUrl": "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json",
+  "freshnessDays": 365,
+  "currentRoster": {
+    "count": null,
+    "state": "pending",
+    "verifiedAt": null,
+    "attemptedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/",
+      "https://www.nvr.navy.mil/"
+    ],
+    "referenceNotes": [
+      {
+        "date": "2025-12-04",
+        "url": "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf",
+        "label": {
+          "zh": "国会研究处报告记载当时有 11 艘，舷号为 CVN-68 至 CVN-78。",
+          "en": "The CRS report documented 11 carriers, CVN-68 through CVN-78, at the time."
+        }
+      },
+      {
+        "date": "2026-10-05",
+        "url": "https://www.dvidshub.net/news/576355/one-step-closer-fleet-pcu-john-f-kennedy-begins-its-next-chapter",
+        "label": {
+          "zh": "海军公开报道仍称 CVN-79 为预服役单位，资料只反映报道时点。",
+          "en": "The Navy report identified CVN-79 as a pre-commissioning unit at the time of publication."
+        }
+      },
+      {
+        "date": "2026-09-29",
+        "url": "https://www.hii.com/news/hiis-newport-news-shipbuilding-achieves-preliminary-acceptance-of-john-f-kennedy-cvn-79",
+        "label": {
+          "zh": "HII 公告记载 CVN-79 当时达成预验收，正式交付及服役须另行核对。",
+          "en": "HII reported preliminary acceptance of CVN-79 on this date. Formal delivery and commissioning require separate evidence."
+        }
+      }
+    ]
+  },
+  "ships": [
+    {
+      "id": "CVN-68",
+      "fields": {
+        "hull": {
+          "value": "CVN-68",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1975-05-03",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/559617/uss-nimitz-conducts-milestone-departure-naval-base-kitsap"
+          ],
+          "asOf": "2026-03-07"
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators"
+          ],
+          "asOf": "2026-11-09"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "尼米兹号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/559617/uss-nimitz-conducts-milestone-departure-naval-base-kitsap"
+          ],
+          "asOf": "2026-03-07"
+        }
+      }
+    },
+    {
+      "id": "CVN-69",
+      "fields": {
+        "hull": {
+          "value": "CVN-69",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1977-10-18",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/69.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments"
+          ],
+          "asOf": "2021-07-18"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "德怀特·D·艾森豪威尔号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Dwight D. Eisenhower",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/07/20/carrier-dwight-d-eisenhower-returns-home-following-seven-month-fight-with-houthi-drones-missiles"
+          ],
+          "asOf": "2024-07-20"
+        }
+      }
+    },
+    {
+      "id": "CVN-70",
+      "fields": {
+        "hull": {
+          "value": "CVN-70",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1982-03-13",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/70.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/545615/carl-vinson-carrier-strike-group-returns-9-month-deployment"
+          ],
+          "asOf": "2025-08-14"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "卡尔·文森号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Carl Vinson",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/545615/carl-vinson-carrier-strike-group-returns-9-month-deployment"
+          ],
+          "asOf": "2025-08-14"
+        }
+      }
+    },
+    {
+      "id": "CVN-71",
+      "fields": {
+        "hull": {
+          "value": "CVN-71",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1986-10-25",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/71.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east"
+          ],
+          "asOf": "2024-10-15"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "西奥多·罗斯福号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Theodore Roosevelt",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east"
+          ],
+          "asOf": "2024-10-15"
+        }
+      }
+    },
+    {
+      "id": "CVN-72",
+      "fields": {
+        "hull": {
+          "value": "CVN-72",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1989-11-11",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/72.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "圣迭戈，美国",
+            "en": "San Diego, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2025/12/29/usni-news-fleet-and-marine-tracker-dec-29-2025"
+          ],
+          "asOf": "2025-12-29"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "亚伯拉罕·林肯号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Abraham Lincoln",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/12/20/abraham-lincoln-carrier-strike-group-back-home-after-pacific-middle-east-deployment"
+          ],
+          "asOf": "2024-12-20"
+        }
+      }
+    },
+    {
+      "id": "CVN-73",
+      "fields": {
+        "hull": {
+          "value": "CVN-73",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1992-07-04",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/73.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "横须贺，日本",
+            "en": "Yokosuka, Japan"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "乔治·华盛顿号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS George Washington",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/07/25/uss-ronald-reagan-uss-george-washington-begin-carrier-hull-swap-in-san-diego"
+          ],
+          "asOf": "2024-07-25"
+        }
+      }
+    },
+    {
+      "id": "CVN-74",
+      "fields": {
+        "hull": {
+          "value": "CVN-74",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1995-12-09",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/74.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "约翰·C·斯坦尼斯号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS John C. Stennis",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/147498/dpia-complete-stennis-looks-ahead"
+          ],
+          "asOf": "2014-11-10"
+        }
+      }
+    },
+    {
+      "id": "CVN-75",
+      "fields": {
+        "hull": {
+          "value": "CVN-75",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "1998-07-25",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/576120/uss-harry-s-truman-departs-norfolk-begins-move-newport-news-rcoh"
+          ],
+          "asOf": "2026-10-01"
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "哈里·S·杜鲁门号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Harry S. Truman",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/576120/uss-harry-s-truman-departs-norfolk-begins-move-newport-news-rcoh"
+          ],
+          "asOf": "2026-10-01"
+        }
+      }
+    },
+    {
+      "id": "CVN-76",
+      "fields": {
+        "hull": {
+          "value": "CVN-76",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "2003-07-12",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/76.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "布雷默顿，美国",
+            "en": "Bremerton, USA"
+          },
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
+          ]
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "罗纳德·里根号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Ronald Reagan",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2024/07/25/uss-ronald-reagan-uss-george-washington-begin-carrier-hull-swap-in-san-diego"
+          ],
+          "asOf": "2024-07-25"
+        }
+      }
+    },
+    {
+      "id": "CVN-77",
+      "fields": {
+        "hull": {
+          "value": "CVN-77",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "2009-01-10",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.navsource.net/archives/02/77.htm"
+          ],
+          "asOf": null
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2023/04/24/carrier-uss-george-h-w-bush-returns-from-8-month-mediterranean-deployment"
+          ],
+          "asOf": "2023-04-24"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "乔治·H·W·布什号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS George H.W. Bush",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.usni.org/2023/04/24/carrier-uss-george-h-w-bush-returns-from-8-month-mediterranean-deployment"
+          ],
+          "asOf": "2023-04-24"
+        }
+      }
+    },
+    {
+      "id": "CVN-78",
+      "fields": {
+        "hull": {
+          "value": "CVN-78",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "class": {
+          "value": "ford",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "commissioned": {
+          "value": "2017-07-22",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2025-12-04"
+        },
+        "homePort": {
+          "value": {
+            "zh": "诺福克，美国",
+            "en": "Norfolk, USA"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/433992/gerald-r-ford-carrier-strike-group-returns-homeport-concluding-inaugural-deployment"
+          ],
+          "asOf": "2022-11-26"
+        },
+        "serviceStatus": {
+          "value": null,
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML",
+            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
+          ]
+        },
+        "nameZh": {
+          "value": "杰拉尔德·R·福特号",
+          "state": "pending",
+          "verifiedAt": null,
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+          ]
+        },
+        "nameEn": {
+          "value": "USS Gerald R. Ford",
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.dvidshub.net/news/433992/gerald-r-ford-carrier-strike-group-returns-homeport-concluding-inaugural-deployment"
+          ],
+          "asOf": "2022-11-26"
+        }
+      }
+    }
+  ]
+}

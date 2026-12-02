@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "minimumDelayDays": 90,
+  "records": [
+    {
+      "id": "2026-nimitz-international-review",
+      "hull": "CVN-68",
+      "title": {
+        "zh": "尼米兹号参加国际海军检阅",
+        "en": "Nimitz participates in International Naval Review"
+      },
+      "region": {
+        "zh": "北大西洋西部",
+        "en": "Western North Atlantic"
+      },
+      "eventDate": "2026-07-04",
+      "reportDate": "2026-07-04",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/569379/us-navy-kicks-off-historic-international-naval-review-250-new-york-harbor",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2025-vinson-deployment-completed",
+      "hull": "CVN-70",
+      "title": {
+        "zh": "卡尔·文森号结束部署返回母港",
+        "en": "Carl Vinson returns from completed deployment"
+      },
+      "region": {
+        "zh": "美军第 3、第 5 和第 7 舰队责任区",
+        "en": "U.S. 3rd, 5th and 7th Fleet areas"
+      },
+      "eventDate": "2025-08-14",
+      "reportDate": "2025-08-14",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/545615/carl-vinson-carrier-strike-group-returns-9-month-deployment",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-vinson-rimpac",
+      "hull": "CVN-70",
+      "title": {
+        "zh": "卡尔·文森号抵达环太平洋军演集结区",
+        "en": "Carl Vinson arrives for RIMPAC"
+      },
+      "region": {
+        "zh": "中太平洋",
+        "en": "Central Pacific"
+      },
+      "eventDate": "2024-06-25",
+      "reportDate": "2024-06-26",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/video/928776/uss-carl-vinson-arrives-pearl-harbor-rimpac-2024",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2023-bush-deployment-completed",
+      "hull": "CVN-77",
+      "title": {
+        "zh": "乔治·H·W·布什号结束地中海部署",
+        "en": "George H.W. Bush completes Mediterranean deployment"
+      },
+      "region": {
+        "zh": "地中海",
+        "en": "Mediterranean Sea"
+      },
+      "eventDate": "2023-04-23",
+      "reportDate": "2023-04-24",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2023/04/24/carrier-uss-george-h-w-bush-returns-from-8-month-mediterranean-deployment",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2022-ford-deployment-completed",
+      "hull": "CVN-78",
+      "title": {
+        "zh": "福特号结束首次部署",
+        "en": "Gerald R. Ford completes inaugural deployment"
+      },
+      "region": {
+        "zh": "北大西洋及欧洲近海",
+        "en": "North Atlantic and European waters"
+      },
+      "eventDate": "2022-11-26",
+      "reportDate": "2022-11-26",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/433992/gerald-r-ford-carrier-strike-group-returns-homeport-concluding-inaugural-deployment",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-10-15-cvn-71-completed-deployment",
+      "hull": "CVN-71",
+      "title": {
+        "zh": "西奥多·罗斯福号完成部署后返回",
+        "en": "Theodore Roosevelt returns from completed deployment"
+      },
+      "region": {
+        "zh": "太平洋与中东海域",
+        "en": "Pacific and Middle Eastern waters"
+      },
+      "eventDate": "2024-10-15",
+      "reportDate": "2024-10-15",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-12-20-cvn-72-completed-deployment",
+      "hull": "CVN-72",
+      "title": {
+        "zh": "亚伯拉罕·林肯号完成部署后返回",
+        "en": "Abraham Lincoln returns from completed deployment"
+      },
+      "region": {
+        "zh": "太平洋与中东海域",
+        "en": "Pacific and Middle Eastern waters"
+      },
+      "eventDate": "2024-12-20",
+      "reportDate": "2024-12-20",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/12/20/abraham-lincoln-carrier-strike-group-back-home-after-pacific-middle-east-deployment",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2026-vinson-maintenance-completed",
+      "hull": "CVN-70",
+      "title": {
+        "zh": "卡尔·文森号完成计划性维护",
+        "en": "Carl Vinson completes planned maintenance"
+      },
+      "region": {
+        "zh": "东太平洋沿岸",
+        "en": "Eastern Pacific coast"
+      },
+      "eventDate": "2026-06-12",
+      "reportDate": "2026-06-30",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/568980/uss-carl-vinson-completes-planned-incremental-availability",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2025-nimitz-deployment-completed",
+      "hull": "CVN-68",
+      "title": {
+        "zh": "尼米兹号结束部署返回当时母港",
+        "en": "Nimitz returns to its then-homeport after deployment"
+      },
+      "region": {
+        "zh": "美军第 3、第 5 和第 7 舰队责任区",
+        "en": "U.S. 3rd, 5th and 7th Fleet areas"
+      },
+      "eventDate": "2025-12-16",
+      "reportDate": "2025-12-16",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/554498/nimitz-returns-homeport",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2025-truman-deployment-completed",
+      "hull": "CVN-75",
+      "title": {
+        "zh": "哈里·S·杜鲁门号结束部署返回",
+        "en": "Harry S. Truman returns from completed deployment"
+      },
+      "region": {
+        "zh": "红海及邻近海域",
+        "en": "Red Sea and adjacent waters"
+      },
+      "eventDate": "2025-06-01",
+      "reportDate": "2025-06-01",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2025/06/01/uss-harry-s-truman-is-back",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-stennis-dry-dock-phase-ended",
+      "hull": "CVN-74",
+      "title": {
+        "zh": "斯坦尼斯号结束大修的干船坞阶段",
+        "en": "John C. Stennis completes the dry-dock phase of overhaul"
+      },
+      "region": {
+        "zh": "北大西洋西部沿岸",
+        "en": "Western North Atlantic coast"
+      },
+      "eventDate": "2024-04-08",
+      "reportDate": "2024-06-18",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/06/18/carrier-uss-john-c-stennis-overhaul-delayed-work-will-take-more-than-5-years-to-complete",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2021-eisenhower-deployment-completed",
+      "hull": "CVN-69",
+      "title": {
+        "zh": "艾森豪威尔号结束连续部署返回",
+        "en": "Dwight D. Eisenhower returns from back-to-back deployments"
+      },
+      "region": {
+        "zh": "中东海域",
+        "en": "Middle Eastern waters"
+      },
+      "eventDate": "2021-07-18",
+      "reportDate": "2021-07-18",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    }
+  ]
+}

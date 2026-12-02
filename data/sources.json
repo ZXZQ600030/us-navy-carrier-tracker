@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "navy",
+      "name": {
+        "zh": "美国海军官网",
+        "en": "U.S. Navy"
+      },
+      "url": "https://www.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "limited",
+      "endpoints": [
+        {
+          "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/",
+          "label": {
+            "zh": "舰种资料页",
+            "en": "Carrier fact file"
+          },
+          "httpStatus": 403
+        },
+        {
+          "url": "https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=663&max=10",
+          "label": {
+            "zh": "RSS 候选入口",
+            "en": "RSS candidate"
+          },
+          "httpStatus": 403
+        },
+        {
+          "url": "https://www.navy.mil/RSS/",
+          "label": {
+            "zh": "RSS 目录候选入口",
+            "en": "Candidate RSS directory"
+          },
+          "httpStatus": 403
+        }
+      ],
+      "nextStep": {
+        "zh": "主站返回站点侧拒绝访问，所测 RSS 入口同样受限。",
+        "en": "The site returned an access denial. The tested RSS endpoints were also restricted."
+      },
+      "httpStatus": 403
+    },
+    {
+      "id": "nvr",
+      "name": {
+        "zh": "美国海军舰艇登记册",
+        "en": "Naval Vessel Register"
+      },
+      "url": "https://www.nvr.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "limited",
+      "endpoints": [
+        {
+          "url": "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
+          "label": {
+            "zh": "舰艇详情候选入口",
+            "en": "Candidate ship record"
+          },
+          "httpStatus": 503
+        },
+        {
+          "url": "https://nvr.navy.mil/",
+          "label": {
+            "zh": "备用域名",
+            "en": "Alternate hostname"
+          },
+          "httpStatus": 503
+        },
+        {
+          "url": "https://www.nvr.navy.mil/nvr/getHull.htm?shipId=5296",
+          "label": {
+            "zh": "另一单舰档案入口",
+            "en": "Alternate ship record"
+          },
+          "httpStatus": 503
+        }
+      ],
+      "nextStep": {
+        "zh": "HTTPS 隧道已建立，但上游连接超时。正式现役名录与总数仍待核实。",
+        "en": "The HTTPS tunnel succeeded, but the upstream connection timed out. The official current roster and count are unconfirmed."
+      },
+      "httpStatus": 503
+    },
+    {
+      "id": "usni",
+      "name": {
+        "zh": "USNI News",
+        "en": "USNI News"
+      },
+      "url": "https://news.usni.org/",
+      "checkedAt": "2026-12-02",
+      "access": "accessible",
+      "endpoints": [
+        {
+          "url": "https://news.usni.org/feed",
+          "label": {
+            "zh": "RSS（已确认）",
+            "en": "Verified RSS"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "nextStep": {
+        "zh": "正文与 RSS 均可访问。RSS 实测返回 RSS 2.0 XML，可用于发现报道，随后人工核对原文。",
+        "en": "Articles and RSS are accessible. The feed returned RSS 2.0 XML and can be used to discover articles for manual review."
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "dvids",
+      "name": {
+        "zh": "美国国防视觉信息分发服务",
+        "en": "DVIDS"
+      },
+      "url": "https://www.dvidshub.net/",
+      "checkedAt": "2026-12-02",
+      "access": "accessible",
+      "endpoints": [
+        {
+          "url": "https://www.dvidshub.net/rss/news",
+          "label": {
+            "zh": "新闻 RSS",
+            "en": "News RSS"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.dvidshub.net/rss/unit/771",
+          "label": {
+            "zh": "单位 RSS 示例",
+            "en": "Example unit RSS"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://api.dvidshub.net/docs",
+          "label": {
+            "zh": "公开 API 文档",
+            "en": "Public API documentation"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://api.dvidshub.net/docs/search_api",
+          "label": {
+            "zh": "搜索 API 文档",
+            "en": "Search API reference"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://api.dvidshub.net/docs/tos",
+          "label": {
+            "zh": "服务条款",
+            "en": "Terms of service"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "nextStep": {
+        "zh": "已验证新闻 RSS 和单位 RSS。JSON 搜索 API 文档可访问，需注册获取密钥。本次仅验证文档。",
+        "en": "The news and unit RSS feeds were verified. JSON search API documentation is accessible and a registered access key is required. Only the documentation was tested."
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "navsea",
+      "name": {
+        "zh": "美国海军海上系统司令部",
+        "en": "NAVSEA"
+      },
+      "url": "https://www.navsea.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "limited",
+      "endpoints": [
+        {
+          "url": "https://www.navsea.navy.mil/Media/News/",
+          "label": {
+            "zh": "新闻归档",
+            "en": "News archive"
+          },
+          "httpStatus": 403
+        },
+        {
+          "url": "https://www.navsea.navy.mil/RSS/",
+          "label": {
+            "zh": "RSS 目录候选入口",
+            "en": "Candidate RSS directory"
+          },
+          "httpStatus": 403
+        }
+      ],
+      "nextStep": {
+        "zh": "主站返回站点侧拒绝访问，所测 RSS 入口同样受限。",
+        "en": "The site returned an access denial. The tested RSS endpoints were also restricted."
+      },
+      "httpStatus": 403
+    },
+    {
+      "id": "hii",
+      "name": {
+        "zh": "HII",
+        "en": "HII"
+      },
+      "url": "https://www.hii.com/",
+      "checkedAt": "2026-12-02",
+      "access": "accessible",
+      "endpoints": [
+        {
+          "url": "https://www.hii.com/newsroom",
+          "label": {
+            "zh": "新闻室",
+            "en": "Newsroom"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.hii.com/news/hiis-newport-news-shipbuilding-achieves-preliminary-acceptance-of-john-f-kennedy-cvn-79",
+          "label": {
+            "zh": "CVN-79 原始公告",
+            "en": "CVN-79 original release"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.hii.com/sitemap.xml",
+          "label": {
+            "zh": "网站地图",
+            "en": "Sitemap"
+          },
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.hii.com/feed",
+          "label": {
+            "zh": "旧 RSS 入口",
+            "en": "Legacy feed"
+          },
+          "httpStatus": 404
+        }
+      ],
+      "nextStep": {
+        "zh": "新闻室及原始新闻稿可访问。旧 /feed/ 入口返回 404，未确认公开 API 或新 RSS。",
+        "en": "The newsroom and original releases are accessible. The old /feed/ returned 404. A public API and replacement RSS feed remain unconfirmed."
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "crs",
+      "name": {
+        "zh": "美国国会研究处",
+        "en": "Congressional Research Service"
+      },
+      "url": "https://www.congress.gov/crs-product/RS20643",
+      "checkedAt": "2026-12-02",
+      "access": "accessible",
+      "httpStatus": 200,
+      "nextStep": {
+        "zh": "固定版本报告可用于有日期的历史名录交叉核对。",
+        "en": "The versioned report supports cross-checking the roster at its publication date."
+      },
+      "endpoints": [
+        {
+          "url": "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf",
+          "label": {
+            "zh": "2025-12-04 报告 PDF",
+            "en": "2025-12-04 report PDF"
+          },
+          "httpStatus": 200
+        }
+      ]
+    },
+    {
+      "id": "navsource",
+      "name": {
+        "zh": "NavSource 独立舰史档案",
+        "en": "NavSource Naval History"
+      },
+      "url": "https://www.navsource.net/archives/02idx.htm",
+      "access": "accessible",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-02",
+      "nextStep": {
+        "zh": "用于复核服役仪式等历史事实，条目含海军历史影像及资料。当前正式在籍状态需另行核验。",
+        "en": "Used to cross-check historical commissioning facts, with historical Navy imagery and references. Current official register status requires separate evidence."
+      },
+      "endpoints": [
+        {
+          "url": "https://www.navsource.net/archives/02/77.htm",
+          "label": {
+            "zh": "舰史档案示例",
+            "en": "Example ship archive"
+          },
+          "httpStatus": 200
+        }
+      ]
+    }
+  ]
+}
