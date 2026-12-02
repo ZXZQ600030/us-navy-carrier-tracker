@@ -26,7 +26,7 @@
 
 1. 下载成功审核或回退运行的产物，打开 `run.json`，确认 `baseCommit` 仍是开发分支最新提交。若已更新，先在最新提交上重跑相同申请。
 2. 检查 `reviewed/data/` 中的 `public-history.json`、`updates.json` 和 `archive-status.json`。在 GitHub 中切到同一开发分支，进入 `data` 文件夹，用 **Add file → Upload files** 一次上传这三个文件。
-3. 在提交前将草稿 PR 的 **Files changed** 与原意比对。正常审批只新增所选记录。更新后浏览新版预览，并按既有流程移除 `archive/review.json`，使后续 PR 试跑回到采集模式。
+3. 上传前核对回退目标或所选候选。提交后在草稿 PR 的 **Files changed** 查看差异。正常审批只新增所选记录。更新后浏览新版预览，并移除 `archive/review.json`，使后续 PR 试跑回到采集模式。
 4. 如只记录一次成功采集，更新 `archive-status.json` 中的 `lastSuccessfulRun`，保留数据库更新时间。页面显示已归档的成功时间和运行链接，采用北京时间。日志和时间不会因一次失败运行而被清空。
 
 新资料外部补充可通过[Excel 或 JSON 模板](../templates/)交付给档案审核者。模板以 `pending` 状态收集证据，不能作为正式网页数据库直接上传。历史记录进入正式库前须阅读原文，舰艇档案按字段审核。
