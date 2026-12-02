@@ -14,7 +14,7 @@
 | HII | 首页、新闻室、原始新闻稿和网站地图可访问。旧 RSS 返回 404 | 通过新闻室人工核对有关建造与交付的公告。公开 API 和新版 RSS 未确认。 [新闻室](https://www.hii.com/newsroom) · [网站地图](https://www.hii.com/sitemap.xml) |
 | 美国国会研究处 | Congress.gov 报告和固定版 PDF 可访问 | 用于核对来源日期明确的历史名录。 [2025-12-04 报告](https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf) |
 
-## 第三阶段核验覆盖范围
+## 第三阶段核验覆盖范围（旧版记录）
 
 - 旧版舰艇档案以 2025-01-01 快照为底。CRS 的 2025-12-04 版报告记载当时的航母力量为 11 艘，CVN-68 至 CVN-77 为尼米兹级，CVN-78 为福特级。
 - 本次核对了 11 艘档案的英文舰名、舷号及舰级，另核对了 3 条服役日期和 5 条有日期的母港资料。尼米兹号的母港更新为美国诺福克，依据美国海军于 2026-11-09 公开发布的报道。较旧的母港佐证仍会提示过期。 [尼米兹号报道](https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators)
@@ -30,7 +30,7 @@
 ## 数据维护
 
 - `profiles.json` 的每个字段使用 `value`、`state`、`sourceUrls`、`verifiedAt` 和 `attemptedAt`。中英文舰名分开记录。核对成功后，记录原文链接、原文日期 `asOf` 和实际核实日期 `verifiedAt`，将状态记为 `verified`。其他字段保留候选来源与尝试日期。
-- `public-history.json` 的记录采用 `id`、中英文 `title`、可选 `hull`、中英文概略 `region`、`eventDate`、可选 `eventEndDate`、`reportDate`、`sourceId`、`originalUrl` 和 `verification`（含 `state` 与 `verifiedAt`）。事件结束和报道发布均至少满 90 天，且核验通过后，记录才在网页和公开历史工作表展示。使用宽泛的区域文字和已结束的历史事件，不记录或发布精确位置、轨迹或未来路线。
+- `public-history.json` 的记录采用 `id`、中英文 `title`、可选 `hull`、中英文概略 `region`、`eventDate`、可选 `eventEndDate`、`reportDate`、`sourceId`、`originalUrl` 和 `verification`（含 `state` 与 `verifiedAt`）。可选 `activityType` 记录历史事件类别，`mapRegionId` 关联经原文支持的宽泛区域。待审记录或缺乏地理佐证的记录不产生地图区域。事件结束和报道发布均至少满 90 天，且核验通过后，记录才在网页和公开历史工作表展示。使用宽泛的区域文字和已结束的历史事件，不记录或发布精确位置、轨迹或未来路线。
 - `sources.json` 中维护机构 ID、书目入口、访问结果、检查日期。访问结果可用 `proxyDenied`、`accessible` 或 `limited`。 `updates.json` 的新日志条目包括唯一 ID、日期、类别、结果、关联来源 ID 及中英文摘要。日期格式统一为 `YYYY-MM-DD`。
 - 数据缺失用 `null` 表示。保留 `demo.json` 的演示标记，避免把演示事件、区域或运用状态写入真实公开资料。
 
@@ -45,3 +45,7 @@ NavSource 独立舰史档案的 8 个单舰条目均可访问，与旧版档案�
 通过 USNI News 原文追加了 CVN-69 和 CVN-72 的有日期母港佐证，核验日期与来源日期分开。当前正式现役名录及总数、各舰当前正式服役情况、中文译名和其余四艘母港仍待补证。 [CVN-69 报道](https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments) · [CVN-72 报道](https://news.usni.org/2025/12/29/usni-news-fleet-and-marine-tracker-dec-29-2025)
 
 本阶段从 DVIDS 和 USNI News 原文新增五条历史记录，涵盖已结束部署、完成的计划维护及大修中已经结束的干船坞阶段。大修的后续进度和计划日期未纳入记录。未重新请求先前访问受限的美国海军主站、NVR 或 NAVSEA。
+
+## V1.1
+
+最新覆盖范围、名录来源日期与未核实事项见 [V1.1 数据核验](v1.1-data-review.md)。

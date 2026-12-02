@@ -11,7 +11,10 @@ on:
       mode:
         description: "collect（采集）/ approve（审核）/ rollback（回退）"
         type: choice
-        choices: [collect, approve, rollback]
+        options:
+          - collect
+          - approve
+          - rollback
         default: collect
         required: true
       review_digest:
@@ -26,7 +29,7 @@ permissions:
 
 jobs:
   archive:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'carrier-tracker-dashboard')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && contains(fromJSON('["carrier-tracker-dashboard","v1.1-verified-data"]'), github.event.pull_request.head.ref))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:

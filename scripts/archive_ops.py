@@ -30,7 +30,9 @@ REGIONS = {
     "indian-ocean": {"zh": "印度洋", "en": "Indian Ocean"},
 }
 RECORD_KEYS = {"id", "hull", "title", "region", "eventDate", "eventEndDate", "reportDate",
-               "sourceId", "originalUrl", "verification"}
+               "sourceId", "originalUrl", "verification", "activityType", "mapRegionId"}
+
+ACTIVITY_TYPES = {"deployment", "maintenance", "overhaul", "exercise", "ceremony", "portVisit", "transition"}
 
 
 def read_json(path):
@@ -202,9 +204,13 @@ def validate_database(database, now, source_ids):
         raise ValueError("unsupported schema or insufficient publication delay")
     cutoff = now - timedelta(days=database["minimumDelayDays"])
     ids, urls = set(), set()
+    map_regions = read_json(ROOT / "data" / "history-regions.json")
     for record in database["records"]:
         if set(record) - RECORD_KEYS or record["sourceId"] not in source_ids:
             raise ValueError("unexpected history fields or unknown source")
+        if ("activityType" in record and record["activityType"] not in ACTIVITY_TYPES
+                or "mapRegionId" in record and record["mapRegionId"] not in map_regions):
+            raise ValueError("unexpected historical activity type or map region")
         if any(not isinstance(record[key].get(lang), str) or not record[key][lang].strip()
                for key in ("title", "region") for lang in ("zh", "en")):
             raise ValueError("historical records require bilingual titles and broad regions")

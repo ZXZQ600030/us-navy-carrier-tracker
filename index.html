@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="美国海军航空母舰公开档案与历史部署区域演示。">
+  <meta name="description" content="美国海军航空母舰已核验档案与滞后公开历史资料。">
   <title>US Navy Carrier Tracker</title>
   <link rel="icon" href="./assets/anchor.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
@@ -36,37 +36,43 @@
       <div class="hero">
         <div>
           <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
-          <p data-i18n="subtitle">查询航母历史档案、公开资料核验情况与部署区域演示。</p>
+          <p data-i18n="subtitle">查阅有来源的舰艇档案及已结束的公开历史活动。</p>
         </div>
         <div class="hero-meta">
-          <span class="demo-badge"><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
-          <div class="snapshot"><span data-icon="calendar"></span><span id="roster-date" data-i18n="snapshot">名录快照</span></div>
+          <span class="demo-badge" id="demo-badge" hidden><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
+          <a class="control" id="mode-link" href="?mode=demo" data-i18n="demoMode">演示模式</a>
         </div>
       </div>
-      <aside id="roster-alert" class="verification-banner" hidden></aside>
       <div class="metrics" id="metrics" aria-label="舰队状态统计"></div>
+      <aside id="roster-alert" class="roster-context" hidden></aside>
       <p id="load-error" class="error" role="alert" hidden></p>
       <noscript><p class="error">请启用 JavaScript 以加载仪表盘。 Enable JavaScript to load the dashboard.</p></noscript>
     </section>
 
-    <section class="panel map-panel" aria-labelledby="map-title">
+    <section class="panel map-panel" id="historical-map" aria-labelledby="map-title">
       <div class="panel-heading">
         <div class="section-title">
           <span class="section-icon" data-icon="globe"></span>
           <div>
-            <h2 id="map-title" data-i18n="mapTitle">全球态势地图</h2>
-            <p data-i18n="mapSubtitle">仅展示历史时期的概略区域示例。</p>
+            <h2 id="map-title" data-i18n="mapTitle">历史活动地图</h2>
+            <p data-i18n="mapSubtitle">已核验且距事件结束和报道发布至少 90 天。</p>
           </div>
         </div>
         <button type="button" class="reset control" id="reset-map" disabled><span data-icon="target"></span><span data-i18n="resetMap">重置视图</span></button>
       </div>
+      <form id="map-filters" class="map-filters" hidden>
+        <label><span data-i18n="filterShip">舰名或舷号</span><input id="ship-filter" type="search" list="ship-options" autocomplete="off"><datalist id="ship-options"></datalist></label>
+        <label><span data-i18n="activityKind">历史活动类型</span><select id="activity-filter"><option value="all" data-i18n="all">全部</option></select></label>
+        <button type="button" class="control" id="clear-map-filters" data-i18n="clear">清除查询</button>
+      </form>
       <div class="map-layout">
-        <div id="map" role="region" aria-label="全球历史部署区域演示地图"></div>
+        <div id="map" role="region" aria-label="全球历史活动地图"></div>
         <aside class="map-sidebar">
-          <h3 data-i18n="regionTitle">历史区域示例</h3>
-          <p data-i18n="regionHint">选择区域以查看地图。</p>
+          <h3 data-i18n="regionTitle">已核验概略区域</h3>
+          <p data-i18n="regionHint">选择区域查看舰艇和原始报道。</p>
           <div id="regions" class="region-list"></div>
-          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">区域为模拟示意，与具体舰艇无关联。</span></p>
+          <div id="region-details" class="region-details" aria-live="polite"></div>
+          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">边界为概略示意。缺少足够区域依据的记录只列入历史表。</span></p>
         </aside>
       </div>
     </section>
@@ -77,7 +83,7 @@
           <span class="section-icon" data-icon="ship"></span>
           <div>
             <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
-            <p data-i18n="fleetSubtitle">浏览历史舰艇档案。筛选依据为模拟状态。</p>
+            <p data-i18n="fleetSubtitle">逐项查看舰艇来源、日期及核验状态。</p>
           </div>
         </div>
         <div class="export-tools">
@@ -108,7 +114,7 @@
                 <th scope="col" data-i18n="class">舰级</th>
                 <th scope="col" data-i18n="homePort">母港</th>
                 <th scope="col" data-i18n="commissioned">服役日期</th>
-                <th scope="col" data-i18n="status">演示状态</th>
+                <th scope="col" id="fleet-status-heading" data-i18n="serviceStatus">正式服役记录</th>
                 <th scope="col" data-i18n="recordDate">资料日期</th>
               </tr>
             </thead>
@@ -123,18 +129,11 @@
         <span class="section-icon" data-icon="calendar"></span>
         <div>
           <h2 id="history-title" data-i18n="historyTitle">历史资料</h2>
-          <p data-i18n="historySubtitle">查询经过核验且已归档的公开报道，或切换到演示记录。</p>
+          <p data-i18n="historySubtitle">查询已核验公开报道及历史活动类型。</p>
         </div>
       </div>
       <p id="research-error" class="error" role="alert" data-i18n="researchFailed" hidden>历史资料或更新日志加载失败。</p>
       <form id="history-filters" class="history-filters">
-        <label>
-          <span data-i18n="historyKind">资料类型</span>
-          <select name="dataset">
-            <option value="public" data-i18n="publicOnly">已核验公开资料</option>
-            <option value="demo" data-i18n="demoOnly">演示记录</option>
-          </select>
-        </label>
         <label><span data-i18n="keyword">舰名、舷号、区域或来源</span><input type="search" name="query"></label>
         <label><span data-i18n="from">事件起始日期</span><input type="date" name="from"></label>
         <label><span data-i18n="to">事件结束日期</span><input type="date" name="to"></label>

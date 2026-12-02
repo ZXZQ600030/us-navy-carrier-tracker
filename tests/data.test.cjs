@@ -171,3 +171,36 @@ test('land polygons are split at the date line, preventing false lines across oc
     }
   }
 });
+
+test('formal view uses the dated roster and maps only verified reports with geographic evidence', async () => {
+  const { activityTypes, groupRegions, publicRecords, searchRecords, shipMatches, toFleet } = await import('../archive.mjs');
+  const regions = require('../data/history-regions.json');
+  const { asOf, verifiedAt, sourceUrl, hulls } = profiles.verifiedRoster;
+  checkDate(asOf);
+  checkDate(verifiedAt);
+  assert.ok(profiles.snapshotDate < asOf && asOf <= verifiedAt);
+  assert.equal(new URL(sourceUrl).hostname, 'www.congress.gov');
+  const { fleet, regions: demoRegions, rosterDate } = toFleet(profiles);
+  assert.deepEqual(fleet.map(({ hull }) => hull), hulls);
+  assert.equal(rosterDate, asOf);
+  assert.deepEqual(demoRegions, []);
+  assert.ok(fleet.every(({ demoStatus }) => demoStatus === 'unknown'));
+  const records = publicRecords(history);
+  const mapped = groupRegions(records, regions);
+  assert.ok(mapped.length > 0);
+  assert.ok(mapped.flatMap(({ records }) => records).length < records.length);
+  assert.ok(records.every(({ activityType }) => !activityType || activityTypes.includes(activityType)));
+  for (const { bounds, name, records } of mapped) {
+    checkBilingual(name);
+    const [[south, west], [north, east]] = bounds;
+    assert.ok(south >= -85 && north <= 85 && north - south >= 10);
+    assert.ok(west >= -180 && east <= 180 && east - west >= 10);
+    assert.ok(records.every(({ hull }) => hulls.includes(hull)));
+  }
+  const ships = new Map(fleet.map((ship) => [ship.hull, ship]));
+  assert.ok(shipMatches(ships.get('CVN-73'), 'George Washington'));
+  const named = searchRecords(records, { query: 'George Washington' }, new Map(), ships);
+  assert.ok(named.length > 0 && named.every(({ hull }) => hull === 'CVN-73'));
+  assert.ok(groupRegions(named, regions).every(({ id }) => id === 'western-pacific'));
+  assert.deepEqual(groupRegions([{ mapRegionId: 'fabricated' }, {}], regions), []);
+});

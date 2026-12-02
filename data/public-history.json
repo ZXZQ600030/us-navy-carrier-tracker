@@ -20,7 +20,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "ceremony",
+      "mapRegionId": "western-north-atlantic"
     },
     {
       "id": "2025-vinson-deployment-completed",
@@ -40,7 +42,8 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment"
     },
     {
       "id": "2024-vinson-rimpac",
@@ -60,7 +63,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "exercise",
+      "mapRegionId": "central-pacific"
     },
     {
       "id": "2023-bush-deployment-completed",
@@ -80,7 +85,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment",
+      "mapRegionId": "mediterranean"
     },
     {
       "id": "2022-ford-deployment-completed",
@@ -100,7 +107,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment",
+      "mapRegionId": "north-atlantic"
     },
     {
       "id": "2024-10-15-cvn-71-completed-deployment",
@@ -120,7 +129,8 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment"
     },
     {
       "id": "2024-12-20-cvn-72-completed-deployment",
@@ -140,7 +150,8 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment"
     },
     {
       "id": "2026-vinson-maintenance-completed",
@@ -160,7 +171,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "maintenance",
+      "mapRegionId": "eastern-pacific-coast"
     },
     {
       "id": "2025-nimitz-deployment-completed",
@@ -180,7 +193,8 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment"
     },
     {
       "id": "2025-truman-deployment-completed",
@@ -200,7 +214,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment",
+      "mapRegionId": "red-sea-region"
     },
     {
       "id": "2024-stennis-dry-dock-phase-ended",
@@ -220,7 +236,9 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "overhaul",
+      "mapRegionId": "western-north-atlantic"
     },
     {
       "id": "2021-eisenhower-deployment-completed",
@@ -240,7 +258,118 @@
       "verification": {
         "state": "verified",
         "verifiedAt": "2026-12-02"
-      }
+      },
+      "activityType": "deployment"
+    },
+    {
+      "id": "2026-gw-guam-port-call",
+      "hull": "CVN-73",
+      "title": {
+        "zh": "乔治·华盛顿号抵达关岛访问",
+        "en": "George Washington arrives for a Guam port call"
+      },
+      "region": {
+        "zh": "西太平洋",
+        "en": "Western Pacific"
+      },
+      "eventDate": "2026-06-16",
+      "reportDate": "2026-06-17",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2026/06/17/george-washington-carrier-strike-group-in-guam-for-first-port-call-of-spring-patrol",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      },
+      "activityType": "portVisit",
+      "mapRegionId": "western-pacific"
+    },
+    {
+      "id": "2024-reagan-hull-swap-start",
+      "hull": "CVN-76",
+      "title": {
+        "zh": "罗纳德·里根号启动换舰交接",
+        "en": "Ronald Reagan begins the carrier handover"
+      },
+      "region": {
+        "zh": "东太平洋沿岸",
+        "en": "Eastern Pacific coast"
+      },
+      "eventDate": "2024-07-22",
+      "reportDate": "2024-07-25",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/07/25/uss-ronald-reagan-uss-george-washington-begin-carrier-hull-swap-in-san-diego",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      },
+      "activityType": "transition",
+      "mapRegionId": "eastern-pacific-coast"
+    },
+    {
+      "id": "stennis-completes-dpia-2014",
+      "hull": "CVN-74",
+      "title": {
+        "zh": "约翰·C·斯坦尼斯号完成计划维护和海试",
+        "en": "John C. Stennis completes planned maintenance and sea trials"
+      },
+      "region": {
+        "zh": "美国西北太平洋沿岸",
+        "en": "Pacific Northwest coast"
+      },
+      "eventDate": "2014-11-10",
+      "reportDate": "2014-11-10",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/147498/dpia-complete-stennis-looks-ahead",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      },
+      "activityType": "maintenance",
+      "mapRegionId": "pacific-northwest-coast"
+    },
+    {
+      "id": "george-washington-yokosuka-arrival-2024",
+      "hull": "CVN-73",
+      "title": {
+        "zh": "乔治·华盛顿号抵达横须贺并举行抵达仪式",
+        "en": "George Washington arrives for a ceremony in Yokosuka"
+      },
+      "region": {
+        "zh": "西太平洋",
+        "en": "Western Pacific"
+      },
+      "eventDate": "2024-11-22",
+      "reportDate": "2024-11-22",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/11/22/carrier-uss-george-washington-returns-to-japan",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      },
+      "activityType": "ceremony",
+      "mapRegionId": "western-pacific"
+    },
+    {
+      "id": "ford-commissioning-2017",
+      "hull": "CVN-78",
+      "title": {
+        "zh": "杰拉尔德·R·福特号举行服役典礼",
+        "en": "Gerald R. Ford commissioning ceremony"
+      },
+      "region": {
+        "zh": "北大西洋西部沿岸",
+        "en": "Western North Atlantic coast"
+      },
+      "eventDate": "2017-07-22",
+      "reportDate": "2017-07-24",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2017/07/24/newly-commissioned-carrier-fords-leap-ahead-technology-approach-may-be-a-thing-of-the-past",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      },
+      "activityType": "ceremony",
+      "mapRegionId": "western-north-atlantic"
     }
   ]
 }

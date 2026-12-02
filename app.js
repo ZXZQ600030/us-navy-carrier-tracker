@@ -1,4 +1,4 @@
-import { toFleet } from './archive.mjs';
+import { activityTypes, groupRegions, publicRecords, shipMatches, toFleet } from './archive.mjs';
 import { createResearch, renderEvidence, researchCopy } from './research.js';
 
 const copy = {
@@ -48,6 +48,43 @@ const copy = {
   }
 };
 
+const publicCopy = {
+  zh: {
+    subtitle: '查阅有来源的舰艇档案及已结束的公开历史活动。',
+    demoMode: '演示模式', researchMode: '返回研究版', rosterTotal: '有日期名录', historyTotal: '核验历史记录',
+    metricLabel: '档案与历史资料统计', recordDate: '名录来源日期', empty: '没有符合舰名或舷号的档案。',
+    historyCovered: '历史记录覆盖舰艇', portTotal: '有母港来源的档案', filterShip: '舰名或舷号',
+    activityKind: '历史活动类型', mapTitle: '历史活动地图',
+    mapSubtitle: '已核验且距事件结束和报道发布至少 90 天。', mapLabel: '全球历史活动地图',
+    regionTitle: '已核验概略区域', regionHint: '选择区域查看舰艇和原始报道。',
+    regionNote: '边界为概略示意。缺少足够区域依据的记录只列入历史表。',
+    noMapRegions: '这些筛选条件下暂无有依据的地图区域。', regionCount: (count) => `${count} 条历史记录`,
+    notes: '服役档案以逐项来源日期为准。地图和历史活动仅覆盖已结束的公开事件。',
+    fleetSubtitle: '逐项查看舰艇来源、日期及核验状态。',
+    detailNote: '服役状态适用于所列来源日期。展开可查看每项资料的核验依据。',
+    shipOnMap: '查看该舰历史', translationPending: '中文译名待核实',
+    deployment: '已结束部署', maintenance: '历史维护', overhaul: '大修里程碑', exercise: '历史演训',
+    ceremony: '历史典礼', portVisit: '历史访问', transition: '历史换舰交接'
+  },
+  en: {
+    subtitle: 'Explore sourced carrier profiles and completed public historical activities.',
+    demoMode: 'Demo mode', researchMode: 'Back to research', rosterTotal: 'Dated roster', historyTotal: 'Verified historical records',
+    metricLabel: 'Profile and history totals', recordDate: 'Roster source date', empty: 'No carrier profiles match this name or hull number.',
+    historyCovered: 'Ships with historical records', portTotal: 'Profiles with home port sources', filterShip: 'Ship name or hull number',
+    activityKind: 'Historical activity type', mapTitle: 'Historical activity map',
+    mapSubtitle: 'Verified records with at least 90 days since event end and publication.', mapLabel: 'Global historical activity map',
+    regionTitle: 'Verified broad regions', regionHint: 'Select a region to see ships and original reports.',
+    regionNote: 'Shapes are approximate. Entries lacking geographic evidence remain in the history table.',
+    noMapRegions: 'There are no sourced map regions for these filters.', regionCount: (count) => `${count} historical records`,
+    notes: 'Service records apply as of the cited dates. The map and timeline cover completed public events.',
+    fleetSubtitle: 'Review sources, dates and verification for each ship.',
+    detailNote: 'Service status applies to the stated source date. Expand the evidence for individual fields.',
+    shipOnMap: 'View ship history', translationPending: 'Chinese name pending verification',
+    deployment: 'Completed deployment', maintenance: 'Historical maintenance', overhaul: 'Overhaul milestone', exercise: 'Historical exercise',
+    ceremony: 'Historical ceremony', portVisit: 'Historical port call', transition: 'Historical carrier handover'
+  }
+};
+
 const icons = {
   ship: '<path d="M3 13h18l-3 5H6l-3-5Zm4 0V9h10v4M12 9V5m0 0h3M3 21c2 0 2-1 4-1s2 1 5 1 3-1 5-1 2 1 4 1"/>',
   compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
@@ -73,8 +110,14 @@ const resetMap = select('#reset-map');
 const centerLongitude = 162;
 const displayLongitudes = [centerLongitude - 180, centerLongitude + 180];
 
+const demoMode = new URLSearchParams(location.search).get('mode') === 'demo';
+let allHistory = [];
+let regionCatalogue = {};
+let sourceNames = new Map();
+let visibleHistory = [];
 let language = 'zh';
 let activeFilter = 'all';
+let activeActivity = 'all';
 let activeShip;
 let activeRegion;
 let fleetData;
@@ -85,7 +128,17 @@ let mapFailed = false;
 const mapRegions = new Map();
 const oceanLabels = [];
 
-const t = (key) => copy[language][key] ?? researchCopy[language][key];
+const t = (key) => (!demoMode ? publicCopy[language][key] : undefined) ??
+  copy[language][key] ?? researchCopy[language][key] ?? publicCopy[language][key];
+const shipMatchesFilter = (ship) => shipMatches(ship, select('#ship-filter').value);
+const matchingShips = () => fleetData.fleet.filter(shipMatchesFilter);
+const filteredHistory = () => {
+  const hulls = new Set(matchingShips().map((ship) => ship.hull));
+  const kind = select('#activity-filter').value;
+  const hasQuery = select('#ship-filter').value.trim();
+  return allHistory.filter((record) => (!hasQuery || hulls.has(record.hull)) &&
+    (kind === 'all' || record.activityType === kind));
+};
 const otherLanguage = () => language === 'zh' ? 'en' : 'zh';
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 
@@ -103,17 +156,27 @@ function statusPill(status) {
 }
 
 function renderMetrics() {
-  const counts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
-  counts.all = fleetData.fleet.length;
-  for (const ship of fleetData.fleet) counts[ship.demoStatus] += 1;
-  select('#metrics').innerHTML = Object.entries(statuses).map(([status, symbol]) => `
+  const demoCounts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
+  const confirmedPorts = fleetData.fleet.filter(({ fields }) => fields.homePort.state === 'verified').length;
+  demoCounts.all = fleetData.fleet.length;
+  if (demoMode) for (const ship of fleetData.fleet) demoCounts[ship.demoStatus] += 1;
+  const metrics = demoMode
+    ? Object.entries(statuses).map(([status, symbol]) => [status, status === 'all' ? 'total' : status, symbol, demoCounts[status]])
+    : [
+        ['all', 'rosterTotal', 'ship', fleetData.fleet.length],
+        ['all', 'portTotal', 'anchor', confirmedPorts],
+        ['all', 'historyTotal', 'calendar', allHistory.length],
+        ['all', 'historyCovered', 'globe', new Set(allHistory.map(({ hull }) => hull).filter(Boolean)).size]
+      ];
+  select('#metrics').innerHTML = metrics.map(([status, label, symbol, count]) => `
     <div class="metric tone-${status}" data-metric="${status}">
-      <div class="metric-label"><span>${t(status === 'all' ? 'total' : status)}</span><span class="metric-icon">${icon(symbol)}</span></div>
-      <strong class="metric-value">${counts[status]}</strong>
+      <div class="metric-label"><span>${t(label)}</span><span class="metric-icon">${icon(symbol)}</span></div>
+      <strong class="metric-value">${count}</strong>
     </div>`).join('');
 }
 
 function renderFilters() {
+  if (!demoMode) return;
   select('#filters').innerHTML = Object.keys(statuses).map((status) => `
     <button type="button" data-filter="${status}" class="filter tone-${status}" aria-pressed="${status === activeFilter}">
       ${status === 'all' ? '' : '<span class="signal"></span>'}${t(status)}
@@ -121,42 +184,62 @@ function renderFilters() {
 }
 
 function renderFleet() {
-  const ships = fleetData.fleet.filter((ship) => activeFilter === 'all' || ship.demoStatus === activeFilter);
+  const ships = matchingShips().filter((ship) => !demoMode || activeFilter === 'all' || ship.demoStatus === activeFilter);
   select('#result-count').textContent = t('results')(ships.length, fleetData.fleet.length);
   select('#fleet-cards').innerHTML = ships.map((ship) => `
     <article class="ship-card">
       <button type="button" class="card-button" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">
-        <span class="card-top"><span class="hull">${escapeHtml(ship.hull)}</span>${statusPill(ship.demoStatus)}</span>
-        <span class="ship-name">${escapeHtml(ship.name?.[language] ?? t('missing'))}</span>
-        <span class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</span>
-        <span class="card-bottom"><span>${t(ship.class) ?? t('missing')} · ${escapeHtml(ship.homePort?.[language] ?? t('missing'))}</span><span class="card-arrow">${icon('chevron')}</span></span>
+        <span class="card-top"><span class="hull">${escapeHtml(ship.hull)}</span>${demoMode ? statusPill(ship.demoStatus) : serviceCell(ship)}</span>
+        <span class="ship-name">${shipName(ship, language)}</span>
+        <span class="ship-second-name" lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span>
+        <span class="card-bottom"><span>${t(ship.class) ?? t('missing')} · ${portCell(ship)}</span><span class="card-arrow">${icon('chevron')}</span></span>
       </button>
     </article>`).join('') || `<p class="empty">${t('empty')}</p>`;
   select('#fleet-rows').innerHTML = ships.map((ship) => `
     <tr>
       <td class="hull">${escapeHtml(ship.hull)}</td>
-      <td><button type="button" class="table-link" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">${escapeHtml(ship.name?.[language] ?? t('missing'))}</button>
-        <span class="table-secondary" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</span></td>
-      <td>${t(ship.class) ?? t('missing')}</td><td>${escapeHtml(ship.homePort?.[language] ?? t('missing'))}</td>
-      <td>${time(ship.commissioned)}</td><td>${statusPill(ship.demoStatus)}</td><td>${time(fleetData.rosterDate)}</td>
+      <td><button type="button" class="table-link" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">${shipName(ship, language)}</button>
+        <span class="table-secondary" lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span></td>
+      <td>${t(ship.class) ?? t('missing')}</td><td>${portCell(ship)}</td>
+      <td>${time(ship.commissioned)}</td><td>${demoMode ? statusPill(ship.demoStatus) : serviceCell(ship)}</td><td>${time(fleetData.rosterDate)}</td>
     </tr>`).join('') || `<tr><td colspan="7">${t('empty')}</td></tr>`;
+}
+
+function shipName(ship, locale) {
+  const name = escapeHtml(ship.name[locale] ?? t('missing'));
+  return locale === 'zh' && !demoMode && ship.fields.nameZh.state === 'pending'
+    ? `${name} <span class="provisional-name" title="${t('translationPending')}" aria-label="${t('translationPending')}">†</span>`
+    : name;
+}
+
+function portCell(ship) {
+  return escapeHtml(ship.fields.homePort.state === 'verified' ? ship.homePort?.[language] ?? t('missing') : t('pending'));
+}
+
+function serviceCell(ship) {
+  const field = ship.fields.serviceStatus;
+  return field.state === 'verified'
+    ? `<span class="service-evidence">${escapeHtml(ship.serviceStatus?.[language])} · ${time(field.asOf)}</span>`
+    : t('pending');
 }
 
 function renderDetail(ship) {
   const particulars = [
-    ['class', t(ship.class) ?? t('missing')], ['homePort', escapeHtml(ship.homePort?.[language] ?? t('missing'))],
+    ['class', t(ship.class) ?? t('missing')], ['homePort', portCell(ship)],
     ['commissioned', time(ship.commissioned)], ['recordDate', time(fleetData.rosterDate)],
-    ['serviceStatus', escapeHtml(ship.serviceStatus?.[language] ?? t('pending'))],
-    ['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]
+    ['serviceStatus', serviceCell(ship)],
+    ...(demoMode ? [['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]] : [])
   ];
   select('#ship-detail').innerHTML = `
     <div class="hull">${escapeHtml(ship.hull)}</div>
-    <h2 id="detail-title">${escapeHtml(ship.name?.[language] ?? t('missing'))}</h2>
-    <p class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name?.[otherLanguage()] ?? t('missing'))}</p>
+    <h2 id="detail-title">${shipName(ship, language)}</h2>
+    <p class="ship-second-name" lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</p>
     <dl class="detail-list">
       ${particulars.map(([key, value]) => `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`).join('')}
     </dl>
     <p class="detail-note">${t('detailNote')}</p>
+    ${!demoMode && ship.fields.nameZh.state === 'pending' ? `<p class="detail-note">${t('translationPending')}</p>` : ''}
+    ${!demoMode ? `<button class="control" type="button" data-filter-hull="${escapeHtml(ship.hull)}">${t('shipOnMap')}</button>` : ''}
     ${renderEvidence(ship, fleetData.freshnessDays, { t, escapeHtml, time })}`;
 }
 
@@ -164,13 +247,32 @@ function formatPeriod(period) {
   return period.split('/').join(' – ');
 }
 
+function displayedRegions() {
+  return demoMode ? fleetData.regions : groupRegions(visibleHistory, regionCatalogue);
+}
+
+function renderRegionDetails(region) {
+  select('#region-details').innerHTML = demoMode || !region?.records ? '' : region.records.map((record) => {
+    const ship = fleetData.fleet.find((entry) => entry.hull === record.hull);
+    const source = sourceNames.get(record.sourceId);
+    return `<article>
+      <strong>${escapeHtml(record.title[language])}</strong>
+      <p><button class="table-link" type="button" data-filter-hull="${escapeHtml(record.hull)}">${escapeHtml(ship?.name[language] ?? record.hull)} · ${escapeHtml(record.hull)}</button></p>
+      <p>${escapeHtml(t(record.activityType) ?? t('missing'))} · ${time(record.eventDate)}${record.eventEndDate ? ` – ${time(record.eventEndDate)}` : ''}</p>
+      <a href="${escapeHtml(record.originalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source?.[language] ?? t('original'))} <span aria-hidden="true">↗</span></a>
+    </article>`;
+  }).join('');
+}
+
 function renderRegions() {
-  select('#regions').innerHTML = fleetData.regions.map((region) => `
+  const regions = displayedRegions();
+  select('#regions').innerHTML = regions.map((region) => `
     <button class="region-button" type="button" data-region="${escapeHtml(region.id)}" aria-pressed="${region.id === activeRegion}" ${map ? '' : 'disabled'}>
       <span class="region-symbol">${icon('area')}</span>
-      <span><strong>${escapeHtml(region.name[language])}</strong><small>${escapeHtml(formatPeriod(region.period))}</small></span>
+      <span><strong>${escapeHtml(region.name[language])}</strong><small>${escapeHtml(demoMode ? formatPeriod(region.period) : t('regionCount')(region.records.length))}</small></span>
       <span class="region-chevron">${icon('chevron')}</span>
-    </button>`).join('');
+    </button>`).join('') || `<p class="map-empty">${t('noMapRegions')}</p>`;
+  renderRegionDetails(regions.find((region) => region.id === activeRegion));
 }
 
 function labelIcon(text, classes) {
@@ -178,6 +280,8 @@ function labelIcon(text, classes) {
 }
 
 function regionStyle(selected) {
+  if (!demoMode) return { color: selected ? '#b5f3fa' : '#72c3d5', weight: selected ? 2 : 1.4, fillColor: '#5db3c2',
+    fillOpacity: selected ? 0.26 : 0.16, dashArray: '5 4' };
   return { color: selected ? '#ffa4aa' : '#d47785', weight: selected ? 2 : 1.4, fillColor: '#df6878',
     fillOpacity: selected ? 0.24 : 0.15, dashArray: '5 4' };
 }
@@ -199,12 +303,14 @@ function focusRegion(id) {
   if (!layers) return;
   activeRegion = id;
   updateRegionSelection();
+  renderRegionDetails(layers.region);
   map.fitBounds(layers.bounds.pad(0.55), { maxZoom: 3.25, animate: false });
 }
 
 function resetView() {
   activeRegion = undefined;
   updateRegionSelection();
+  renderRegionDetails();
   const compact = map.getSize().x < 600;
   const bounds = compact
     ? [[-61, centerLongitude - 172], [76, centerLongitude + 172]]
@@ -250,23 +356,36 @@ function initializeMap(basemap) {
     const label = L.marker(point, { icon: labelIcon(t(key), 'ocean-label'), interactive: false, keyboard: false }).addTo(map);
     oceanLabels.push({ key, label });
   }
-  for (const region of fleetData.regions) {
-    const [[south, west], [north, east]] = region.bounds;
-    const middle = (west + east) / 2;
-    const offset = L.Util.wrapNum(middle, displayLongitudes) - middle;
-    const bounds = L.latLngBounds([south, west + offset], [north, east + offset]);
-    const area = L.rectangle(bounds, regionStyle(false)).addTo(map);
-    const label = L.marker(bounds.getCenter(), { icon: labelIcon(region.name[language], ''), keyboard: false }).addTo(map);
-    for (const layer of [area, label]) layer.on('click', () => focusRegion(region.id));
-    mapRegions.set(region.id, { area, label, region, bounds });
-  }
   resetMap.disabled = false;
   map.on('resize', () => {
     if (!activeRegion) resetView();
   });
+  refreshMap();
+  translateMap();
+}
+
+function refreshMap() {
+  if (map) {
+    const wasSelected = activeRegion;
+    for (const { area, label } of mapRegions.values()) {
+      area.remove();
+      label.remove();
+    }
+    mapRegions.clear();
+    for (const region of displayedRegions()) {
+      const [[south, west], [north, east]] = region.bounds;
+      const middle = (west + east) / 2;
+      const offset = L.Util.wrapNum(middle, displayLongitudes) - middle;
+      const bounds = L.latLngBounds([south, west + offset], [north, east + offset]);
+      const area = L.rectangle(bounds, regionStyle(false)).addTo(map);
+      const label = L.marker(bounds.getCenter(), { icon: labelIcon(region.name[language], ''), keyboard: false }).addTo(map);
+      for (const layer of [area, label]) layer.on('click', () => focusRegion(region.id));
+      mapRegions.set(region.id, { area, label, region, bounds });
+    }
+    if (wasSelected && !mapRegions.has(wasSelected)) resetView();
+  }
   renderRegions();
   updateRegionSelection();
-  translateMap();
 }
 
 function translateMap() {
@@ -297,17 +416,22 @@ function renderLanguage() {
   });
   select('.primary-nav').setAttribute('aria-label', t('navLabel'));
   select('#metrics').setAttribute('aria-label', t('metricLabel'));
+  select('#filters').hidden = !demoMode;
   select('#filters').setAttribute('aria-label', t('filterLabel'));
   mapElement.setAttribute('aria-label', t('mapLabel'));
   renderErrors();
   if (!fleetData) return;
-  select('#roster-date').innerHTML = `${t('snapshot')} ${time(fleetData.rosterDate)}`;
+  select('#activity-filter').innerHTML = ['all', ...activityTypes].map((kind) =>
+    `<option value="${kind}" ${kind === activeActivity ? 'selected' : ''}>${t(kind)}</option>`).join('');
+  select('#ship-options').innerHTML = fleetData.fleet.map((ship) =>
+    `<option value="${escapeHtml(ship.hull)}">${escapeHtml(ship.name[language] ?? '')}</option>`).join('');
+  select('#fleet-status-heading').textContent = t(demoMode ? 'status' : 'serviceStatus');
+  select('#mode-link').textContent = t(demoMode ? 'researchMode' : 'demoMode');
   renderMetrics();
   renderFilters();
   renderFleet();
-  renderRegions();
-  translateMap();
   research?.render(language);
+  translateMap();
 }
 
 document.querySelectorAll('[data-icon]').forEach((element) => {
@@ -349,6 +473,41 @@ select('#regions').addEventListener('click', (event) => {
   if (button) focusRegion(button.dataset.region);
 });
 
+function applyPublicFilters() {
+  if (!fleetData || demoMode) return;
+  activeActivity = select('#activity-filter').value;
+  renderFleet();
+  research?.refreshHistory();
+}
+
+select('#ship-filter').addEventListener('input', applyPublicFilters);
+select('#activity-filter').addEventListener('change', applyPublicFilters);
+select('#map-filters').addEventListener('submit', (event) => event.preventDefault());
+select('#clear-map-filters').addEventListener('click', () => {
+  select('#map-filters').reset();
+  applyPublicFilters();
+});
+document.addEventListener('click', (event) => {
+  const filter = event.target.closest('[data-filter-hull]');
+  const region = event.target.closest('[data-history-region]');
+  if (filter && !demoMode) {
+    if (dialog.open) dialog.close();
+    select('#ship-filter').value = filter.dataset.filterHull;
+    select('#activity-filter').value = 'all';
+    applyPublicFilters();
+    select('#historical-map').scrollIntoView();
+  }
+  if (region && !demoMode) {
+    focusRegion(region.dataset.historyRegion);
+    select('#historical-map').scrollIntoView();
+  }
+});
+
+select('#demo-badge').hidden = !demoMode;
+select('#mode-link').href = demoMode ? '?' : '?mode=demo';
+select('#map-filters').hidden = demoMode;
+document.documentElement.classList.toggle('demo-mode', demoMode);
+
 resetMap.addEventListener('click', resetView);
 
 function updateNavigation() {
@@ -372,17 +531,23 @@ async function loadJson(path) {
 }
 
 try {
-  const [archive, demo] = await Promise.all(['profiles', 'demo'].map((name) => loadJson(`./data/${name}.json`)));
+  const [archive, history, catalogue, log, archiveStatus, regions, demo] = await Promise.all([
+    ...['profiles', 'public-history', 'sources', 'updates', 'archive-status', 'history-regions']
+      .map((name) => loadJson(`./data/${name}.json`)),
+    demoMode ? loadJson('./data/demo.json') : null
+  ]);
+  regionCatalogue = regions;
+  sourceNames = new Map(catalogue.sources.map(({ id, name }) => [id, name]));
+  allHistory = publicRecords(history);
   fleetData = toFleet(archive, demo);
+  research = createResearch({ archive, history, catalogue, log, archiveStatus,
+    regions: fleetData.regions, demoMode, ships: fleetData.fleet, filteredHistory,
+    onHistoryResults(records) {
+      visibleHistory = records;
+      refreshMap();
+    }
+  }, { t, escapeHtml, time });
   renderLanguage();
-  Promise.all(['public-history', 'sources', 'updates', 'archive-status'].map((name) => loadJson(`./data/${name}.json`)))
-    .then(([history, catalogue, log, archiveStatus]) => {
-      research = createResearch({ archive, history, catalogue, log, archiveStatus, regions: demo.regions }, { t, escapeHtml, time });
-      research.render(language);
-    }).catch((error) => {
-      console.error(error);
-      select('#research-error').hidden = false;
-    });
 } catch (error) {
   console.error(error);
   fleetFailed = true;

@@ -3,7 +3,7 @@ import { createWorkbook } from './workbook.mjs';
 
 export const researchCopy = {
   zh: {
-    historyTitle: '历史资料', historySubtitle: '查询经过核验且已归档的公开报道，或切换到演示记录。',
+    historyTitle: '历史资料', historySubtitle: '按舰名、日期或来源查询公开报道。历史查询同时更新地图。',
     historyKind: '资料类型', publicOnly: '已核验公开资料', demoOnly: '演示记录',
     keyword: '舰名、舷号、区域或来源', from: '事件起始日期', to: '事件结束日期', clear: '清除查询',
     matches: (count) => `找到 ${count} 条记录`, invalidRange: '起始日期须早于或等于结束日期。',
@@ -13,7 +13,7 @@ export const researchCopy = {
     region: '概略区域', original: '原始报道', sourceName: '来源', verification: '核验状态', verifiedAt: '核实日期',
     attemptedAt: '尝试核实日期', reference: '原始来源链接', sourceUrl: '来源网址',
     pending: '待核实', verified: '已核实', demoRecord: '演示', missing: '未知', notApplicable: '不适用',
-    serviceStatus: '当前正式服役情况', rosterStatus: '当前正式现役总数', rosterChecked: '现役名录核实日期',
+    serviceStatus: '正式服役记录', rosterStatus: '当前正式现役总数', rosterChecked: '现役名录核实日期',
     snapshotSource: '查看历史快照来源', lastAttempt: '最近一次尝试核实', noVerifiedDate: '尚未核实',
     stale: '快照已过期', fieldStale: '资料已过期', rosterUnconfirmed: '当前正式现役名录待核实',
     sourceAsOf: '来源日期', rosterEvidence: '查看历史名录与预服役佐证', profileVerifiedAt: '舰艇档案核实日期',
@@ -27,11 +27,13 @@ export const researchCopy = {
     proxyDenied: (status) => `云代理 ${status}`, accessible: '可访问', limited: '受限', researchFailed: '历史资料或更新日志加载失败。',
     historicalSheet: '已核验公开记录', demoSheet: '演示记录', profileSheet: '舰艇档案', evidenceSheet: '字段核验', scopeSheet: '数据说明',
     archiveDate: '历史名录日期', nameZh: '中文舰名', nameEn: '英文舰名', scope: '数据口径',
-    profileScope: '档案以历史快照为底，已核验字段以逐项来源日期为准。当前正式名录仍待核实。',
-    regionScope: '演示记录只用于展示，无原始报道。'
+    profileScope: '名录和字段的有效范围以各自标注的来源日期为准。当前完整正式名录待核实。',
+    regionScope: '演示记录只用于展示，无原始报道。', showOnMap: '在地图查看',
+    datedRoster: '名录来源日期', rosterReview: '档案名录核验日期', rosterSource: '查看名录原文',
+    demoExport: '导出演示 Excel', demoHistorySubtitle: '演示记录仅用于展示交互。'
   },
   en: {
-    historyTitle: 'Historical records', historySubtitle: 'Search verified public reports or view demonstration records.',
+    historyTitle: 'Historical records', historySubtitle: 'Search public reports by ship, date or source. The map follows these results.',
     historyKind: 'Record type', publicOnly: 'Verified public records', demoOnly: 'Demo records',
     keyword: 'Ship, hull number, region or source', from: 'Event start date', to: 'Event end date', clear: 'Clear search',
     matches: (count) => `${count} records found`, invalidRange: 'The start date must be on or before the end date.',
@@ -41,7 +43,7 @@ export const researchCopy = {
     region: 'Broad region', original: 'Original report', sourceName: 'Source', verification: 'Verification', verifiedAt: 'Verified on',
     attemptedAt: 'Verification attempted on', reference: 'Original source URL', sourceUrl: 'Source website',
     pending: 'Pending verification', verified: 'Verified', demoRecord: 'Demo', missing: 'Unknown', notApplicable: 'Not applicable',
-    serviceStatus: 'Current commissioning status', rosterStatus: 'Current active carrier count', rosterChecked: 'Roster verified on',
+    serviceStatus: 'Commissioned service record', rosterStatus: 'Current active carrier count', rosterChecked: 'Roster verified on',
     snapshotSource: 'View historical snapshot source', lastAttempt: 'Latest verification attempt', noVerifiedDate: 'Unverified',
     stale: 'Snapshot is out of date', fieldStale: 'Evidence is out of date', rosterUnconfirmed: 'The official current roster is pending verification',
     sourceAsOf: 'Source date', rosterEvidence: 'View dated roster and pre-commissioning references', profileVerifiedAt: 'Profile verified on',
@@ -55,8 +57,10 @@ export const researchCopy = {
     proxyDenied: (status) => `Proxy ${status}`, accessible: 'Accessible', limited: 'Limited', researchFailed: 'Could not load the historical records or update log.',
     historicalSheet: 'Verified public records', demoSheet: 'Demo records', profileSheet: 'Ship profiles', evidenceSheet: 'Field verification', scopeSheet: 'Data notes',
     archiveDate: 'Historical roster date', nameZh: 'Chinese ship name', nameEn: 'English ship name', scope: 'Scope',
-    profileScope: 'Profiles start from a historical snapshot. Verified facts apply as of their cited source dates. The official current roster remains pending.',
-    regionScope: 'Illustrative records have no original reports.'
+    profileScope: 'Roster and field coverage apply as of the cited source dates. The full current roster remains pending verification.',
+    regionScope: 'Illustrative records have no original reports.', showOnMap: 'Show on map',
+    datedRoster: 'Roster source date', rosterReview: 'Dated roster verified on', rosterSource: 'Open roster source',
+    demoExport: 'Export demo Excel', demoHistorySubtitle: 'Demonstration records illustrate the interface.'
   }
 };
 
@@ -86,10 +90,11 @@ export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
   return `<details class="evidence"><summary>${t('evidence')}</summary><ul>${verificationRows}</ul></details>`;
 }
 
-export function createResearch({ archive, history, catalogue, log, archiveStatus, regions }, { t, escapeHtml, time }) {
+export function createResearch({ archive, history, catalogue, log, archiveStatus, regions, demoMode, ships, filteredHistory, onHistoryResults }, { t, escapeHtml, time }) {
   const select = (selector) => document.querySelector(selector);
   const form = select('#history-filters');
   const sources = new Map(catalogue.sources.map((source) => [source.id, source]));
+  const shipsByHull = new Map(ships.map((ship) => [ship.hull, ship]));
   let language = 'zh';
 
   const localized = (value) => value?.[language] ?? t('missing');
@@ -104,39 +109,45 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
 
   function renderRoster() {
     const roster = archive.currentRoster;
-    const expired = isStale(archive.snapshotDate, archive.freshnessDays);
+    const baseline = archive.verifiedRoster;
     const references = (roster.referenceNotes ?? []).map((note) => `<li>${time(note.date)} · ${link(note.url, localized(note.label))}</li>`).join('');
-    select('#roster-alert').innerHTML = `
-      <div><strong>${t(roster.state === 'verified' ? 'rosterStatus' : 'rosterUnconfirmed')}</strong>
-        ${expired ? `<span class="verification-chip">${t('stale')}</span>` : ''}
-        <p>${t('rosterStatus')} ${roster.count ?? t('pending')} · ${t('rosterChecked')} ${dateCell(roster.verifiedAt, 'noVerifiedDate')}
-          · ${t('lastAttempt')} ${dateCell(roster.attemptedAt)}</p>
-        ${references ? `<details class="roster-evidence"><summary>${t('rosterEvidence')}</summary><ul>${references}</ul></details>` : ''}</div>
-      ${link(archive.snapshotSourceUrl, t('snapshotSource'))}`;
+    select('#roster-alert').innerHTML = demoMode
+      ? `<span>${t('regionScope')}</span>`
+      : `<div class="roster-dates">
+        <span>${t('datedRoster')} <strong>${time(baseline.asOf)}</strong></span>
+        <span>${t('rosterReview')} <strong>${time(baseline.verifiedAt)}</strong></span>
+        <span>${t('databaseUpdatedAt')} <strong>${time(archiveStatus.databaseUpdatedAt.slice(0, 10))}</strong></span>
+        ${link(baseline.sourceUrl, t('rosterSource'))}
+      </div>
+      <div class="roster-scope">
+        <span>${t('rosterStatus')} <strong>${roster.count ?? t('pending')}</strong></span>
+        <span>${t('lastAttempt')} ${dateCell(roster.attemptedAt)}</span>
+        ${references ? `<details class="roster-evidence"><summary>${t('rosterEvidence')}</summary><ul>${references}</ul></details>` : ''}
+      </div>`;
     select('#roster-alert').hidden = false;
   }
 
   function renderHistory() {
-    const { dataset, query, from, to } = form.elements;
-    const isDemo = dataset.value === 'demo';
-    const records = isDemo ? demos : published();
+    const { query, from, to } = form.elements;
+    const records = demoMode ? demos : filteredHistory();
     const invalid = from.value && to.value && from.value > to.value;
-    const visible = invalid ? [] : searchRecords(records, { query: query.value, from: from.value, to: to.value }, sources);
+    const visible = invalid ? [] : searchRecords(records, { query: query.value, from: from.value, to: to.value }, sources, shipsByHull);
     const rows = visible.map((record) => {
       const source = sources.get(record.sourceId);
       return `<tr>
-        <td><strong>${escapeHtml(localized(record.title))}</strong>${record.hull ? `<span class="table-secondary">${escapeHtml(record.hull)}</span>` : ''}</td>
-        <td>${escapeHtml(localized(record.region))}</td>
+        <td><strong>${escapeHtml(localized(record.title))}</strong>${record.hull ? `<span class="table-secondary"><button class="table-link" type="button" data-filter-hull="${escapeHtml(record.hull)}">${escapeHtml(record.hull)}</button> · ${t(record.activityType) ?? t('missing')}</span>` : ''}</td>
+        <td>${escapeHtml(localized(record.region))}${record.mapRegionId ? `<span class="table-secondary"><button class="table-link" type="button" data-history-region="${escapeHtml(record.mapRegionId)}">${t('showOnMap')}</button></span>` : ''}</td>
         <td>${dateCell(record.eventDate)}${record.eventEndDate ? ` – ${dateCell(record.eventEndDate)}` : ''}</td>
-        <td>${dateCell(record.reportDate, isDemo ? 'notApplicable' : 'missing')}</td>
+        <td>${dateCell(record.reportDate, demoMode ? 'notApplicable' : 'missing')}</td>
         <td>${source ? escapeHtml(localized(source.name)) : t('notApplicable')}
           ${record.originalUrl ? `<span class="table-secondary">${link(record.originalUrl, t('original'))}</span>` : ''}</td>
         <td>${stateLabel(record.verification.state)}${record.verification.verifiedAt ? `<span class="table-secondary">${time(record.verification.verifiedAt)}</span>` : ''}</td>
       </tr>`;
     }).join('');
     select('#history-count').textContent = invalid ? t('invalidRange') : t('matches')(visible.length);
-    select('#history-note').textContent = isDemo ? t('regionScope') : t('delayNote')(history.minimumDelayDays);
-    const emptyKey = invalid ? 'invalidRange' : records.length || isDemo ? 'noMatches' : 'noPublic';
+    select('#history-note').textContent = demoMode ? t('regionScope') : t('delayNote')(history.minimumDelayDays);
+    const emptyKey = invalid ? 'invalidRange' : records.length || demoMode ? 'noMatches' : 'noPublic';
+    onHistoryResults(visible);
     select('#history-rows').innerHTML = rows || `<tr><td class="history-empty" colspan="6">${t(emptyKey)}</td></tr>`;
   }
 
@@ -169,34 +180,36 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
 
   function sheetData() {
     const maybe = (value) => value ?? t('missing');
-    const names = ['profileSheet', 'evidenceSheet', 'historicalSheet', 'demoSheet', 'scopeSheet'];
-    const historyHeader = ['event', 'hull', 'region', 'eventDate', 'eventEndDate', 'reportDate', 'sourceName', 'reference', 'verification', 'verifiedAt'];
+    const names = ['profileSheet', 'evidenceSheet', 'historicalSheet', 'scopeSheet'];
+    const historyHeader = ['event', 'hull', 'activityKind', 'region', 'eventDate', 'eventEndDate', 'reportDate', 'sourceName', 'reference', 'verification', 'verifiedAt'];
     const historyRows = (records) => records.map((record) => [
-      localized(record.title), maybe(record.hull), localized(record.region), record.eventDate, record.eventEndDate ?? '',
+      localized(record.title), maybe(record.hull), t(record.activityType) ?? t('missing'), localized(record.region), record.eventDate, record.eventEndDate ?? '',
       record.reportDate ?? (record.verification.state === 'demo' ? t('notApplicable') : t('missing')),
       sources.has(record.sourceId) ? localized(sources.get(record.sourceId).name) : t('notApplicable'),
       record.originalUrl ?? '', stateLabel(record.verification.state), record.verification.verifiedAt ?? ''
     ]);
-    const profileRows = archive.ships.map(({ fields: data }) => [
-      maybe(data.hull.value), maybe(data.nameZh.value), maybe(data.nameEn.value),
-      data.class.value ? t(data.class.value) : t('missing'), localized(data.homePort.value),
-      maybe(data.commissioned.value), data.serviceStatus.value ? localized(data.serviceStatus.value) : t('pending'), archive.snapshotDate
+    if (demoMode) return [{ name: t('demoSheet'), rows: [historyHeader.map(t), ...historyRows(demos)] }];
+    const profileRows = ships.map(({ fields: data }) => [
+      maybe(data.hull.value),
+      data.nameZh.state === 'verified' ? data.nameZh.value : `${maybe(data.nameZh.value)} (${t('pending')})`,
+      maybe(data.nameEn.value), data.class.value ? t(data.class.value) : t('missing'),
+      data.homePort.state === 'verified' ? localized(data.homePort.value) : t('pending'),
+      maybe(data.commissioned.value), data.serviceStatus.value ? localized(data.serviceStatus.value) : t('pending'), data.serviceStatus.asOf ?? '', archive.verifiedRoster.asOf
     ]);
-    const evidenceRows = archive.ships.flatMap(({ id, fields: data }) => Object.entries(fields).map(([key, label]) => {
+    const evidenceRows = ships.flatMap(({ hull: id, fields: data }) => Object.entries(fields).map(([key, label]) => {
       const field = data[key];
       const value = typeof field.value === 'object' && field.value !== null ? localized(field.value) : field.value;
       return [id, t(label), value == null ? t('pending') : key === 'class' ? t(value) : value,
         stateLabel(field.state), field.verifiedAt ?? '', field.attemptedAt ?? '', field.asOf ?? '', field.sourceUrls.join('\n')];
     }));
     const rows = [
-      [['hull', 'nameZh', 'nameEn', 'class', 'homePort', 'commissioned', 'serviceStatus', 'archiveDate'].map(t), ...profileRows],
+      [['hull', 'nameZh', 'nameEn', 'class', 'homePort', 'commissioned', 'serviceStatus', 'sourceAsOf', 'archiveDate'].map(t), ...profileRows],
       [['hull', 'field', 'fieldValue', 'verification', 'profileVerifiedAt', 'attemptedAt', 'sourceAsOf', 'reference'].map(t), ...evidenceRows],
       [historyHeader.map(t), ...historyRows(published())],
-      [historyHeader.map(t), ...historyRows(demos)],
-      [[t('field'), t('fieldValue')], [t('scope'), t('profileScope')], [t('archiveDate'), archive.snapshotDate],
-        [t('snapshotSource'), archive.snapshotSourceUrl], [t('rosterStatus'), archive.currentRoster.count ?? t('pending')],
+      [[t('field'), t('fieldValue')], [t('scope'), t('profileScope')], [t('archiveDate'), archive.verifiedRoster.asOf],
+        [t('rosterSource'), archive.verifiedRoster.sourceUrl], [t('rosterReview'), archive.verifiedRoster.verifiedAt], [t('rosterStatus'), archive.currentRoster.count ?? t('pending')],
         [t('rosterChecked'), archive.currentRoster.verifiedAt ?? t('noVerifiedDate')], [t('lastAttempt'), archive.currentRoster.attemptedAt],
-        [t('publicOnly'), t('delayNote')(history.minimumDelayDays)], [t('demoOnly'), t('regionScope')],
+        [t('publicOnly'), t('delayNote')(history.minimumDelayDays)],
         [t('databaseUpdatedAt'), archiveStatus.databaseUpdatedAt],
         [t('lastCloudRun'), archiveStatus.lastSuccessfulRun?.finishedAt ?? t('noCloudRun')]]
     ];
@@ -209,7 +222,7 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
       const workbook = createWorkbook(sheetData());
       const file = new Blob([workbook], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       const url = URL.createObjectURL(file);
-      const anchor = Object.assign(document.createElement('a'), { href: url, download: 'carrier-tracker-research.xlsx' });
+      const anchor = Object.assign(document.createElement('a'), { href: url, download: demoMode ? 'carrier-tracker-demo.xlsx' : 'carrier-tracker-research.xlsx' });
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
@@ -234,9 +247,12 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
   select('#export-research').disabled = false;
 
   return {
+    refreshHistory: renderHistory,
     render(currentLanguage) {
       language = currentLanguage;
       select('#export-message').textContent = '';
+      select('#export-research').querySelector('[data-i18n]').textContent = t(demoMode ? 'demoExport' : 'export');
+      select('[data-i18n="historySubtitle"]').textContent = t(demoMode ? 'demoHistorySubtitle' : 'historySubtitle');
       renderRoster();
       renderHistory();
       renderLog();
