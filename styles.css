@@ -31,10 +31,20 @@ svg { width: 1em; height: 1em; vertical-align: -.13em; }
 .skip-link:focus { position: absolute; z-index: 1001; padding: 12px; background: var(--panel); }
 .topbar { border-bottom: 1px solid var(--border); background: #0e1826; }
 .topbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; min-height: 76px; }
-.brand { justify-self: start; display: inline-flex; align-items: center; min-width: 0; text-decoration: none; color: var(--text); }
-.brand-name { display: grid; gap: 3px; line-height: 1.1; }
-.brand-name [lang="zh-CN"] { font-size: 21px; font-weight: 700; letter-spacing: .12em; }
-.brand-name [lang="en"] { font-size: 10px; font-weight: 650; letter-spacing: .12em; }
+.brand {
+  justify-self: start;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: clamp(142px, 17vw, 200px);
+  max-width: 100%;
+  aspect-ratio: 3.2;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 4px;
+}
+/* The plate clips the original image's excess white space above and below the mark. */
+.brand img { display: block; width: 100%; height: auto; }
 .primary-nav { display: flex; align-self: stretch; gap: 28px; }
 .primary-nav a { display: flex; align-items: center; color: var(--muted); text-decoration: none; font-size: 13px; border-bottom: 2px solid transparent; }
 .primary-nav a[aria-current="location"] { color: var(--accent); border-color: var(--accent); }
