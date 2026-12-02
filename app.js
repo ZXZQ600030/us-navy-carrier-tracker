@@ -65,6 +65,8 @@ const select = (selector) => document.querySelector(selector);
 const dialog = select('#ship-dialog');
 const mapElement = select('#map');
 const resetMap = select('#reset-map');
+const centerLongitude = 162;
+const displayLongitudes = [centerLongitude - 180, centerLongitude + 180];
 
 let language = 'zh';
 let activeFilter = 'all';
@@ -197,40 +199,55 @@ function resetView() {
   activeRegion = undefined;
   updateRegionSelection();
   const compact = map.getSize().x < 600;
-  const bounds = compact ? [[-61, -172], [76, 172]] : [[-59, -178], [75, 178]];
+  const bounds = compact
+    ? [[-61, centerLongitude - 172], [76, centerLongitude + 172]]
+    : [[-59, centerLongitude - 178], [75, centerLongitude + 178]];
   map.fitBounds(bounds, { animate: false, padding: [6, 8] });
 }
 
 function drawGraticule() {
   const style = { color: '#264055', weight: 1, opacity: 0.62, interactive: false };
-  for (let longitude = -180; longitude <= 180; longitude += 30) {
+  const west = -30;
+  const east = 360;
+  for (let longitude = west; longitude <= east; longitude += 30) {
     L.polyline([[-75, longitude], [82, longitude]], style).addTo(map);
   }
   for (let latitude = -60; latitude <= 75; latitude += 15) {
-    L.polyline([[latitude, -180], [latitude, 180]], style).addTo(map);
+    L.polyline([[latitude, west], [latitude, east]], style).addTo(map);
   }
 }
 
 function initializeMap(basemap) {
   map = L.map(mapElement, {
-    crs: L.CRS.EPSG4326, preferCanvas: true, minZoom: -1.25, maxZoom: 4.5, zoomSnap: 0.25, zoomDelta: 0.5,
-    maxBounds: [[-85, -210], [85, 210]], maxBoundsViscosity: 0.7, scrollWheelZoom: false, zoomControl: false
+    crs: L.CRS.EPSG4326, preferCanvas: true, minZoom: -1.25, maxZoom: 4.5, zoomSnap: 0, zoomDelta: 0.5,
+    maxBounds: [[-85, centerLongitude - 210], [85, centerLongitude + 210]],
+    maxBoundsViscosity: 0.7, scrollWheelZoom: false, zoomControl: false
   });
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>');
   resetView();
   drawGraticule();
-  L.geoJSON(basemap.land, {
-    interactive: false, style: { color: '#3c556d', weight: 0.8, fillColor: '#22384e', fillOpacity: 1 }
-  }).addTo(map);
-  L.geoJSON(basemap.borders, { interactive: false, style: { color: '#455f77', weight: 0.55, opacity: 0.72 } }).addTo(map);
-  for (const [key, point] of [['pacific', [-8, -123]], ['atlantic', [9, -38]], ['indian', [-20, 82]]]) {
+  // Draw adjacent copies so land split at the date line meets in the center of the map.
+  for (const offset of [0, 360]) {
+    const coordsToLatLng = ([longitude, latitude]) => L.latLng(latitude, longitude + offset);
+    L.geoJSON(basemap.land, {
+      coordsToLatLng, interactive: false, style: { color: '#3c556d', weight: 0.8, fillColor: '#22384e', fillOpacity: 1 }
+    }).addTo(map);
+    L.geoJSON(basemap.borders, {
+      coordsToLatLng, interactive: false, style: { color: '#455f77', weight: 0.55, opacity: 0.72 }
+    }).addTo(map);
+  }
+  for (const [key, [latitude, longitude]] of [['pacific', [-8, 180]], ['atlantic', [9, -38]], ['indian', [-20, 82]]]) {
+    const point = [latitude, L.Util.wrapNum(longitude, displayLongitudes)];
     const label = L.marker(point, { icon: labelIcon(t(key), 'ocean-label'), interactive: false, keyboard: false }).addTo(map);
     oceanLabels.push({ key, label });
   }
   for (const region of fleetData.regions) {
-    const bounds = L.latLngBounds(region.bounds);
+    const [[south, west], [north, east]] = region.bounds;
+    const middle = (west + east) / 2;
+    const offset = L.Util.wrapNum(middle, displayLongitudes) - middle;
+    const bounds = L.latLngBounds([south, west + offset], [north, east + offset]);
     const area = L.rectangle(bounds, regionStyle(false)).addTo(map);
     const label = L.marker(bounds.getCenter(), { icon: labelIcon(region.name[language], ''), keyboard: false }).addTo(map);
     for (const layer of [area, label]) layer.on('click', () => focusRegion(region.id));
