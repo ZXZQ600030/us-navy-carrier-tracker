@@ -1,5 +1,6 @@
 import { activityTypes, groupRegions, publicRecords, shipMatches, toFleet } from './archive.mjs';
 import { createResearch, renderEvidence, researchCopy } from './research.js';
+import { loadDataset } from './data-loader.mjs';
 
 const copy = {
   zh: {
@@ -21,8 +22,12 @@ const copy = {
     nvr: '美国海军舰艇登记册', close: '关闭详情',
     detailNote: '正式服役情况与演示状态分开显示。展开逐项记录可查看核实日期和来源。',
     results: (shown, total) => `显示 ${shown} / ${total} 艘`,
-    empty: '此状态下暂无舰艇。', failed: '舰队资料加载失败，请刷新页面重试。',
-    mapFailed: '地图加载失败，舰队档案仍可浏览。'
+    empty: '此状态下暂无舰艇。',
+    mapFailed: '地图组件暂不可用。', unavailable: '暂不可用',
+    loadNotice: (items) => `部分资料暂不可用（${items}）。可继续查看已加载的内容。`,
+    basemap: '地图底图', 'history-regions': '地图区域', profiles: '舰艇档案',
+    'public-history': '历史记录', sources: '来源目录', updates: '更新日志',
+    'archive-status': '数据库更新时间'
   },
   en: {
     skip: 'Skip to content', navOverview: 'Overview', navFleet: 'Fleet', navLabel: 'Page navigation',
@@ -43,8 +48,12 @@ const copy = {
     nvr: 'U.S. Naval Vessel Register', close: 'Close details',
     detailNote: 'Commissioning status and demo status are listed separately. Expand the field records for sources and verification dates.',
     results: (shown, total) => `Showing ${shown} of ${total} carriers`,
-    empty: 'No carriers have this status.', failed: 'Could not load the fleet data. Try refreshing the page.',
-    mapFailed: 'Could not load the map. Fleet profiles are still available.'
+    empty: 'No carriers have this status.',
+    mapFailed: 'The map component is unavailable.', unavailable: 'Unavailable',
+    loadNotice: (items) => `Some content is unavailable (${items}). Loaded sections remain accessible.`,
+    basemap: 'basemap', 'history-regions': 'map regions', profiles: 'ship profiles',
+    'public-history': 'historical records', sources: 'source catalogue', updates: 'update log',
+    'archive-status': 'database timestamps'
   }
 };
 
@@ -111,7 +120,7 @@ const centerLongitude = 162;
 const displayLongitudes = [centerLongitude - 180, centerLongitude + 180];
 
 const demoMode = new URLSearchParams(location.search).get('mode') === 'demo';
-let allHistory = [];
+let allHistory;
 let regionCatalogue = {};
 let sourceNames = new Map();
 let visibleHistory = [];
@@ -123,7 +132,7 @@ let activeRegion;
 let fleetData;
 let research;
 let map;
-let fleetFailed = false;
+const failedDatasets = new Set();
 let mapFailed = false;
 const mapRegions = new Map();
 const oceanLabels = [];
@@ -131,12 +140,12 @@ const oceanLabels = [];
 const t = (key) => (!demoMode ? publicCopy[language][key] : undefined) ??
   copy[language][key] ?? researchCopy[language][key] ?? publicCopy[language][key];
 const shipMatchesFilter = (ship) => shipMatches(ship, select('#ship-filter').value);
-const matchingShips = () => fleetData.fleet.filter(shipMatchesFilter);
+const matchingShips = () => (fleetData?.fleet ?? []).filter(shipMatchesFilter);
 const filteredHistory = () => {
   const hulls = new Set(matchingShips().map((ship) => ship.hull));
   const kind = select('#activity-filter').value;
-  const hasQuery = select('#ship-filter').value.trim();
-  return allHistory.filter((record) => (!hasQuery || hulls.has(record.hull)) &&
+  const query = select('#ship-filter').value.trim().toLowerCase();
+  return (allHistory ?? []).filter((record) => (!query || hulls.has(record.hull) || record.hull?.toLowerCase().includes(query)) &&
     (kind === 'all' || record.activityType === kind));
 };
 const otherLanguage = () => language === 'zh' ? 'en' : 'zh';
@@ -157,26 +166,26 @@ function statusPill(status) {
 
 function renderMetrics() {
   const demoCounts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
-  const confirmedPorts = fleetData.fleet.filter(({ fields }) => fields.homePort.state === 'verified').length;
-  demoCounts.all = fleetData.fleet.length;
-  if (demoMode) for (const ship of fleetData.fleet) demoCounts[ship.demoStatus] += 1;
+  const confirmedPorts = fleetData?.fleet.filter(({ fields }) => fields.homePort.state === 'verified').length;
+  demoCounts.all = fleetData?.fleet.length;
+  if (demoMode && fleetData) for (const ship of fleetData.fleet) demoCounts[ship.demoStatus] += 1;
   const metrics = demoMode
-    ? Object.entries(statuses).map(([status, symbol]) => [status, status === 'all' ? 'total' : status, symbol, demoCounts[status]])
+    ? Object.entries(statuses).map(([status, symbol]) => [status, status === 'all' ? 'total' : status, symbol, fleetData ? demoCounts[status] : undefined])
     : [
-        ['all', 'rosterTotal', 'ship', fleetData.fleet.length],
+        ['all', 'rosterTotal', 'ship', fleetData?.fleet.length],
         ['all', 'portTotal', 'anchor', confirmedPorts],
-        ['all', 'historyTotal', 'calendar', allHistory.length],
-        ['all', 'historyCovered', 'globe', new Set(allHistory.map(({ hull }) => hull).filter(Boolean)).size]
+        ['all', 'historyTotal', 'calendar', allHistory?.length],
+        ['all', 'historyCovered', 'globe', allHistory && new Set(allHistory.map(({ hull }) => hull).filter(Boolean)).size]
       ];
   select('#metrics').innerHTML = metrics.map(([status, label, symbol, count]) => `
     <div class="metric tone-${status}" data-metric="${status}">
       <div class="metric-label"><span>${t(label)}</span><span class="metric-icon">${icon(symbol)}</span></div>
-      <strong class="metric-value">${count}</strong>
+      <strong class="metric-value"${count == null ? ` aria-label="${t('unavailable')}"` : ''}>${count ?? '—'}</strong>
     </div>`).join('');
 }
 
 function renderFilters() {
-  if (!demoMode) return;
+  if (!demoMode || !fleetData) return;
   select('#filters').innerHTML = Object.keys(statuses).map((status) => `
     <button type="button" data-filter="${status}" class="filter tone-${status}" aria-pressed="${status === activeFilter}">
       ${status === 'all' ? '' : '<span class="signal"></span>'}${t(status)}
@@ -185,7 +194,8 @@ function renderFilters() {
 
 function renderFleet() {
   const ships = matchingShips().filter((ship) => !demoMode || activeFilter === 'all' || ship.demoStatus === activeFilter);
-  select('#result-count').textContent = t('results')(ships.length, fleetData.fleet.length);
+  const emptyText = t(fleetData ? 'empty' : 'unavailable');
+  select('#result-count').textContent = fleetData ? t('results')(ships.length, fleetData.fleet.length) : '';
   select('#fleet-cards').innerHTML = ships.map((ship) => `
     <article class="ship-card">
       <button type="button" class="card-button" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">
@@ -194,7 +204,7 @@ function renderFleet() {
         <span class="ship-second-name" lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span>
         <span class="card-bottom"><span>${t(ship.class) ?? t('missing')} · ${portCell(ship)}</span><span class="card-arrow">${icon('chevron')}</span></span>
       </button>
-    </article>`).join('') || `<p class="empty">${t('empty')}</p>`;
+    </article>`).join('') || `<p class="empty">${emptyText}</p>`;
   select('#fleet-rows').innerHTML = ships.map((ship) => `
     <tr>
       <td class="hull">${escapeHtml(ship.hull)}</td>
@@ -202,7 +212,7 @@ function renderFleet() {
         <span class="table-secondary" lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span></td>
       <td>${t(ship.class) ?? t('missing')}</td><td>${portCell(ship)}</td>
       <td>${time(ship.commissioned)}</td><td>${demoMode ? statusPill(ship.demoStatus) : serviceCell(ship)}</td><td>${time(fleetData.rosterDate)}</td>
-    </tr>`).join('') || `<tr><td colspan="7">${t('empty')}</td></tr>`;
+    </tr>`).join('') || `<tr><td colspan="7">${emptyText}</td></tr>`;
 }
 
 function shipName(ship, locale) {
@@ -248,12 +258,12 @@ function formatPeriod(period) {
 }
 
 function displayedRegions() {
-  return demoMode ? fleetData.regions : groupRegions(visibleHistory, regionCatalogue);
+  return demoMode ? fleetData?.regions ?? [] : groupRegions(visibleHistory, regionCatalogue);
 }
 
 function renderRegionDetails(region) {
   select('#region-details').innerHTML = demoMode || !region?.records ? '' : region.records.map((record) => {
-    const ship = fleetData.fleet.find((entry) => entry.hull === record.hull);
+    const ship = fleetData?.fleet.find((entry) => entry.hull === record.hull);
     const source = sourceNames.get(record.sourceId);
     return `<article>
       <strong>${escapeHtml(record.title[language])}</strong>
@@ -267,11 +277,13 @@ function renderRegionDetails(region) {
 function renderRegions() {
   const regions = displayedRegions();
   select('#regions').innerHTML = regions.map((region) => `
-    <button class="region-button" type="button" data-region="${escapeHtml(region.id)}" aria-pressed="${region.id === activeRegion}" ${map ? '' : 'disabled'}>
+    <button class="region-button" type="button" data-region="${escapeHtml(region.id)}" aria-pressed="${region.id === activeRegion}">
       <span class="region-symbol">${icon('area')}</span>
       <span><strong>${escapeHtml(region.name[language])}</strong><small>${escapeHtml(demoMode ? formatPeriod(region.period) : t('regionCount')(region.records.length))}</small></span>
       <span class="region-chevron">${icon('chevron')}</span>
-    </button>`).join('') || `<p class="map-empty">${t('noMapRegions')}</p>`;
+    </button>`).join('') || `<p class="map-empty">${t(
+      [demoMode ? 'demo' : 'public-history', 'history-regions'].some((key) => failedDatasets.has(key)) ? 'unavailable' : 'noMapRegions'
+    )}</p>`;
   renderRegionDetails(regions.find((region) => region.id === activeRegion));
 }
 
@@ -300,11 +312,12 @@ function updateRegionSelection() {
 
 function focusRegion(id) {
   const layers = mapRegions.get(id);
-  if (!layers) return;
+  const region = layers?.region ?? displayedRegions().find((entry) => entry.id === id);
+  if (!region) return;
   activeRegion = id;
   updateRegionSelection();
-  renderRegionDetails(layers.region);
-  map.fitBounds(layers.bounds.pad(0.55), { maxZoom: 3.25, animate: false });
+  renderRegionDetails(region);
+  if (layers) map.fitBounds(layers.bounds.pad(0.55), { maxZoom: 3.25, animate: false });
 }
 
 function resetView() {
@@ -342,7 +355,7 @@ function initializeMap(basemap) {
   resetView();
   drawGraticule();
   // Draw adjacent copies so land split at the date line meets in the center of the map.
-  for (const offset of [0, 360]) {
+  for (const offset of basemap ? [0, 360] : []) {
     const coordsToLatLng = ([longitude, latitude]) => L.latLng(latitude, longitude + offset);
     L.geoJSON(basemap.land, {
       coordsToLatLng, interactive: false, style: { color: '#3c556d', weight: 0.8, fillColor: '#22384e', fillOpacity: 1 }
@@ -365,14 +378,18 @@ function initializeMap(basemap) {
 }
 
 function refreshMap() {
+  const regions = displayedRegions();
+  if (activeRegion && !regions.some(({ id }) => id === activeRegion)) {
+    if (map) resetView();
+    activeRegion = undefined;
+  }
   if (map) {
-    const wasSelected = activeRegion;
     for (const { area, label } of mapRegions.values()) {
       area.remove();
       label.remove();
     }
     mapRegions.clear();
-    for (const region of displayedRegions()) {
+    for (const region of regions) {
       const [[south, west], [north, east]] = region.bounds;
       const middle = (west + east) / 2;
       const offset = L.Util.wrapNum(middle, displayLongitudes) - middle;
@@ -382,7 +399,6 @@ function refreshMap() {
       for (const layer of [area, label]) layer.on('click', () => focusRegion(region.id));
       mapRegions.set(region.id, { area, label, region, bounds });
     }
-    if (wasSelected && !mapRegions.has(wasSelected)) resetView();
   }
   renderRegions();
   updateRegionSelection();
@@ -402,8 +418,11 @@ function translateMap() {
 
 function renderErrors() {
   const error = select('#load-error');
-  error.hidden = !fleetFailed && !mapFailed;
-  if (fleetFailed || mapFailed) error.textContent = t(fleetFailed ? 'failed' : 'mapFailed');
+  const missing = [...failedDatasets].map((name) => t(name));
+  error.hidden = !missing.length && !mapFailed;
+  error.textContent = [missing.length ? t('loadNotice')(missing.join(language === 'zh' ? '、' : ', ')) : '',
+    mapFailed ? t('mapFailed') : ''].filter(Boolean).join(' ');
+  select('#map-load-error').hidden = !mapFailed;
 }
 
 function renderLanguage() {
@@ -420,10 +439,9 @@ function renderLanguage() {
   select('#filters').setAttribute('aria-label', t('filterLabel'));
   mapElement.setAttribute('aria-label', t('mapLabel'));
   renderErrors();
-  if (!fleetData) return;
   select('#activity-filter').innerHTML = ['all', ...activityTypes].map((kind) =>
     `<option value="${kind}" ${kind === activeActivity ? 'selected' : ''}>${t(kind)}</option>`).join('');
-  select('#ship-options').innerHTML = fleetData.fleet.map((ship) =>
+  select('#ship-options').innerHTML = (fleetData?.fleet ?? []).map((ship) =>
     `<option value="${escapeHtml(ship.hull)}">${escapeHtml(ship.name[language] ?? '')}</option>`).join('');
   select('#fleet-status-heading').textContent = t(demoMode ? 'status' : 'serviceStatus');
   select('#mode-link').textContent = t(demoMode ? 'researchMode' : 'demoMode');
@@ -463,6 +481,8 @@ select('#fleet').addEventListener('click', (event) => {
   dialog.showModal();
 });
 
+select('#close-detail').addEventListener('click', () => dialog.close());
+
 dialog.addEventListener('close', () => {
   activeShip?.focus({ preventScroll: true });
   activeShip = undefined;
@@ -474,7 +494,7 @@ select('#regions').addEventListener('click', (event) => {
 });
 
 function applyPublicFilters() {
-  if (!fleetData || demoMode) return;
+  if (demoMode) return;
   activeActivity = select('#activity-filter').value;
   renderFleet();
   research?.refreshHistory();
@@ -522,44 +542,49 @@ function updateNavigation() {
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
-async function loadJson(path) {
-  const embedded = document.getElementById(`data-${path.split('/').at(-1).replace('.json', '')}`);
-  if (embedded) return JSON.parse(embedded.textContent);
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`Could not load ${path}: HTTP ${response.status}`);
-  return response.json();
-}
+async function initialize() {
+  // The standalone build defines this lexical constant in the same script as the app.
+  const embedded = typeof carrierPreviewData === 'undefined' ? null : carrierPreviewData;
+  const names = ['profiles', 'public-history', 'sources', 'updates', 'archive-status', 'history-regions', 'basemap'];
+  if (demoMode) names.push('demo');
+  const data = Object.fromEntries(await Promise.all(names.map(async (name) => {
+    try {
+      return [name, await loadDataset(name, { embedded })];
+    } catch (error) {
+      console.error(error);
+      failedDatasets.add(name);
+      return [name, null];
+    }
+  })));
 
-try {
-  const [archive, history, catalogue, log, archiveStatus, regions, demo] = await Promise.all([
-    ...['profiles', 'public-history', 'sources', 'updates', 'archive-status', 'history-regions']
-      .map((name) => loadJson(`./data/${name}.json`)),
-    demoMode ? loadJson('./data/demo.json') : null
-  ]);
-  regionCatalogue = regions;
-  sourceNames = new Map(catalogue.sources.map(({ id, name }) => [id, name]));
-  allHistory = publicRecords(history);
-  fleetData = toFleet(archive, demo);
-  research = createResearch({ archive, history, catalogue, log, archiveStatus,
-    regions: fleetData.regions, demoMode, ships: fleetData.fleet, filteredHistory,
+  const { profiles: archive, 'public-history': history, sources: catalogue, demo } = data;
+  regionCatalogue = data['history-regions'] ?? {};
+  sourceNames = new Map((catalogue?.sources ?? []).map(({ id, name }) => [id, name]));
+  allHistory = history ? publicRecords(history) : undefined;
+  fleetData = archive && (!demoMode || demo) ? toFleet(archive, demo) : undefined;
+  research = createResearch({
+    archive, history, catalogue, log: data.updates, archiveStatus: data['archive-status'],
+    regions: demo?.regions, demoMode, ships: fleetData?.fleet ?? [], filteredHistory,
+    hasRegion: (id) => Object.hasOwn(regionCatalogue, id),
     onHistoryResults(records) {
       visibleHistory = records;
       refreshMap();
     }
   }, { t, escapeHtml, time });
-  renderLanguage();
-} catch (error) {
-  console.error(error);
-  fleetFailed = true;
-  renderErrors();
-}
 
-if (fleetData) {
   try {
-    initializeMap(await loadJson('./data/basemap.json'));
+    if (typeof L === 'undefined') throw new Error('Leaflet script did not load');
+    initializeMap(data.basemap);
   } catch (error) {
     console.error(error);
+    map?.remove();
+    map = undefined;
+    mapRegions.clear();
+    oceanLabels.length = 0;
+    resetMap.disabled = true;
     mapFailed = true;
-    renderErrors();
   }
+  renderLanguage();
 }
+
+initialize();

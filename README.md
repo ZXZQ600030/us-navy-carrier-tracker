@@ -35,6 +35,16 @@ python3 -m http.server 3000 --bind 127.0.0.1
 node --test
 ```
 
+### 独立离线预览
+
+下列命令生成一个 HTML 文件，包含页面、原始 Logo、Leaflet 底图及当前 JSON 数据。用浏览器打开该文件即可离线查看，外部报道链接仍需要联网。预览文件是生成时的数据快照。
+
+```sh
+npm exec --yes --package=esbuild@0.27.3 -- node scripts/build-preview.mjs /tmp/carrier-tracker-preview.html
+```
+
+GitHub Pages 继续直接使用仓库中的 `index.html` 和 JSON。若某个外置文件无法加载，网页会标出受影响的内容。控制台会保留文件名及具体 HTTP 或解析错误。
+
 ## GitHub Pages 部署
 
 未来如需上线，审核并合并开发分支后，可在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，设置为默认分支和 **/ (root)**。现有正式站从 `main` 根目录发布。V1.1 开发分支和草稿 PR 不触发正式站更新。

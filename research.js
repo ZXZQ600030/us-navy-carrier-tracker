@@ -90,10 +90,10 @@ export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
   return `<details class="evidence"><summary>${t('evidence')}</summary><ul>${verificationRows}</ul></details>`;
 }
 
-export function createResearch({ archive, history, catalogue, log, archiveStatus, regions, demoMode, ships, filteredHistory, onHistoryResults }, { t, escapeHtml, time }) {
+export function createResearch({ archive, history, catalogue, log, archiveStatus, regions, demoMode, ships, filteredHistory, hasRegion, onHistoryResults }, { t, escapeHtml, time }) {
   const select = (selector) => document.querySelector(selector);
   const form = select('#history-filters');
-  const sources = new Map(catalogue.sources.map((source) => [source.id, source]));
+  const sources = new Map((catalogue?.sources ?? []).map((source) => [source.id, source]));
   const shipsByHull = new Map(ships.map((ship) => [ship.hull, ship]));
   let language = 'zh';
 
@@ -105,9 +105,10 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
     return url ? `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>` : t('missing');
   };
   const published = () => publicRecords(history);
-  const demos = demoRecords(regions);
+  const demos = regions ? demoRecords(regions) : null;
 
   function renderRoster() {
+    if (!archive) return;
     const roster = archive.currentRoster;
     const baseline = archive.verifiedRoster;
     const references = (roster.referenceNotes ?? []).map((note) => `<li>${time(note.date)} · ${link(note.url, localized(note.label))}</li>`).join('');
@@ -116,7 +117,7 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
       : `<div class="roster-dates">
         <span>${t('datedRoster')} <strong>${time(baseline.asOf)}</strong></span>
         <span>${t('rosterReview')} <strong>${time(baseline.verifiedAt)}</strong></span>
-        <span>${t('databaseUpdatedAt')} <strong>${time(archiveStatus.databaseUpdatedAt.slice(0, 10))}</strong></span>
+        <span>${t('databaseUpdatedAt')} <strong>${dateCell(archiveStatus?.databaseUpdatedAt.slice(0, 10), 'unavailable')}</strong></span>
         ${link(baseline.sourceUrl, t('rosterSource'))}
       </div>
       <div class="roster-scope">
@@ -129,30 +130,31 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
 
   function renderHistory() {
     const { query, from, to } = form.elements;
-    const records = demoMode ? demos : filteredHistory();
+    const available = demoMode ? demos !== null : history !== null;
+    const records = available ? demoMode ? demos : filteredHistory() : [];
     const invalid = from.value && to.value && from.value > to.value;
     const visible = invalid ? [] : searchRecords(records, { query: query.value, from: from.value, to: to.value }, sources, shipsByHull);
     const rows = visible.map((record) => {
       const source = sources.get(record.sourceId);
       return `<tr>
         <td><strong>${escapeHtml(localized(record.title))}</strong>${record.hull ? `<span class="table-secondary"><button class="table-link" type="button" data-filter-hull="${escapeHtml(record.hull)}">${escapeHtml(record.hull)}</button> · ${t(record.activityType) ?? t('missing')}</span>` : ''}</td>
-        <td>${escapeHtml(localized(record.region))}${record.mapRegionId ? `<span class="table-secondary"><button class="table-link" type="button" data-history-region="${escapeHtml(record.mapRegionId)}">${t('showOnMap')}</button></span>` : ''}</td>
+        <td>${escapeHtml(localized(record.region))}${hasRegion(record.mapRegionId) ? `<span class="table-secondary"><button class="table-link" type="button" data-history-region="${escapeHtml(record.mapRegionId)}">${t('showOnMap')}</button></span>` : ''}</td>
         <td>${dateCell(record.eventDate)}${record.eventEndDate ? ` – ${dateCell(record.eventEndDate)}` : ''}</td>
         <td>${dateCell(record.reportDate, demoMode ? 'notApplicable' : 'missing')}</td>
-        <td>${source ? escapeHtml(localized(source.name)) : t('notApplicable')}
+        <td>${source ? escapeHtml(localized(source.name)) : t(demoMode ? 'notApplicable' : 'missing')}
           ${record.originalUrl ? `<span class="table-secondary">${link(record.originalUrl, t('original'))}</span>` : ''}</td>
         <td>${stateLabel(record.verification.state)}${record.verification.verifiedAt ? `<span class="table-secondary">${time(record.verification.verifiedAt)}</span>` : ''}</td>
       </tr>`;
     }).join('');
-    select('#history-count').textContent = invalid ? t('invalidRange') : t('matches')(visible.length);
-    select('#history-note').textContent = demoMode ? t('regionScope') : t('delayNote')(history.minimumDelayDays);
-    const emptyKey = invalid ? 'invalidRange' : records.length || demoMode ? 'noMatches' : 'noPublic';
+    select('#history-count').textContent = !available ? t('unavailable') : invalid ? t('invalidRange') : t('matches')(visible.length);
+    select('#history-note').textContent = demoMode ? t('regionScope') : t('delayNote')(history?.minimumDelayDays ?? 90);
+    const emptyKey = !available ? 'unavailable' : invalid ? 'invalidRange' : records.length || demoMode ? 'noMatches' : 'noPublic';
     onHistoryResults(visible);
     select('#history-rows').innerHTML = rows || `<tr><td class="history-empty" colspan="6">${t(emptyKey)}</td></tr>`;
   }
 
   function renderLog() {
-    const cloud = archiveStatus.lastSuccessfulRun;
+    const cloud = archiveStatus?.lastSuccessfulRun;
     const localTimestamp = (iso) => {
       const formatted = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', {
         dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Shanghai', hour12: false
@@ -160,22 +162,22 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
       return `<time datetime="${escapeHtml(iso)}">${escapeHtml(formatted)} (UTC+8)</time>`;
     };
     select('#archive-dates').innerHTML = `
-      <div><dt>${t('databaseUpdatedAt')}</dt><dd>${localTimestamp(archiveStatus.databaseUpdatedAt)}</dd></div>
-      <div><dt>${t('lastCloudRun')}</dt><dd>${cloud ? localTimestamp(cloud.finishedAt) + ' ' + link(cloud.url, t('openCloudRun')) : t('noCloudRun')}</dd></div>`;
-    select('#update-entries').innerHTML = [...log.entries].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => `
+      <div><dt>${t('databaseUpdatedAt')}</dt><dd>${archiveStatus ? localTimestamp(archiveStatus.databaseUpdatedAt) : t('unavailable')}</dd></div>
+      <div><dt>${t('lastCloudRun')}</dt><dd>${cloud ? localTimestamp(cloud.finishedAt) + ' ' + link(cloud.url, t('openCloudRun')) : t(archiveStatus ? 'noCloudRun' : 'unavailable')}</dd></div>`;
+    select('#update-entries').innerHTML = [...(log?.entries ?? [])].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => `
       <li><div class="log-meta">${time(entry.date)} <span>${t(entry.type === 'verification' ? 'updateVerification' : 'updateData')}</span>
         <span class="verification-chip" data-log-state="${escapeHtml(entry.state)}">${t(entry.state)}</span></div>
         <p>${escapeHtml(localized(entry.summary))}</p>
         ${entry.sourceIds.length ? `<a href="#sources">${t('sourcesTitle')}</a>` : ''}
-      </li>`).join('');
-    select('#source-list').innerHTML = catalogue.sources.map((source) => `
+      </li>`).join('') || (log ? '' : `<li>${t('unavailable')}</li>`);
+    select('#source-list').innerHTML = (catalogue?.sources ?? []).map((source) => `
       <article class="source-card"><div><h4>${escapeHtml(localized(source.name))}</h4>
         <span class="verification-chip">${source.access === 'proxyDenied' ? t('proxyDenied')(source.proxyStatus) : `${t(source.access)} ${source.httpStatus ?? ''}`}</span></div>
         <p>${t('sourceChecked')} ${dateCell(source.checkedAt)}</p>
         <p>${escapeHtml(localized(source.nextStep))}</p>
         <p class="source-links">${link(source.url, t('openSource'))}
           ${source.endpoints.map((endpoint) => link(endpoint.url, `${localized(endpoint.label)} (${endpoint.httpStatus ?? '–'})`)).join(' ')}</p></article>`
-    ).join('');
+    ).join('') || (catalogue ? '' : `<p>${t('unavailable')}</p>`);
   }
 
   function sheetData() {
@@ -185,7 +187,7 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
     const historyRows = (records) => records.map((record) => [
       localized(record.title), maybe(record.hull), t(record.activityType) ?? t('missing'), localized(record.region), record.eventDate, record.eventEndDate ?? '',
       record.reportDate ?? (record.verification.state === 'demo' ? t('notApplicable') : t('missing')),
-      sources.has(record.sourceId) ? localized(sources.get(record.sourceId).name) : t('notApplicable'),
+      sources.has(record.sourceId) ? localized(sources.get(record.sourceId).name) : t(demoMode ? 'notApplicable' : 'missing'),
       record.originalUrl ?? '', stateLabel(record.verification.state), record.verification.verifiedAt ?? ''
     ]);
     if (demoMode) return [{ name: t('demoSheet'), rows: [historyHeader.map(t), ...historyRows(demos)] }];
@@ -210,8 +212,8 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
         [t('rosterSource'), archive.verifiedRoster.sourceUrl], [t('rosterReview'), archive.verifiedRoster.verifiedAt], [t('rosterStatus'), archive.currentRoster.count ?? t('pending')],
         [t('rosterChecked'), archive.currentRoster.verifiedAt ?? t('noVerifiedDate')], [t('lastAttempt'), archive.currentRoster.attemptedAt],
         [t('publicOnly'), t('delayNote')(history.minimumDelayDays)],
-        [t('databaseUpdatedAt'), archiveStatus.databaseUpdatedAt],
-        [t('lastCloudRun'), archiveStatus.lastSuccessfulRun?.finishedAt ?? t('noCloudRun')]]
+        [t('databaseUpdatedAt'), archiveStatus?.databaseUpdatedAt ?? t('unavailable')],
+        [t('lastCloudRun'), archiveStatus?.lastSuccessfulRun?.finishedAt ?? t(archiveStatus ? 'noCloudRun' : 'unavailable')]]
     ];
     return names.map((name, i) => ({ name: t(name), rows: rows[i] }));
   }
@@ -244,7 +246,7 @@ export function createResearch({ archive, history, catalogue, log, archiveStatus
     renderHistory();
   });
   select('#export-research').addEventListener('click', download);
-  select('#export-research').disabled = false;
+  select('#export-research').disabled = demoMode ? demos === null : !archive || !history;
 
   return {
     refreshHistory: renderHistory,

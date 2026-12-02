@@ -66,7 +66,9 @@
         <button type="button" class="control" id="clear-map-filters" data-i18n="clear">清除查询</button>
       </form>
       <div class="map-layout">
-        <div id="map" role="region" aria-label="全球历史活动地图"></div>
+        <div id="map" role="region" aria-label="全球历史活动地图">
+          <p id="map-load-error" class="error" data-i18n="mapFailed" hidden>地图组件暂不可用。</p>
+        </div>
         <aside class="map-sidebar">
           <h3 data-i18n="regionTitle">已核验概略区域</h3>
           <p data-i18n="regionHint">选择区域查看舰艇和原始报道。</p>
@@ -191,7 +193,7 @@
 
   <dialog id="ship-dialog" aria-labelledby="detail-title">
     <div class="dialog-inner">
-      <form method="dialog"><button class="icon-button close-dialog" id="close-detail" autofocus><span data-icon="close"></span><span class="sr-only" data-i18n="close">关闭详情</span></button></form>
+      <button type="button" class="icon-button close-dialog" id="close-detail"><span data-icon="close"></span><span class="sr-only" data-i18n="close">关闭详情</span></button>
       <div id="ship-detail"></div>
     </div>
   </dialog>
