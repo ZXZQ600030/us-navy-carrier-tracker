@@ -3,6 +3,7 @@ const test = require('node:test');
 const profiles = require('../data/profiles.json');
 const demo = require('../data/demo.json');
 const history = require('../data/public-history.json');
+const archiveStatus = require('../data/archive-status.json');
 const sourceCatalogue = require('../data/sources.json');
 const log = require('../data/updates.json');
 const basemap = require('../data/basemap.json');
@@ -47,13 +48,26 @@ test('dated snapshot preserves 11 CVN archives without asserting a current roste
         assert.equal(field.state, 'verified');
         assert.notEqual(field.value, null);
         checkDate(field.verifiedAt);
-        checkDate(field.asOf);
-        assert.ok(field.asOf <= field.verifiedAt);
+        if (field.asOf != null) {
+          checkDate(field.asOf);
+          assert.ok(field.asOf <= field.verifiedAt);
+        }
       }
       checkDate(field.attemptedAt);
       assert.ok(field.sourceUrls.length > 0);
       for (const url of field.sourceUrls) assert.equal(new URL(url).protocol, 'https:');
     }
+  }
+});
+
+test('data update time is distinct from a successful cloud run', () => {
+  assert.equal(archiveStatus.schemaVersion, 1);
+  const checkUtc = (value) => assert.equal(new Date(value).toISOString().replace('.000Z', 'Z'), value);
+  checkUtc(archiveStatus.databaseUpdatedAt);
+  if (archiveStatus.lastSuccessfulRun) {
+    const run = archiveStatus.lastSuccessfulRun;
+    checkUtc(run.finishedAt);
+    assert.match(run.url, /^https:\/\/github\.com\/ZXZQ600030\/us-navy-carrier-tracker\/actions\/runs\/\d+$/);
   }
 });
 

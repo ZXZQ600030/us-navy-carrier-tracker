@@ -101,6 +101,46 @@
         "state": "verified",
         "verifiedAt": "2026-12-02"
       }
+    },
+    {
+      "id": "2024-10-15-cvn-71-completed-deployment",
+      "hull": "CVN-71",
+      "title": {
+        "zh": "西奥多·罗斯福号完成部署后返回",
+        "en": "Theodore Roosevelt returns from completed deployment"
+      },
+      "region": {
+        "zh": "太平洋与中东海域",
+        "en": "Pacific and Middle Eastern waters"
+      },
+      "eventDate": "2024-10-15",
+      "reportDate": "2024-10-15",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-12-20-cvn-72-completed-deployment",
+      "hull": "CVN-72",
+      "title": {
+        "zh": "亚伯拉罕·林肯号完成部署后返回",
+        "en": "Abraham Lincoln returns from completed deployment"
+      },
+      "region": {
+        "zh": "太平洋与中东海域",
+        "en": "Pacific and Middle Eastern waters"
+      },
+      "eventDate": "2024-12-20",
+      "reportDate": "2024-12-20",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/12/20/abraham-lincoln-carrier-strike-group-back-home-after-pacific-middle-east-deployment",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
     }
   ]
 }

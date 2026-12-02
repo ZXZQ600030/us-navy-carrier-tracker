@@ -2,6 +2,21 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "phase4-history-verification",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "navsource",
+        "usni",
+        "hii"
+      ],
+      "summary": {
+        "zh": "依据独立舰史档案补核 8 条历史服役日期。新增 2 条已结束部署的公开报道，并补充 CVN-79 预验收佐证。",
+        "en": "Checked eight historical commissioning dates against an independent naval archive. Added two completed-deployment reports and corroboration of CVN-79 preliminary acceptance."
+      }
+    },
+    {
       "id": "phase3-public-access-retry",
       "date": "2026-12-02",
       "type": "verification",

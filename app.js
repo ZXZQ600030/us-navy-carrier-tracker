@@ -375,9 +375,9 @@ try {
   const [archive, demo] = await Promise.all(['profiles', 'demo'].map((name) => loadJson(`./data/${name}.json`)));
   fleetData = toFleet(archive, demo);
   renderLanguage();
-  Promise.all(['public-history', 'sources', 'updates'].map((name) => loadJson(`./data/${name}.json`)))
-    .then(([history, catalogue, log]) => {
-      research = createResearch({ archive, history, catalogue, log, regions: demo.regions }, { t, escapeHtml, time });
+  Promise.all(['public-history', 'sources', 'updates', 'archive-status'].map((name) => loadJson(`./data/${name}.json`)))
+    .then(([history, catalogue, log, archiveStatus]) => {
+      research = createResearch({ archive, history, catalogue, log, archiveStatus, regions: demo.regions }, { t, escapeHtml, time });
       research.render(language);
     }).catch((error) => {
       console.error(error);

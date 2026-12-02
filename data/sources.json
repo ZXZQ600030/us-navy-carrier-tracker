@@ -271,6 +271,31 @@
           "httpStatus": 200
         }
       ]
+    },
+    {
+      "id": "navsource",
+      "name": {
+        "zh": "NavSource 独立舰史档案",
+        "en": "NavSource Naval History"
+      },
+      "url": "https://www.navsource.net/archives/02idx.htm",
+      "access": "accessible",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-02",
+      "nextStep": {
+        "zh": "用于复核服役仪式等历史事实，条目含海军历史影像及资料。当前正式在籍状态需另行核验。",
+        "en": "Used to cross-check historical commissioning facts, with historical Navy imagery and references. Current official register status requires separate evidence."
+      },
+      "endpoints": [
+        {
+          "url": "https://www.navsource.net/archives/02/77.htm",
+          "label": {
+            "zh": "舰史档案示例",
+            "en": "Example ship archive"
+          },
+          "httpStatus": 200
+        }
+      ]
     }
   ]
 }

@@ -28,6 +28,14 @@
           "zh": "海军公开报道仍称 CVN-79 为预服役单位，资料只反映报道时点。",
           "en": "The Navy report identified CVN-79 as a pre-commissioning unit at the time of publication."
         }
+      },
+      {
+        "date": "2026-09-29",
+        "url": "https://www.hii.com/news/hiis-newport-news-shipbuilding-achieves-preliminary-acceptance-of-john-f-kennedy-cvn-79",
+        "label": {
+          "zh": "HII 公告记载 CVN-79 当时达成预验收，正式交付及服役须另行核对。",
+          "en": "HII reported preliminary acceptance of CVN-79 on this date. Formal delivery and commissioning require separate evidence."
+        }
       }
     ]
   },
@@ -134,12 +142,13 @@
         },
         "commissioned": {
           "value": "1977-10-18",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML"
-          ]
+            "https://www.navsource.net/archives/02/69.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -209,12 +218,13 @@
         },
         "commissioned": {
           "value": "1982-03-13",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML"
-          ]
+            "https://www.navsource.net/archives/02/70.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -285,12 +295,13 @@
         },
         "commissioned": {
           "value": "1986-10-25",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML"
-          ]
+            "https://www.navsource.net/archives/02/71.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -361,12 +372,13 @@
         },
         "commissioned": {
           "value": "1989-11-11",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML"
-          ]
+            "https://www.navsource.net/archives/02/72.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -436,12 +448,13 @@
         },
         "commissioned": {
           "value": "1992-07-04",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
-          ]
+            "https://www.navsource.net/archives/02/73.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -511,12 +524,13 @@
         },
         "commissioned": {
           "value": "1995-12-09",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
-          ]
+            "https://www.navsource.net/archives/02/74.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -662,12 +676,13 @@
         },
         "commissioned": {
           "value": "2003-07-12",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
-          ]
+            "https://www.navsource.net/archives/02/76.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
@@ -737,12 +752,13 @@
         },
         "commissioned": {
           "value": "2009-01-10",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML"
-          ]
+            "https://www.navsource.net/archives/02/77.htm"
+          ],
+          "asOf": null
         },
         "homePort": {
           "value": {
