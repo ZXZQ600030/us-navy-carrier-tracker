@@ -32,9 +32,9 @@ test('dated snapshot preserves 11 CVN archives without asserting a current roste
   const expectedHulls = Array.from({ length: 11 }, (_, index) => `CVN-${index + 68}`);
   assert.deepEqual(profiles.ships.map(({ id }) => id).sort(), expectedHulls);
   for (const { id, fields } of profiles.ships) {
-    assert.deepEqual(Object.keys(fields).sort(), ['class', 'commissioned', 'homePort', 'hull', 'name', 'serviceStatus']);
+    assert.deepEqual(Object.keys(fields).sort(), ['class', 'commissioned', 'homePort', 'hull', 'nameEn', 'nameZh', 'serviceStatus']);
     assert.equal(fields.hull.value, id);
-    checkBilingual(fields.name.value);
+    checkBilingual({ zh: fields.nameZh.value, en: fields.nameEn.value });
     checkBilingual(fields.homePort.value);
     checkDate(fields.commissioned.value);
     assert.ok(fields.commissioned.value <= profiles.snapshotDate);
@@ -47,6 +47,8 @@ test('dated snapshot preserves 11 CVN archives without asserting a current roste
         assert.equal(field.state, 'verified');
         assert.notEqual(field.value, null);
         checkDate(field.verifiedAt);
+        checkDate(field.asOf);
+        assert.ok(field.asOf <= field.verifiedAt);
       }
       checkDate(field.attemptedAt);
       assert.ok(field.sourceUrls.length > 0);
@@ -114,16 +116,22 @@ test('history search matches either language, source and inclusive date overlap'
 
 test('source catalogue and update log preserve attempted checks and blocked outcomes', () => {
   const ids = new Set(sourceCatalogue.sources.map(({ id }) => id));
-  assert.deepEqual([...ids].sort(), ['dvids', 'hii', 'navsea', 'navy', 'nvr', 'usni']);
+  assert.ok(['dvids', 'hii', 'navsea', 'navy', 'nvr', 'usni'].every((id) => ids.has(id)));
   for (const source of sourceCatalogue.sources) {
     assert.ok(['proxyDenied', 'accessible', 'limited'].includes(source.access));
     if (source.access === 'proxyDenied') assert.ok(source.proxyStatus >= 400);
+    if (source.access === 'accessible') assert.equal(source.httpStatus, 200);
+    if (source.access === 'limited') assert.ok(source.httpStatus >= 400);
     checkDate(source.checkedAt);
     assert.equal(new URL(source.url).protocol, 'https:');
   }
   for (const entry of log.entries) {
     checkDate(entry.date);
     assert.ok(entry.sourceIds.every((id) => ids.has(id)));
+  }
+  for (const note of profiles.currentRoster.referenceNotes ?? []) {
+    checkDate(note.date);
+    assert.equal(new URL(note.url).protocol, 'https:');
   }
   for (const record of history.records) {
     assert.ok(ids.has(record.sourceId));

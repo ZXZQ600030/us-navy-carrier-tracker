@@ -15,7 +15,8 @@ export const researchCopy = {
     pending: '待核实', verified: '已核实', demoRecord: '演示', missing: '未知', notApplicable: '不适用',
     serviceStatus: '当前正式服役情况', rosterStatus: '当前正式现役总数', rosterChecked: '现役名录核实日期',
     snapshotSource: '查看历史快照来源', lastAttempt: '最近一次尝试核实', noVerifiedDate: '尚未核实',
-    stale: '快照已过期', fieldStale: '核验已过期', rosterUnconfirmed: '当前现役名录与舰艇档案仍待核实',
+    stale: '快照已过期', fieldStale: '资料已过期', rosterUnconfirmed: '当前正式现役名录待核实',
+    sourceAsOf: '来源日期', rosterEvidence: '查看历史名录与预服役佐证',
     evidence: '逐项来源与核验记录', field: '资料字段', fieldValue: '档案值', candidate: '候选核验来源',
     export: '导出 Excel', exportSuccess: 'Excel 已生成。', exportError: '未能生成 Excel，请重试。',
     updatesTitle: '数据更新日志', updatesSubtitle: '数据变更、核验尝试及所用来源。',
@@ -24,7 +25,7 @@ export const researchCopy = {
     proxyDenied: (status) => `云代理 ${status}`, accessible: '可访问', limited: '受限', researchFailed: '历史资料或更新日志加载失败。',
     historicalSheet: '已核验公开记录', demoSheet: '演示记录', profileSheet: '舰艇档案', evidenceSheet: '字段核验', scopeSheet: '数据说明',
     archiveDate: '历史名录日期', nameZh: '中文舰名', nameEn: '英文舰名', scope: '数据口径',
-    profileScope: '历史快照，当前名录和字段核验情况见核验表。',
+    profileScope: '档案以历史快照为底，已核验字段以逐项来源日期为准。当前正式名录仍待核实。',
     regionScope: '演示记录只用于展示，无原始报道。'
   },
   en: {
@@ -40,7 +41,8 @@ export const researchCopy = {
     pending: 'Pending verification', verified: 'Verified', demoRecord: 'Demo', missing: 'Unknown', notApplicable: 'Not applicable',
     serviceStatus: 'Current commissioning status', rosterStatus: 'Current active carrier count', rosterChecked: 'Roster verified on',
     snapshotSource: 'View historical snapshot source', lastAttempt: 'Latest verification attempt', noVerifiedDate: 'Unverified',
-    stale: 'Snapshot is out of date', fieldStale: 'Verification is out of date', rosterUnconfirmed: 'Current roster and ship particulars are pending verification',
+    stale: 'Snapshot is out of date', fieldStale: 'Evidence is out of date', rosterUnconfirmed: 'The official current roster is pending verification',
+    sourceAsOf: 'Source date', rosterEvidence: 'View dated roster and pre-commissioning references',
     evidence: 'Field sources and verification', field: 'Field', fieldValue: 'Profile value', candidate: 'Candidate source',
     export: 'Export Excel', exportSuccess: 'Excel workbook generated.', exportError: 'Could not generate the workbook. Try again.',
     updatesTitle: 'Data update log', updatesSubtitle: 'Changes, verification attempts, and source references.',
@@ -49,12 +51,12 @@ export const researchCopy = {
     proxyDenied: (status) => `Proxy ${status}`, accessible: 'Accessible', limited: 'Limited', researchFailed: 'Could not load the historical records or update log.',
     historicalSheet: 'Verified public records', demoSheet: 'Demo records', profileSheet: 'Ship profiles', evidenceSheet: 'Field verification', scopeSheet: 'Data notes',
     archiveDate: 'Historical roster date', nameZh: 'Chinese ship name', nameEn: 'English ship name', scope: 'Scope',
-    profileScope: 'Historical snapshot. See the verification sheet for current roster and field verification.',
+    profileScope: 'Profiles start from a historical snapshot. Verified facts apply as of their cited source dates. The official current roster remains pending.',
     regionScope: 'Illustrative records have no original reports.'
   }
 };
 
-const fields = { name: 'shipName', hull: 'hull', class: 'class', commissioned: 'commissioned', homePort: 'homePort', serviceStatus: 'serviceStatus' };
+const fields = { nameZh: 'nameZh', nameEn: 'nameEn', hull: 'hull', class: 'class', commissioned: 'commissioned', homePort: 'homePort', serviceStatus: 'serviceStatus' };
 
 function secureUrl(value) {
   try {
@@ -70,9 +72,11 @@ export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
     const field = ship.fields[key];
     const links = field.sourceUrls.map(secureUrl).filter(Boolean).map((url) => `
       <a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url.hostname)}</a>`).join(' ');
-    const freshness = isStale(field.verifiedAt, freshnessDays) ? ` · ${t('fieldStale')}` : '';
+    const freshnessDate = key === 'homePort' ? field.asOf ?? field.verifiedAt : field.verifiedAt;
+    const freshness = isStale(freshnessDate, freshnessDays) ? ` · ${t('fieldStale')}` : '';
     return `<li><strong>${t(label)}</strong><span>${t(field.state)} · ${t('verifiedAt')} ${field.verifiedAt ? time(field.verifiedAt) : t('noVerifiedDate')}${freshness}</span>
       <span>${t('attemptedAt')} ${field.attemptedAt ? time(field.attemptedAt) : t('missing')}</span>
+      ${field.asOf ? `<span>${t('sourceAsOf')} ${time(field.asOf)}</span>` : ''}
       <span>${t(field.state === 'verified' ? 'reference' : 'candidate')} ${links}</span></li>`;
   }).join('');
   return `<details class="evidence"><summary>${t('evidence')}</summary><ul>${verificationRows}</ul></details>`;
@@ -97,11 +101,13 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
   function renderRoster() {
     const roster = archive.currentRoster;
     const expired = isStale(archive.snapshotDate, archive.freshnessDays);
+    const references = (roster.referenceNotes ?? []).map((note) => `<li>${time(note.date)} · ${link(note.url, localized(note.label))}</li>`).join('');
     select('#roster-alert').innerHTML = `
       <div><strong>${t(roster.state === 'verified' ? 'rosterStatus' : 'rosterUnconfirmed')}</strong>
         ${expired ? `<span class="verification-chip">${t('stale')}</span>` : ''}
         <p>${t('rosterStatus')} ${roster.count ?? t('pending')} · ${t('rosterChecked')} ${dateCell(roster.verifiedAt, 'noVerifiedDate')}
-          · ${t('lastAttempt')} ${dateCell(roster.attemptedAt)}</p></div>
+          · ${t('lastAttempt')} ${dateCell(roster.attemptedAt)}</p>
+        ${references ? `<details class="roster-evidence"><summary>${t('rosterEvidence')}</summary><ul>${references}</ul></details>` : ''}</div>
       ${link(archive.snapshotSourceUrl, t('snapshotSource'))}`;
     select('#roster-alert').hidden = false;
   }
@@ -139,11 +145,11 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
       </li>`).join('');
     select('#source-list').innerHTML = catalogue.sources.map((source) => `
       <article class="source-card"><div><h4>${escapeHtml(localized(source.name))}</h4>
-        <span class="verification-chip">${source.access === 'proxyDenied' ? t('proxyDenied')(source.proxyStatus) : t(source.access)}</span></div>
+        <span class="verification-chip">${source.access === 'proxyDenied' ? t('proxyDenied')(source.proxyStatus) : `${t(source.access)} ${source.httpStatus ?? ''}`}</span></div>
         <p>${t('sourceChecked')} ${dateCell(source.checkedAt)}</p>
         <p>${escapeHtml(localized(source.nextStep))}</p>
         <p class="source-links">${link(source.url, t('openSource'))}
-          ${source.endpoints.map((endpoint) => link(endpoint.url, localized(endpoint.label))).join(' ')}</p></article>`
+          ${source.endpoints.map((endpoint) => link(endpoint.url, `${localized(endpoint.label)} (${endpoint.httpStatus ?? '–'})`)).join(' ')}</p></article>`
     ).join('');
   }
 
@@ -158,7 +164,7 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
       record.originalUrl ?? '', stateLabel(record.verification.state), record.verification.verifiedAt ?? ''
     ]);
     const profileRows = archive.ships.map(({ fields: data }) => [
-      maybe(data.hull.value), data.name.value?.zh ?? t('missing'), data.name.value?.en ?? t('missing'),
+      maybe(data.hull.value), maybe(data.nameZh.value), maybe(data.nameEn.value),
       data.class.value ? t(data.class.value) : t('missing'), localized(data.homePort.value),
       maybe(data.commissioned.value), data.serviceStatus.value ? localized(data.serviceStatus.value) : t('pending'), archive.snapshotDate
     ]);
@@ -166,11 +172,11 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
       const field = data[key];
       const value = typeof field.value === 'object' && field.value !== null ? localized(field.value) : field.value;
       return [id, t(label), value == null ? t('pending') : key === 'class' ? t(value) : value,
-        stateLabel(field.state), field.verifiedAt ?? '', field.attemptedAt ?? '', field.sourceUrls.join('\n')];
+        stateLabel(field.state), field.verifiedAt ?? '', field.attemptedAt ?? '', field.asOf ?? '', field.sourceUrls.join('\n')];
     }));
     const rows = [
       [['hull', 'nameZh', 'nameEn', 'class', 'homePort', 'commissioned', 'serviceStatus', 'archiveDate'].map(t), ...profileRows],
-      [['hull', 'field', 'fieldValue', 'verification', 'verifiedAt', 'attemptedAt', 'reference'].map(t), ...evidenceRows],
+      [['hull', 'field', 'fieldValue', 'verification', 'verifiedAt', 'attemptedAt', 'sourceAsOf', 'reference'].map(t), ...evidenceRows],
       [historyHeader.map(t), ...historyRows(published())],
       [historyHeader.map(t), ...historyRows(demos)],
       [[t('field'), t('fieldValue')], [t('scope'), t('profileScope')], [t('archiveDate'), archive.snapshotDate],

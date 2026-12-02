@@ -4,6 +4,7 @@ export function toFleet(archive, demo) {
   return {
     fleet: archive.ships.map(({ id, fields }) => ({
       ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])),
+      name: { zh: fields.nameZh.value, en: fields.nameEn.value },
       demoStatus: demo.shipStatuses[id] ?? 'unknown',
       fields
     })),
