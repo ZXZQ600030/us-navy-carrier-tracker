@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="美国海军航空母舰公开档案与历史部署区域演示。">
+  <title>US Navy Carrier Tracker</title>
+  <link rel="icon" href="./assets/anchor.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./assets/leaflet/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#main" class="brand">
+        <img src="./assets/anchor.svg" alt="" width="37" height="37">
+        <span>US Navy Carrier Tracker</span>
+      </a>
+      <nav class="primary-nav" aria-label="页面导航">
+        <a href="#overview" aria-current="location" data-i18n="navOverview">态势总览</a>
+        <a href="#fleet" data-i18n="navFleet">舰队档案</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="demo-badge"><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
+        <div class="languages" aria-label="语言 / Language">
+          <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="hero">
+        <div>
+          <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
+          <p data-i18n="subtitle">浏览现役舰艇公开档案与历史部署区域演示。</p>
+        </div>
+        <div class="snapshot"><span data-icon="calendar"></span><span id="roster-date" data-i18n="snapshot">名录快照</span></div>
+      </div>
+      <div class="metrics" id="metrics" aria-label="舰队状态统计"></div>
+      <p id="load-error" class="error" role="alert" hidden></p>
+      <noscript><p class="error">请启用 JavaScript 以加载仪表盘。 Enable JavaScript to load the dashboard.</p></noscript>
+    </section>
+
+    <section class="panel map-panel" aria-labelledby="map-title">
+      <div class="panel-heading">
+        <div class="section-title">
+          <span class="section-icon" data-icon="globe"></span>
+          <div>
+            <h2 id="map-title" data-i18n="mapTitle">全球态势地图</h2>
+            <p data-i18n="mapSubtitle">仅展示历史时期的概略区域示例。</p>
+          </div>
+        </div>
+        <button type="button" class="reset control" id="reset-map" disabled><span data-icon="target"></span><span data-i18n="resetMap">重置视图</span></button>
+      </div>
+      <div class="map-layout">
+        <div id="map" role="region" aria-label="全球历史部署区域演示地图"></div>
+        <aside class="map-sidebar">
+          <h3 data-i18n="regionTitle">历史区域示例</h3>
+          <p data-i18n="regionHint">选择区域以查看地图。</p>
+          <div id="regions" class="region-list"></div>
+          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">区域为模拟示意，与具体舰艇无关联。</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="fleet" class="fleet-section" aria-labelledby="fleet-title">
+      <div class="section-title fleet-title">
+        <span class="section-icon" data-icon="ship"></span>
+        <div>
+          <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
+          <p data-i18n="fleetSubtitle">浏览舰艇档案。筛选依据为模拟状态。</p>
+        </div>
+      </div>
+      <div class="fleet-toolbar">
+        <div id="filters" class="filters" role="group" aria-label="按状态筛选"></div>
+        <p id="result-count" aria-live="polite"></p>
+      </div>
+      <div id="fleet-cards" class="fleet-grid"></div>
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="panel-heading">
+          <div class="section-title">
+            <span class="section-icon" data-icon="table"></span>
+            <h3 id="table-title" data-i18n="tableTitle">舰艇汇总表</h3>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-title">
+          <table aria-labelledby="table-title">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="hull">舷号</th>
+                <th scope="col" data-i18n="shipName">舰名</th>
+                <th scope="col" data-i18n="class">舰级</th>
+                <th scope="col" data-i18n="homePort">母港</th>
+                <th scope="col" data-i18n="commissioned">服役日期</th>
+                <th scope="col" data-i18n="status">演示状态</th>
+                <th scope="col" data-i18n="recordDate">资料日期</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <footer id="data-notes" class="data-notes" aria-labelledby="notes-title">
+      <div class="section-title">
+        <span class="section-icon" data-icon="info"></span>
+        <div>
+          <h2 id="notes-title" data-i18n="notesTitle">数据说明</h2>
+          <p data-i18n="notes">舰名、舰级、母港和服役日期按历史名录展示。所有舰艇状态与地图区域均为演示示例，未核验当前部署。资料日期指本页名录快照日期。</p>
+          <div class="source-links">
+            <a href="https://www.nvr.navy.mil/" target="_blank" rel="noopener noreferrer" data-i18n="nvr">美国海军舰艇登记册</a>
+            <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="ship-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="icon-button close-dialog" id="close-detail" autofocus><span data-icon="close"></span><span class="sr-only" data-i18n="close">关闭详情</span></button></form>
+      <div id="ship-detail"></div>
+    </div>
+  </dialog>
+</body>
+</html>
