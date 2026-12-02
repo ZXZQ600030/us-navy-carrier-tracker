@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "profileUpdates": [
+    {
+      "hull": null,
+      "field": null,
+      "value": null,
+      "valueZh": null,
+      "valueEn": null,
+      "sourceUrl": null,
+      "sourceDate": null,
+      "checkedOn": null,
+      "reviewState": "pending",
+      "evidenceNote": null
+    }
+  ],
+  "historyRecords": [
+    {
+      "hull": null,
+      "titleZh": null,
+      "titleEn": null,
+      "regionZh": null,
+      "regionEn": null,
+      "eventDate": null,
+      "eventEndDate": null,
+      "reportDate": null,
+      "sourceId": null,
+      "originalUrl": null,
+      "checkedOn": null,
+      "reviewState": "pending",
+      "evidenceNote": null
+    }
+  ]
+}

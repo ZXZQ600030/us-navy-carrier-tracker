@@ -41,3 +41,9 @@ node --test
 ## 云端资料归档
 
 GitHub Actions 提供只读采集、候选审核、运行日志和历史库回退稿。使用方法见[云端历史资料归档操作说明](docs/cloud-archive.md)。
+
+## 验收与交接
+
+- [待核实数据清单](docs/pending-verification.md)和[导入模板](templates/)
+- [日常维护操作手册](docs/cloud-archive.md)
+- [正式发布操作手册](docs/publish-guide.md)与[风险清单](docs/release-risks.md)

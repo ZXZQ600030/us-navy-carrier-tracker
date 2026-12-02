@@ -141,6 +141,106 @@
         "state": "verified",
         "verifiedAt": "2026-12-02"
       }
+    },
+    {
+      "id": "2026-vinson-maintenance-completed",
+      "hull": "CVN-70",
+      "title": {
+        "zh": "卡尔·文森号完成计划性维护",
+        "en": "Carl Vinson completes planned maintenance"
+      },
+      "region": {
+        "zh": "东太平洋沿岸",
+        "en": "Eastern Pacific coast"
+      },
+      "eventDate": "2026-06-12",
+      "reportDate": "2026-06-30",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/568980/uss-carl-vinson-completes-planned-incremental-availability",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2025-nimitz-deployment-completed",
+      "hull": "CVN-68",
+      "title": {
+        "zh": "尼米兹号结束部署返回当时母港",
+        "en": "Nimitz returns to its then-homeport after deployment"
+      },
+      "region": {
+        "zh": "美军第 3、第 5 和第 7 舰队责任区",
+        "en": "U.S. 3rd, 5th and 7th Fleet areas"
+      },
+      "eventDate": "2025-12-16",
+      "reportDate": "2025-12-16",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/554498/nimitz-returns-homeport",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2025-truman-deployment-completed",
+      "hull": "CVN-75",
+      "title": {
+        "zh": "哈里·S·杜鲁门号结束部署返回",
+        "en": "Harry S. Truman returns from completed deployment"
+      },
+      "region": {
+        "zh": "红海及邻近海域",
+        "en": "Red Sea and adjacent waters"
+      },
+      "eventDate": "2025-06-01",
+      "reportDate": "2025-06-01",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2025/06/01/uss-harry-s-truman-is-back",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2024-stennis-dry-dock-phase-ended",
+      "hull": "CVN-74",
+      "title": {
+        "zh": "斯坦尼斯号结束大修的干船坞阶段",
+        "en": "John C. Stennis completes the dry-dock phase of overhaul"
+      },
+      "region": {
+        "zh": "北大西洋西部沿岸",
+        "en": "Western North Atlantic coast"
+      },
+      "eventDate": "2024-04-08",
+      "reportDate": "2024-06-18",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2024/06/18/carrier-uss-john-c-stennis-overhaul-delayed-work-will-take-more-than-5-years-to-complete",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "2021-eisenhower-deployment-completed",
+      "hull": "CVN-69",
+      "title": {
+        "zh": "艾森豪威尔号结束连续部署返回",
+        "en": "Dwight D. Eisenhower returns from back-to-back deployments"
+      },
+      "region": {
+        "zh": "中东海域",
+        "en": "Middle Eastern waters"
+      },
+      "eventDate": "2021-07-18",
+      "reportDate": "2021-07-18",
+      "sourceId": "usni",
+      "originalUrl": "https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-02"
+      }
     }
   ]
 }
