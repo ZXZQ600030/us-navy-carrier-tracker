@@ -33,3 +33,9 @@
 - `public-history.json` 的记录采用 `id`、中英文 `title`、可选 `hull`、中英文概略 `region`、`eventDate`、可选 `eventEndDate`、`reportDate`、`sourceId`、`originalUrl` 和 `verification`（含 `state` 与 `verifiedAt`）。事件结束和报道发布均至少满 90 天，且核验通过后，记录才在网页和公开历史工作表展示。使用宽泛的区域文字和已结束的历史事件，不记录或发布精确位置、轨迹或未来路线。
 - `sources.json` 中维护机构 ID、书目入口、访问结果、检查日期。访问结果可用 `proxyDenied`、`accessible` 或 `limited`。 `updates.json` 的新日志条目包括唯一 ID、日期、类别、结果、关联来源 ID 及中英文摘要。日期格式统一为 `YYYY-MM-DD`。
 - 数据缺失用 `null` 表示。保留 `demo.json` 的演示标记，避免把演示事件、区域或运用状态写入真实公开资料。
+
+## 第四阶段补核
+
+NavSource 独立舰史档案的 8 个单舰条目均可访问，与旧版档案的服役日期一致。它们补齐了历史档案中 8 条待核实的服役日期。档案页缺乏明确发布日期时，来源日期保留为空，核实日期单独记录。NavSource 在役标记未用于断定当前正式现役名录或总数。 [独立舰史索引](https://www.navsource.net/archives/02idx.htm)
+
+本期未重复请求先前持续返回 403 或 503 的美国海军主站、NAVSEA 或 NVR。中文译名、其余 6 条母港资料、各舰当前正式服役情况及本期正式名录与总数仍待核实。

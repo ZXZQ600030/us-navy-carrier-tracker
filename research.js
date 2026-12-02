@@ -9,17 +9,19 @@ export const researchCopy = {
     matches: (count) => `找到 ${count} 条记录`, invalidRange: '起始日期须早于或等于结束日期。',
     noPublic: '暂未收录符合发布时滞的已核验公开资料。', noMatches: '没有符合查询条件的记录。',
     delayNote: (days) => `公开记录须经过核验，且事件结束和报道发布均已满 ${days} 天才会展示。`,
-    event: '事件', eventDate: '事件日期', eventEndDate: '事件结束日期', reportDate: '报道日期',
+    event: '事件', eventDate: '事件发生日期', eventEndDate: '事件结束日期', reportDate: '原始报道发布日期',
     region: '概略区域', original: '原始报道', sourceName: '来源', verification: '核验状态', verifiedAt: '核实日期',
     attemptedAt: '尝试核实日期', reference: '原始来源链接', sourceUrl: '来源网址',
     pending: '待核实', verified: '已核实', demoRecord: '演示', missing: '未知', notApplicable: '不适用',
     serviceStatus: '当前正式服役情况', rosterStatus: '当前正式现役总数', rosterChecked: '现役名录核实日期',
     snapshotSource: '查看历史快照来源', lastAttempt: '最近一次尝试核实', noVerifiedDate: '尚未核实',
     stale: '快照已过期', fieldStale: '资料已过期', rosterUnconfirmed: '当前正式现役名录待核实',
-    sourceAsOf: '来源日期', rosterEvidence: '查看历史名录与预服役佐证',
+    sourceAsOf: '来源日期', rosterEvidence: '查看历史名录与预服役佐证', profileVerifiedAt: '舰艇档案核实日期',
     evidence: '逐项来源与核验记录', field: '资料字段', fieldValue: '档案值', candidate: '候选核验来源',
     export: '导出 Excel', exportSuccess: 'Excel 已生成。', exportError: '未能生成 Excel，请重试。',
     updatesTitle: '数据更新日志', updatesSubtitle: '数据变更、核验尝试及所用来源。',
+    databaseUpdatedAt: '数据库最近更新时间', lastCloudRun: '云端任务最近成功运行时间',
+    noCloudRun: '尚未归档成功运行记录', openCloudRun: '查看运行记录',
     updateData: '数据整理', updateVerification: '来源核验', completed: '已完成', blocked: '未能核验',
     sourcesTitle: '公开来源与访问情况', sourceChecked: '访问检查日期', openSource: '打开网站',
     proxyDenied: (status) => `云代理 ${status}`, accessible: '可访问', limited: '受限', researchFailed: '历史资料或更新日志加载失败。',
@@ -35,17 +37,19 @@ export const researchCopy = {
     matches: (count) => `${count} records found`, invalidRange: 'The start date must be on or before the end date.',
     noPublic: 'No verified public records meet the publication delay yet.', noMatches: 'No records match your search.',
     delayNote: (days) => `Public records require verification and a delay of at least ${days} days after both the event and the report.`,
-    event: 'Event', eventDate: 'Event date', eventEndDate: 'Event end date', reportDate: 'Report date',
+    event: 'Event', eventDate: 'Event date', eventEndDate: 'Event end date', reportDate: 'Original publication date',
     region: 'Broad region', original: 'Original report', sourceName: 'Source', verification: 'Verification', verifiedAt: 'Verified on',
     attemptedAt: 'Verification attempted on', reference: 'Original source URL', sourceUrl: 'Source website',
     pending: 'Pending verification', verified: 'Verified', demoRecord: 'Demo', missing: 'Unknown', notApplicable: 'Not applicable',
     serviceStatus: 'Current commissioning status', rosterStatus: 'Current active carrier count', rosterChecked: 'Roster verified on',
     snapshotSource: 'View historical snapshot source', lastAttempt: 'Latest verification attempt', noVerifiedDate: 'Unverified',
     stale: 'Snapshot is out of date', fieldStale: 'Evidence is out of date', rosterUnconfirmed: 'The official current roster is pending verification',
-    sourceAsOf: 'Source date', rosterEvidence: 'View dated roster and pre-commissioning references',
+    sourceAsOf: 'Source date', rosterEvidence: 'View dated roster and pre-commissioning references', profileVerifiedAt: 'Profile verified on',
     evidence: 'Field sources and verification', field: 'Field', fieldValue: 'Profile value', candidate: 'Candidate source',
     export: 'Export Excel', exportSuccess: 'Excel workbook generated.', exportError: 'Could not generate the workbook. Try again.',
     updatesTitle: 'Data update log', updatesSubtitle: 'Changes, verification attempts, and source references.',
+    databaseUpdatedAt: 'Database last updated', lastCloudRun: 'Last successful cloud run',
+    noCloudRun: 'No successful run has been archived', openCloudRun: 'View run',
     updateData: 'Data preparation', updateVerification: 'Source verification', completed: 'Completed', blocked: 'Could not verify',
     sourcesTitle: 'Public sources and access', sourceChecked: 'Access checked on', openSource: 'Open website',
     proxyDenied: (status) => `Proxy ${status}`, accessible: 'Accessible', limited: 'Limited', researchFailed: 'Could not load the historical records or update log.',
@@ -74,15 +78,15 @@ export function renderEvidence(ship, freshnessDays, { t, escapeHtml, time }) {
       <a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url.hostname)}</a>`).join(' ');
     const freshnessDate = key === 'homePort' ? field.asOf ?? field.verifiedAt : field.verifiedAt;
     const freshness = isStale(freshnessDate, freshnessDays) ? ` · ${t('fieldStale')}` : '';
-    return `<li><strong>${t(label)}</strong><span>${t(field.state)} · ${t('verifiedAt')} ${field.verifiedAt ? time(field.verifiedAt) : t('noVerifiedDate')}${freshness}</span>
+    return `<li><strong>${t(label)}</strong><span>${t(field.state)} · ${t('profileVerifiedAt')} ${field.verifiedAt ? time(field.verifiedAt) : t('noVerifiedDate')}${freshness}</span>
       <span>${t('attemptedAt')} ${field.attemptedAt ? time(field.attemptedAt) : t('missing')}</span>
-      ${field.asOf ? `<span>${t('sourceAsOf')} ${time(field.asOf)}</span>` : ''}
+      ${field.state === 'verified' ? `<span>${t('sourceAsOf')} ${field.asOf ? time(field.asOf) : t('missing')}</span>` : ''}
       <span>${t(field.state === 'verified' ? 'reference' : 'candidate')} ${links}</span></li>`;
   }).join('');
   return `<details class="evidence"><summary>${t('evidence')}</summary><ul>${verificationRows}</ul></details>`;
 }
 
-export function createResearch({ archive, history, catalogue, log, regions }, { t, escapeHtml, time }) {
+export function createResearch({ archive, history, catalogue, log, archiveStatus, regions }, { t, escapeHtml, time }) {
   const select = (selector) => document.querySelector(selector);
   const form = select('#history-filters');
   const sources = new Map(catalogue.sources.map((source) => [source.id, source]));
@@ -137,6 +141,16 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
   }
 
   function renderLog() {
+    const cloud = archiveStatus.lastSuccessfulRun;
+    const localTimestamp = (iso) => {
+      const formatted = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', {
+        dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Shanghai', hour12: false
+      }).format(new Date(iso));
+      return `<time datetime="${escapeHtml(iso)}">${escapeHtml(formatted)} (UTC+8)</time>`;
+    };
+    select('#archive-dates').innerHTML = `
+      <div><dt>${t('databaseUpdatedAt')}</dt><dd>${localTimestamp(archiveStatus.databaseUpdatedAt)}</dd></div>
+      <div><dt>${t('lastCloudRun')}</dt><dd>${cloud ? localTimestamp(cloud.finishedAt) + ' ' + link(cloud.url, t('openCloudRun')) : t('noCloudRun')}</dd></div>`;
     select('#update-entries').innerHTML = [...log.entries].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => `
       <li><div class="log-meta">${time(entry.date)} <span>${t(entry.type === 'verification' ? 'updateVerification' : 'updateData')}</span>
         <span class="verification-chip" data-log-state="${escapeHtml(entry.state)}">${t(entry.state)}</span></div>
@@ -176,13 +190,15 @@ export function createResearch({ archive, history, catalogue, log, regions }, { 
     }));
     const rows = [
       [['hull', 'nameZh', 'nameEn', 'class', 'homePort', 'commissioned', 'serviceStatus', 'archiveDate'].map(t), ...profileRows],
-      [['hull', 'field', 'fieldValue', 'verification', 'verifiedAt', 'attemptedAt', 'sourceAsOf', 'reference'].map(t), ...evidenceRows],
+      [['hull', 'field', 'fieldValue', 'verification', 'profileVerifiedAt', 'attemptedAt', 'sourceAsOf', 'reference'].map(t), ...evidenceRows],
       [historyHeader.map(t), ...historyRows(published())],
       [historyHeader.map(t), ...historyRows(demos)],
       [[t('field'), t('fieldValue')], [t('scope'), t('profileScope')], [t('archiveDate'), archive.snapshotDate],
         [t('snapshotSource'), archive.snapshotSourceUrl], [t('rosterStatus'), archive.currentRoster.count ?? t('pending')],
         [t('rosterChecked'), archive.currentRoster.verifiedAt ?? t('noVerifiedDate')], [t('lastAttempt'), archive.currentRoster.attemptedAt],
-        [t('publicOnly'), t('delayNote')(history.minimumDelayDays)], [t('demoOnly'), t('regionScope')]]
+        [t('publicOnly'), t('delayNote')(history.minimumDelayDays)], [t('demoOnly'), t('regionScope')],
+        [t('databaseUpdatedAt'), archiveStatus.databaseUpdatedAt],
+        [t('lastCloudRun'), archiveStatus.lastSuccessfulRun?.finishedAt ?? t('noCloudRun')]]
     ];
     return names.map((name, i) => ({ name: t(name), rows: rows[i] }));
   }

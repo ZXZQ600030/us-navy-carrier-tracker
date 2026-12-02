@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/147498/dpia-complete-stennis-looks-ahead",
+      "hull": "CVN-74",
+      "eventDate": "2014-11-10",
+      "regionId": "eastern-pacific",
+      "titleZh": "斯坦尼斯号公开报道阶段性维护结束"
+    },
+    {
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/220028/uss-ronald-reagan-begins-2017-selected-restricted-availability",
+      "hull": "CVN-76",
+      "eventDate": "2017-01-10",
+      "regionId": "western-pacific",
+      "titleZh": "罗纳德·里根号开始历史维护期"
+    }
+  ]
+}

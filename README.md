@@ -37,3 +37,7 @@ node --test
 ## GitHub Pages 部署
 
 未来如需上线，审核并合并开发分支后，可在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，设置为默认分支和 **/ (root)**。本阶段未执行部署。
+
+## 云端资料归档
+
+GitHub Actions 提供只读采集、候选审核、运行日志和历史库回退稿。使用方法见[云端历史资料归档操作说明](docs/cloud-archive.md)。
