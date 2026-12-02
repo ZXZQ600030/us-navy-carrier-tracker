@@ -8,6 +8,8 @@
 2. 阅读[待核实清单](pending-verification.md)和[问题与风险](release-risks.md)。核对使用的品牌素材适用于公开展示，确认原文引用、时滞、待核实标识及历史 Git 作者信息的公开范围。
 3. 打开[草稿 PR #1](https://github.com/ZXZQ600030/us-navy-carrier-tracker/pull/1)，确认拟发布的提交及测试已验收。只有负责人明确批准正式发布后，才继续以下步骤。
 
+如需让今后通过 GitHub 网页创建的提交使用无回复地址，在个人 **Settings → Emails** 启用 **Keep my email addresses private**。该设置不修改旧提交。
+
 ## 批准后的发布步骤
 
 1. 在 PR 中选择 **Ready for review**。审核通过后，使用 **Create a merge commit** 合并到 `main`，以保留开发提交和资料沿革。确认最终改动与批准内容一致。
