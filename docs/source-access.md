@@ -14,7 +14,7 @@
 | HII | 首页、新闻室、原始新闻稿和网站地图可访问。旧 RSS 返回 404 | 通过新闻室人工核对有关建造与交付的公告。公开 API 和新版 RSS 未确认。 [新闻室](https://www.hii.com/newsroom) · [网站地图](https://www.hii.com/sitemap.xml) |
 | 美国国会研究处 | Congress.gov 报告和固定版 PDF 可访问 | 用于核对来源日期明确的历史名录。 [2025-12-04 报告](https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf) |
 
-## 本次核验覆盖范围
+## 第三阶段核验覆盖范围
 
 - 旧版舰艇档案以 2025-01-01 快照为底。CRS 的 2025-12-04 版报告记载当时的航母力量为 11 艘，CVN-68 至 CVN-77 为尼米兹级，CVN-78 为福特级。
 - 本次核对了 11 艘档案的英文舰名、舷号及舰级，另核对了 3 条服役日期和 5 条有日期的母港资料。尼米兹号的母港更新为美国诺福克，依据美国海军于 2026-11-09 公开发布的报道。较旧的母港佐证仍会提示过期。 [尼米兹号报道](https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators)
