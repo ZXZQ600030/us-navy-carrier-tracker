@@ -1,5 +1,9 @@
 {
   "schemaVersion": 1,
   "databaseUpdatedAt": "2026-12-02T08:00:25Z",
-  "lastSuccessfulRun": null
+  "lastSuccessfulRun": {
+    "finishedAt": "2026-12-02T08:04:01Z",
+    "mode": "collect",
+    "url": "https://github.com/ZXZQ600030/us-navy-carrier-tracker/actions/runs/46837890653"
+  }
 }
