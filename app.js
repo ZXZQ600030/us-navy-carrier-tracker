@@ -1,0 +1,363 @@
+const copy = {
+  zh: {
+    skip: '跳至主要内容', navOverview: '态势总览', navFleet: '舰队档案', navLabel: '页面导航',
+    demo: '演示数据', title: '美国海军航母监测', subtitle: '浏览现役舰艇公开档案与历史部署区域演示。',
+    snapshot: '名录快照', all: '全部', total: '现役航母总数', deployed: '部署中', training: '训练中',
+    maintenance: '维护中', port: '在港', unknown: '状态未知', metricLabel: '舰队状态统计（演示）',
+    mapTitle: '全球态势地图', mapSubtitle: '仅展示历史时期的概略区域示例。',
+    mapLabel: '全球历史部署区域演示地图', resetMap: '重置视图', regionTitle: '历史区域示例',
+    regionHint: '选择区域以查看地图。', regionNote: '区域为模拟示意，与具体舰艇无关联。',
+    pacific: '太平洋', atlantic: '大西洋', indian: '印度洋', zoomIn: '放大地图', zoomOut: '缩小地图',
+    fleetTitle: '舰队档案', fleetSubtitle: '浏览舰艇档案。筛选依据为模拟状态。', filterLabel: '按状态筛选',
+    tableTitle: '舰艇汇总表', hull: '舷号', shipName: '舰名', class: '舰级', homePort: '母港',
+    commissioned: '服役日期', status: '演示状态', recordDate: '资料日期', demoDate: '演示状态日期',
+    nimitz: '尼米兹级', ford: '杰拉尔德·R·福特级',
+    notesTitle: '数据说明',
+    notes: '舰名、舰级、母港和服役日期按历史名录展示。所有舰艇状态与地图区域均为演示示例，未核验当前部署。资料日期指本页名录快照日期。',
+    nvr: '美国海军舰艇登记册', source: '查阅官方舰艇档案', close: '关闭详情',
+    detailNote: '状态为演示值。官方档案链接用于核对舰艇资料，不是状态来源。',
+    results: (shown, total) => `显示 ${shown} / ${total} 艘`,
+    empty: '此状态下暂无舰艇。', failed: '舰队资料加载失败，请刷新页面重试。',
+    mapFailed: '地图加载失败，舰队档案仍可浏览。'
+  },
+  en: {
+    skip: 'Skip to content', navOverview: 'Overview', navFleet: 'Fleet', navLabel: 'Page navigation',
+    demo: 'Demo data', title: 'U.S. Navy Carrier Tracker', subtitle: 'Explore public carrier profiles and illustrative historical deployment regions.',
+    snapshot: 'Roster snapshot', all: 'All', total: 'Active carriers', deployed: 'Deployed', training: 'Training',
+    maintenance: 'Maintenance', port: 'In port', unknown: 'Unknown', metricLabel: 'Fleet status counts (demo)',
+    mapTitle: 'Global overview map', mapSubtitle: 'Illustrative broad regions for historical periods.',
+    mapLabel: 'Illustrative world map of historical deployment regions', resetMap: 'Reset view', regionTitle: 'Historical region examples',
+    regionHint: 'Select a region to focus the map.', regionNote: 'Regions are simulated and unlinked to individual ships.',
+    pacific: 'PACIFIC OCEAN', atlantic: 'ATLANTIC OCEAN', indian: 'INDIAN OCEAN', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    fleetTitle: 'Fleet profiles', fleetSubtitle: 'Browse carrier profiles. Filters use simulated statuses.', filterLabel: 'Filter by status',
+    tableTitle: 'Fleet summary', hull: 'Hull number', shipName: 'Ship name', class: 'Class', homePort: 'Home port',
+    commissioned: 'Commissioned', status: 'Demo status', recordDate: 'Profile date', demoDate: 'Demo status date',
+    nimitz: 'Nimitz class', ford: 'Gerald R. Ford class',
+    notesTitle: 'Data notes',
+    notes: 'Ship names, classes, home ports and commissioning dates are shown as a historical roster. All ship statuses and map regions are illustrative. Current deployments have not been verified. The profile date is the date of the roster snapshot.',
+    nvr: 'U.S. Naval Vessel Register', source: 'Official ship profile', close: 'Close details',
+    detailNote: 'This status is simulated. The official profile is a reference for ship particulars and does not substantiate the demo status.',
+    results: (shown, total) => `Showing ${shown} of ${total} carriers`,
+    empty: 'No carriers have this status.', failed: 'Could not load the fleet data. Try refreshing the page.',
+    mapFailed: 'Could not load the map. Fleet profiles are still available.'
+  }
+};
+
+const icons = {
+  ship: '<path d="M3 13h18l-3 5H6l-3-5Zm4 0V9h10v4M12 9V5m0 0h3M3 21c2 0 2-1 4-1s2 1 5 1 3-1 5-1 2 1 4 1"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  target: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  tool: '<path d="M20 6a5 5 0 0 1-6 6l-7 7a2 2 0 0 1-3-3l7-7a5 5 0 0 1 6-6l-3 3 3 3 3-3Z"/>',
+  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13m-4-9h8M4 14a8 6 0 0 0 16 0M4 14v3m16-3v3"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.3 1-1.7 1.3-1.7 2.7m0 2.8v.1"/>',
+  calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16m-4-6v4M8 4v4"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.7" ry="8.5"/><path d="M3.5 12h17"/>',
+  area: '<rect x="5" y="6" width="14" height="12" rx="3" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="1.5"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8v.1"/>',
+  table: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-16 5h16M10 10v9"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  external: '<path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/>'
+};
+
+const statuses = { all: 'ship', deployed: 'compass', training: 'target', maintenance: 'tool', port: 'anchor', unknown: 'help' };
+const select = (selector) => document.querySelector(selector);
+const dialog = select('#ship-dialog');
+const mapElement = select('#map');
+const resetMap = select('#reset-map');
+
+let language = 'zh';
+let activeFilter = 'all';
+let activeShip;
+let activeRegion;
+let fleetData;
+let map;
+let fleetFailed = false;
+let mapFailed = false;
+const mapRegions = new Map();
+const oceanLabels = [];
+
+const t = (key) => copy[language][key];
+const otherLanguage = () => language === 'zh' ? 'en' : 'zh';
+const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+
+function escapeHtml(value) {
+  const characters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value).replace(/[&<>"']/g, (character) => characters[character]);
+}
+
+function time(date) {
+  return `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
+}
+
+function statusPill(status) {
+  return `<span class="status-pill tone-${status}"><span class="signal"></span>${t(status)}</span>`;
+}
+
+function renderMetrics() {
+  const counts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
+  counts.all = fleetData.fleet.length;
+  for (const ship of fleetData.fleet) counts[ship.demoStatus] += 1;
+  select('#metrics').innerHTML = Object.entries(statuses).map(([status, symbol]) => `
+    <div class="metric tone-${status}" data-metric="${status}">
+      <div class="metric-label"><span>${t(status === 'all' ? 'total' : status)}</span><span class="metric-icon">${icon(symbol)}</span></div>
+      <strong class="metric-value">${counts[status]}</strong>
+    </div>`).join('');
+}
+
+function renderFilters() {
+  select('#filters').innerHTML = Object.keys(statuses).map((status) => `
+    <button type="button" data-filter="${status}" class="filter tone-${status}" aria-pressed="${status === activeFilter}">
+      ${status === 'all' ? '' : '<span class="signal"></span>'}${t(status)}
+    </button>`).join('');
+}
+
+function renderFleet() {
+  const ships = fleetData.fleet.filter((ship) => activeFilter === 'all' || ship.demoStatus === activeFilter);
+  select('#result-count').textContent = t('results')(ships.length, fleetData.fleet.length);
+  select('#fleet-cards').innerHTML = ships.map((ship) => `
+    <article class="ship-card">
+      <button type="button" class="card-button" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">
+        <span class="card-top"><span class="hull">${escapeHtml(ship.hull)}</span>${statusPill(ship.demoStatus)}</span>
+        <span class="ship-name">${escapeHtml(ship.name[language])}</span>
+        <span class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</span>
+        <span class="card-bottom"><span>${t(ship.class)} · ${escapeHtml(ship.homePort[language])}</span><span class="card-arrow">${icon('chevron')}</span></span>
+      </button>
+    </article>`).join('') || `<p class="empty">${t('empty')}</p>`;
+  select('#fleet-rows').innerHTML = ships.map((ship) => `
+    <tr>
+      <td class="hull">${escapeHtml(ship.hull)}</td>
+      <td><button type="button" class="table-link" data-ship="${escapeHtml(ship.hull)}" aria-haspopup="dialog">${escapeHtml(ship.name[language])}</button>
+        <span class="table-secondary" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</span></td>
+      <td>${t(ship.class)}</td><td>${escapeHtml(ship.homePort[language])}</td>
+      <td>${time(ship.commissioned)}</td><td>${statusPill(ship.demoStatus)}</td><td>${time(fleetData.rosterDate)}</td>
+    </tr>`).join('') || `<tr><td colspan="7">${t('empty')}</td></tr>`;
+}
+
+function renderDetail(ship) {
+  const particulars = [
+    ['class', t(ship.class)], ['homePort', escapeHtml(ship.homePort[language])],
+    ['commissioned', time(ship.commissioned)], ['recordDate', time(fleetData.rosterDate)],
+    ['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]
+  ];
+  select('#ship-detail').innerHTML = `
+    <div class="hull">${escapeHtml(ship.hull)}</div>
+    <h2 id="detail-title">${escapeHtml(ship.name[language])}</h2>
+    <p class="ship-second-name" lang="${otherLanguage()}">${escapeHtml(ship.name[otherLanguage()])}</p>
+    <dl class="detail-list">
+      ${particulars.map(([key, value]) => `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`).join('')}
+    </dl>
+    <p class="detail-note">${t('detailNote')}</p>
+    <a href="${escapeHtml(ship.profileSource)}" target="_blank" rel="noopener noreferrer">${t('source')} ${icon('external')}</a>`;
+}
+
+function formatPeriod(period) {
+  return period.split('/').join(' – ');
+}
+
+function renderRegions() {
+  select('#regions').innerHTML = fleetData.regions.map((region) => `
+    <button class="region-button" type="button" data-region="${escapeHtml(region.id)}" aria-pressed="${region.id === activeRegion}" ${map ? '' : 'disabled'}>
+      <span class="region-symbol">${icon('area')}</span>
+      <span><strong>${escapeHtml(region.name[language])}</strong><small>${escapeHtml(formatPeriod(region.period))}</small></span>
+      <span class="region-chevron">${icon('chevron')}</span>
+    </button>`).join('');
+}
+
+function labelIcon(text, classes) {
+  return L.divIcon({ html: `<span>${escapeHtml(text)}</span>`, className: `map-label ${classes}`, iconSize: [0, 0], iconAnchor: [0, 0] });
+}
+
+function regionStyle(selected) {
+  return { color: selected ? '#ffa4aa' : '#d47785', weight: selected ? 2 : 1.4, fillColor: '#df6878',
+    fillOpacity: selected ? 0.24 : 0.15, dashArray: '5 4' };
+}
+
+function updateRegionSelection() {
+  select('#regions').querySelectorAll('[data-region]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.region === activeRegion));
+  });
+  for (const [id, layers] of mapRegions) {
+    const selected = id === activeRegion;
+    layers.area.setStyle(regionStyle(selected));
+    layers.label.setIcon(labelIcon(layers.region.name[language], selected ? 'is-selected' : ''));
+    layers.label.getElement().style.cursor = 'pointer';
+  }
+}
+
+function focusRegion(id) {
+  const layers = mapRegions.get(id);
+  if (!layers) return;
+  activeRegion = id;
+  updateRegionSelection();
+  map.fitBounds(layers.bounds.pad(0.55), { maxZoom: 3.25, animate: false });
+}
+
+function resetView() {
+  activeRegion = undefined;
+  updateRegionSelection();
+  const compact = map.getSize().x < 600;
+  const bounds = compact ? [[-61, -172], [76, 172]] : [[-59, -178], [75, 178]];
+  map.fitBounds(bounds, { animate: false, padding: [6, 8] });
+}
+
+function drawGraticule() {
+  const style = { color: '#264055', weight: 1, opacity: 0.62, interactive: false };
+  for (let longitude = -180; longitude <= 180; longitude += 30) {
+    L.polyline([[-75, longitude], [82, longitude]], style).addTo(map);
+  }
+  for (let latitude = -60; latitude <= 75; latitude += 15) {
+    L.polyline([[latitude, -180], [latitude, 180]], style).addTo(map);
+  }
+}
+
+function initializeMap(basemap) {
+  map = L.map(mapElement, {
+    crs: L.CRS.EPSG4326, preferCanvas: true, minZoom: -1.25, maxZoom: 4.5, zoomSnap: 0.25, zoomDelta: 0.5,
+    maxBounds: [[-85, -210], [85, 210]], maxBoundsViscosity: 0.7, scrollWheelZoom: false, zoomControl: false
+  });
+  L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>');
+  resetView();
+  drawGraticule();
+  L.geoJSON(basemap.land, {
+    interactive: false, style: { color: '#3c556d', weight: 0.8, fillColor: '#22384e', fillOpacity: 1 }
+  }).addTo(map);
+  L.geoJSON(basemap.borders, { interactive: false, style: { color: '#455f77', weight: 0.55, opacity: 0.72 } }).addTo(map);
+  for (const [key, point] of [['pacific', [-8, -123]], ['atlantic', [9, -38]], ['indian', [-20, 82]]]) {
+    const label = L.marker(point, { icon: labelIcon(t(key), 'ocean-label'), interactive: false, keyboard: false }).addTo(map);
+    oceanLabels.push({ key, label });
+  }
+  for (const region of fleetData.regions) {
+    const bounds = L.latLngBounds(region.bounds);
+    const area = L.rectangle(bounds, regionStyle(false)).addTo(map);
+    const label = L.marker(bounds.getCenter(), { icon: labelIcon(region.name[language], ''), keyboard: false }).addTo(map);
+    for (const layer of [area, label]) layer.on('click', () => focusRegion(region.id));
+    mapRegions.set(region.id, { area, label, region, bounds });
+  }
+  resetMap.disabled = false;
+  map.on('resize', () => {
+    if (!activeRegion) resetView();
+  });
+  renderRegions();
+  updateRegionSelection();
+  translateMap();
+}
+
+function translateMap() {
+  if (!map) return;
+  const zoomIn = mapElement.querySelector('.leaflet-control-zoom-in');
+  const zoomOut = mapElement.querySelector('.leaflet-control-zoom-out');
+  for (const [control, key] of [[zoomIn, 'zoomIn'], [zoomOut, 'zoomOut']]) {
+    control.title = t(key);
+    control.setAttribute('aria-label', t(key));
+  }
+  for (const { key, label } of oceanLabels) label.setIcon(labelIcon(t(key), 'ocean-label'));
+  updateRegionSelection();
+}
+
+function renderErrors() {
+  const error = select('#load-error');
+  error.hidden = !fleetFailed && !mapFailed;
+  if (fleetFailed || mapFailed) error.textContent = t(fleetFailed ? 'failed' : 'mapFailed');
+}
+
+function renderLanguage() {
+  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll('[data-lang]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+  });
+  select('.primary-nav').setAttribute('aria-label', t('navLabel'));
+  select('#metrics').setAttribute('aria-label', t('metricLabel'));
+  select('#filters').setAttribute('aria-label', t('filterLabel'));
+  mapElement.setAttribute('aria-label', t('mapLabel'));
+  renderErrors();
+  if (!fleetData) return;
+  select('#roster-date').innerHTML = `${t('snapshot')} ${time(fleetData.rosterDate)}`;
+  renderMetrics();
+  renderFilters();
+  renderFleet();
+  renderRegions();
+  translateMap();
+}
+
+document.querySelectorAll('[data-icon]').forEach((element) => {
+  element.innerHTML = icon(element.dataset.icon);
+});
+
+select('.languages').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-lang]');
+  if (!button || language === button.dataset.lang) return;
+  language = button.dataset.lang;
+  renderLanguage();
+});
+
+select('#filters').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-filter]');
+  if (!button || activeFilter === button.dataset.filter) return;
+  activeFilter = button.dataset.filter;
+  select('#filters').querySelectorAll('[data-filter]').forEach((filter) => {
+    filter.setAttribute('aria-pressed', String(filter === button));
+  });
+  renderFleet();
+});
+
+select('#fleet').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-ship]');
+  if (!button) return;
+  activeShip = button;
+  renderDetail(fleetData.fleet.find((ship) => ship.hull === button.dataset.ship));
+  dialog.showModal();
+});
+
+dialog.addEventListener('close', () => {
+  activeShip?.focus({ preventScroll: true });
+  activeShip = undefined;
+});
+
+select('#regions').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-region]');
+  if (button) focusRegion(button.dataset.region);
+});
+
+resetMap.addEventListener('click', resetView);
+
+function updateNavigation() {
+  const current = window.location.hash === '#fleet' ? '#fleet' : '#overview';
+  select('.primary-nav').querySelectorAll('a').forEach((link) => {
+    if (link.hash === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
+
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Could not load ${path}: HTTP ${response.status}`);
+  return response.json();
+}
+
+try {
+  fleetData = await loadJson('./data/fleet.json');
+  renderLanguage();
+} catch (error) {
+  console.error(error);
+  fleetFailed = true;
+  renderErrors();
+}
+
+if (fleetData) {
+  try {
+    initializeMap(await loadJson('./data/basemap.json'));
+  } catch (error) {
+    console.error(error);
+    mapFailed = true;
+    renderErrors();
+  }
+}
