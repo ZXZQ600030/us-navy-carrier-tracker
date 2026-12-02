@@ -1,19 +1,25 @@
 # 公开来源访问评估与资料维护
 
-## 2026-12-02 访问结果
+## 2026-12-02 复测结果
 
-用继承云环境网络策略的 HTTPS 客户端检查了六类来源的首页及 13 个候选入口。本次均在建立 HTTPS 代理连接时收到 `403`，没有取得源站响应。表中列出的获取方式是下一步验证目标，当前环境对这些入口的可用性、使用条款和限额没有实测结果。
+首次检查时，云出站代理阻止了六类来源的连接。设置应用到当前会话后，主要测试入口的 HTTPS 隧道正常建立。下表区分隧道建立后的站点响应和上游连接失败。
 
-| 来源 | 结果 | 优先评估的获取方式 |
+| 来源 | 复测结果 | 获取方式与限制 |
 | --- | --- | --- |
-| 美国海军官网 | 云代理 403 | 官网舰种资料和新闻原文；验证站点公开 RSS 的频道参数。 [舰种资料入口](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/) |
-| Naval Vessel Register | 云代理 403 | 用船舶名录和单舰详情核对现役总数及服役状态。RSS 或公开 API 未确认。 [登记册](https://www.nvr.navy.mil/) |
-| USNI News | 云代理 403 | 交叉核对新闻报道；确认 RSS 内容范围和使用条款。 [RSS 候选入口](https://news.usni.org/feed) |
-| DVIDS | 云代理 403 | 优先验证公开 API 文档、密钥申请、限额和日期字段，再验证 RSS。 [API 文档入口](https://api.dvidshub.net/docs) |
-| NAVSEA | 云代理 403 | 用新闻归档核对维护、交付和建造里程碑。RSS 或公开 API 未确认。 [新闻归档](https://www.navsea.navy.mil/Media/News/) |
-| HII | 云代理 403 | 公司新闻稿适合交叉核对交付和建造。RSS 为候选入口，仍需确认。 [新闻归档](https://hii.com/news/) · [RSS 候选入口](https://hii.com/feed/) |
+| 美国海军官网 | 主站、舰种资料页和所测 RSS 返回站点侧 403 | 未能从这些入口读取现役名录。可使用军方在 DVIDS 发布的原文核对个别事实。 [舰种资料入口](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/) |
+| Naval Vessel Register | 主站和两种舰艇档案入口返回 503，代理报告上游连接超时 | 正式名录和在籍状态仍需核实，RSS 和公开 API 未确认。 [登记册](https://www.nvr.navy.mil/) |
+| USNI News | 首页、报道和 RSS 可访问 | RSS 实测返回 RSS 2.0 XML。用于发现报道和交叉参考，先核对站点使用条款与转载范围。 [RSS](https://news.usni.org/feed) |
+| DVIDS | 官网、原文、新闻与单位 RSS，以及 API 文档可访问 | 已解析两种 RSS 的 XML。官方文档说明 JSON 搜索 API 需要注册获取访问密钥，本次未申请密钥或调用受认证接口。 [新闻 RSS](https://www.dvidshub.net/rss/news) · [单位 RSS 示例](https://www.dvidshub.net/rss/unit/771) · [API 文档](https://api.dvidshub.net/docs) · [条款](https://api.dvidshub.net/docs/tos) |
+| NAVSEA | 主站、新闻归档和所测 RSS 返回站点侧 403 | 当前无法验证维护或交付原文。RSS 和公开 API 未确认。 [新闻归档](https://www.navsea.navy.mil/Media/News/) |
+| HII | 首页、新闻室、原始新闻稿和网站地图可访问。旧 RSS 返回 404 | 通过新闻室人工核对有关建造与交付的公告。公开 API 和新版 RSS 未确认。 [新闻室](https://www.hii.com/newsroom) · [网站地图](https://www.hii.com/sitemap.xml) |
+| 美国国会研究处 | Congress.gov 报告和固定版 PDF 可访问 | 用于核对来源日期明确的历史名录。 [2025-12-04 报告](https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf) |
 
-本期无法核实现役总数、名录完整性和当期变动，也未能逐舰核实舰名、舷号、舰级、服役日期、母港或当前正式服役状态。官方资料恢复访问前，保留 `2025-01-01` 快照日期和字段原值，维持待核实状态与空的 `verifiedAt`。尝试日期记录在 `attemptedAt`。
+## 本次核验覆盖范围
+
+- 旧版舰艇档案以 2025-01-01 快照为底。CRS 的 2025-12-04 版报告记载当时的航母力量为 11 艘，CVN-68 至 CVN-77 为尼米兹级，CVN-78 为福特级。
+- 本次核对了 11 艘档案的英文舰名、舷号及舰级，另核对了 3 条服役日期和 5 条有日期的母港资料。尼米兹号的母港更新为美国诺福克，依据美国海军于 2026-11-09 公开发布的报道。较旧的母港佐证仍会提示过期。 [尼米兹号报道](https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators)
+- 11 艘的中文译名、其余 8 条服役日期、其余 6 条母港资料、全部舰艇的当前正式现役状态以及本期正式现役名录与总数仍待核实。美国海军 2026-10-05 的报道将 CVN-79 称为预服役单位，记录仅覆盖报道日期。 [CVN-79 报道](https://www.dvidshub.net/news/576355/one-step-closer-fleet-pcu-john-f-kennedy-begins-its-next-chapter)
+- 收录了五条同时满足核验及展示时滞的历史报道。页面保存概略区域和原文链接，地图上的四个区域继续使用原来的演示数据。
 
 ## 后续接入方案
 
@@ -23,7 +29,7 @@
 
 ## 数据维护
 
-- `profiles.json` 的每个字段使用 `value`、`state`、`sourceUrls`、`verifiedAt` 和 `attemptedAt`。本期 URL 是候选核验来源。只有核对成功的字段才填写 `verifiedAt` 并将状态记为 `verified`。
+- `profiles.json` 的每个字段使用 `value`、`state`、`sourceUrls`、`verifiedAt` 和 `attemptedAt`。中英文舰名分开记录。核对成功后，记录原文链接、原文日期 `asOf` 和实际核实日期 `verifiedAt`，将状态记为 `verified`。其他字段保留候选来源与尝试日期。
 - `public-history.json` 的记录采用 `id`、中英文 `title`、可选 `hull`、中英文概略 `region`、`eventDate`、可选 `eventEndDate`、`reportDate`、`sourceId`、`originalUrl` 和 `verification`（含 `state` 与 `verifiedAt`）。事件结束和报道发布均至少满 90 天，且核验通过后，记录才在网页和公开历史工作表展示。使用宽泛的区域文字和已结束的历史事件，不记录或发布精确位置、轨迹或未来路线。
 - `sources.json` 中维护机构 ID、书目入口、访问结果、检查日期。访问结果可用 `proxyDenied`、`accessible` 或 `limited`。 `updates.json` 的新日志条目包括唯一 ID、日期、类别、结果、关联来源 ID 及中英文摘要。日期格式统一为 `YYYY-MM-DD`。
 - 数据缺失用 `null` 表示。保留 `demo.json` 的演示标记，避免把演示事件、区域或运用状态写入真实公开资料。

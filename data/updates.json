@@ -2,6 +2,25 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "phase3-public-access-retry",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "navy",
+        "nvr",
+        "usni",
+        "dvids",
+        "navsea",
+        "hii",
+        "crs"
+      ],
+      "summary": {
+        "zh": "网络设置生效后，核对 41 个档案字段并收录 5 条达到时滞要求的历史资料。官网与 NAVSEA 仍拒绝访问，NVR 上游超时，当前正式名录仍待核实。",
+        "en": "After the network change, 41 profile fields were verified and five historical records met the delay. Navy.mil and NAVSEA still denied access, and NVR timed out upstream, so the official current roster remains unconfirmed."
+      }
+    },
+    {
       "id": "phase3-source-check",
       "date": "2026-12-02",
       "type": "verification",
