@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const data = require('../data/fleet.json');
+const profiles = require('../data/profiles.json');
+const demo = require('../data/demo.json');
+const history = require('../data/public-history.json');
+const sourceCatalogue = require('../data/sources.json');
+const log = require('../data/updates.json');
 const basemap = require('../data/basemap.json');
-
-const statuses = ['deployed', 'training', 'maintenance', 'port', 'unknown'];
 
 function checkDate(value) {
   assert.match(value, /^\d{4}-\d{2}-\d{2}$/);
@@ -15,47 +17,127 @@ function checkBilingual(record) {
   assert.match(record.en, /[A-Za-z]/);
 }
 
-test('demonstration roster lists the 11 distinct CVNs in the dated snapshot', () => {
-  assert.equal(data.mode, 'demo');
-  checkDate(data.rosterDate);
-  checkDate(data.demoStatusDate);
+test('dated snapshot preserves 11 CVN archives without asserting a current roster', () => {
+  checkDate(profiles.snapshotDate);
+  if (profiles.currentRoster.state === 'pending') {
+    assert.equal(profiles.currentRoster.count, null);
+    assert.equal(profiles.currentRoster.verifiedAt, null);
+  } else {
+    assert.equal(profiles.currentRoster.state, 'verified');
+    assert.ok(Number.isInteger(profiles.currentRoster.count));
+    checkDate(profiles.currentRoster.verifiedAt);
+  }
+  assert.ok(profiles.currentRoster.sourceUrls.length >= 2);
+  checkDate(profiles.currentRoster.attemptedAt);
   const expectedHulls = Array.from({ length: 11 }, (_, index) => `CVN-${index + 68}`);
-  assert.deepEqual(data.fleet.map(({ hull }) => hull).sort(), expectedHulls);
-  for (const ship of data.fleet) {
-    checkBilingual(ship.name);
-    checkBilingual(ship.homePort);
-    checkDate(ship.commissioned);
-    assert.ok(ship.commissioned <= data.rosterDate);
-    assert.equal(ship.class, ship.hull === 'CVN-78' ? 'ford' : 'nimitz');
-    assert.equal(ship.profileSource, `https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_${ship.hull.replace('-', '_')}.HTML`);
+  assert.deepEqual(profiles.ships.map(({ id }) => id).sort(), expectedHulls);
+  for (const { id, fields } of profiles.ships) {
+    assert.deepEqual(Object.keys(fields).sort(), ['class', 'commissioned', 'homePort', 'hull', 'name', 'serviceStatus']);
+    assert.equal(fields.hull.value, id);
+    checkBilingual(fields.name.value);
+    checkBilingual(fields.homePort.value);
+    checkDate(fields.commissioned.value);
+    assert.ok(fields.commissioned.value <= profiles.snapshotDate);
+    assert.equal(fields.class.value, id === 'CVN-78' ? 'ford' : 'nimitz');
+    for (const field of Object.values(fields)) {
+      if (field.state === 'pending') {
+        assert.equal(field.verifiedAt, null);
+        if (field === fields.serviceStatus) assert.equal(field.value, null);
+      } else {
+        assert.equal(field.state, 'verified');
+        assert.notEqual(field.value, null);
+        checkDate(field.verifiedAt);
+      }
+      checkDate(field.attemptedAt);
+      assert.ok(field.sourceUrls.length > 0);
+      for (const url of field.sourceUrls) assert.equal(new URL(url).protocol, 'https:');
+    }
   }
 });
 
-test('all five simulated statuses have a fleet entry', () => {
-  assert.deepEqual([...new Set(data.fleet.map(({ demoStatus }) => demoStatus))].sort(), [...statuses].sort());
-  assert.ok(data.fleet.every((ship) => !('location' in ship) && !('track' in ship)));
-});
-
-test('dated region examples use broad areas without associating any individual ship', () => {
-  assert.equal(new Set(data.regions.map(({ id }) => id)).size, data.regions.length);
-  assert.ok(data.regions.length > 0);
-  for (const region of data.regions) {
+test('demo statuses and dating stay separate from real profiles and history', async () => {
+  const { demoRecords, toFleet } = await import('../archive.mjs');
+  assert.equal(demo.mode, 'demo');
+  checkDate(demo.statusDate);
+  assert.deepEqual(Object.keys(demo.shipStatuses).sort(), profiles.ships.map(({ id }) => id).sort());
+  const statuses = ['deployed', 'training', 'maintenance', 'port', 'unknown'];
+  assert.deepEqual([...new Set(Object.values(demo.shipStatuses))].sort(), statuses.sort());
+  assert.equal(toFleet(profiles, demo).fleet.find(({ hull }) => hull === 'CVN-70').demoStatus, 'deployed');
+  assert.equal(new Set(demo.regions.map(({ id }) => id)).size, demo.regions.length);
+  for (const region of demo.regions) {
     assert.deepEqual(Object.keys(region).sort(), ['bounds', 'id', 'name', 'period']);
     checkBilingual(region.name);
-    const [start, end] = region.period.split('/');
-    for (const month of [start, end]) checkDate(`${month}-01`);
-    assert.ok(start <= end && end < data.rosterDate.slice(0, 7));
     const [[south, west], [north, east]] = region.bounds;
     assert.ok(south >= -85 && north <= 85 && north - south >= 10);
     assert.ok(west >= -180 && east <= 180 && east - west >= 10);
+  }
+  for (const record of demoRecords(demo.regions)) {
+    checkDate(record.eventDate);
+    checkDate(record.eventEndDate);
+    assert.ok(record.eventDate <= record.eventEndDate && record.eventEndDate < profiles.snapshotDate);
+    assert.equal(record.verification.state, 'demo');
+    assert.equal(record.originalUrl, null);
+    assert.equal(record.reportDate, null);
+  }
+});
+
+test('historical publishing applies the event and report delay, verification and original-source requirements', async () => {
+  const { isStale, publicRecords } = await import('../archive.mjs');
+  const fixture = {
+    id: 'test-only', eventDate: '2025-02-01', eventEndDate: '2025-02-28', reportDate: '2025-03-01',
+    sourceId: 'navy', originalUrl: 'https://example.org/test-only',
+    verification: { state: 'verified', verifiedAt: '2025-06-22' }
+  };
+  const records = [
+    fixture, { ...fixture, reportDate: '2025-05-16' }, { ...fixture, eventEndDate: '2025-05-16' },
+    { ...fixture, verification: { state: 'pending', verifiedAt: null } },
+    { ...fixture, originalUrl: null }, { ...fixture, sourceId: null }
+  ];
+  const now = Date.parse('2025-07-01');
+  assert.deepEqual(publicRecords({ ...history, records }, now), [fixture]);
+  assert.ok(isStale('2024-07-01', 365, now));
+  assert.ok(!isStale('2024-07-02', 365, now));
+  assert.ok(!isStale(null, 365, now));
+});
+
+test('history search matches either language, source and inclusive date overlap', async () => {
+  const { demoRecords, searchRecords } = await import('../archive.mjs');
+  const records = demoRecords(demo.regions);
+  const sources = new Map(sourceCatalogue.sources.map((source) => [source.id, source]));
+  const west = records.find((record) => record.id === 'western-pacific');
+  const filters = { query: 'WESTERN pacific', from: '2024-03-31', to: '2024-03-31' };
+  assert.deepEqual(searchRecords(records, filters, sources), [west]);
+  assert.deepEqual(searchRecords(records, { ...filters, to: '2024-03-31', from: '2024-04-01' }, sources), []);
+  assert.equal(searchRecords(records, { query: '地中海' }, sources)[0].id, 'mediterranean');
+  assert.equal(searchRecords([{ ...west, sourceId: 'navy' }], { query: 'u.s. navy' }, sources).length, 1);
+});
+
+test('source catalogue and update log preserve attempted checks and blocked outcomes', () => {
+  const ids = new Set(sourceCatalogue.sources.map(({ id }) => id));
+  assert.deepEqual([...ids].sort(), ['dvids', 'hii', 'navsea', 'navy', 'nvr', 'usni']);
+  for (const source of sourceCatalogue.sources) {
+    assert.ok(['proxyDenied', 'accessible', 'limited'].includes(source.access));
+    if (source.access === 'proxyDenied') assert.ok(source.proxyStatus >= 400);
+    checkDate(source.checkedAt);
+    assert.equal(new URL(source.url).protocol, 'https:');
+  }
+  for (const entry of log.entries) {
+    checkDate(entry.date);
+    assert.ok(entry.sourceIds.every((id) => ids.has(id)));
+  }
+  for (const record of history.records) {
+    assert.ok(ids.has(record.sourceId));
+    assert.equal(new URL(record.originalUrl).protocol, 'https:');
+    checkDate(record.eventDate);
+    checkDate(record.reportDate);
+    if (record.verification.state === 'verified') checkDate(record.verification.verifiedAt);
   }
 });
 
 test('land polygons are split at the date line, preventing false lines across oceans', () => {
   assert.equal(basemap.land.type, 'FeatureCollection');
   assert.equal(basemap.borders.type, 'MultiLineString');
-  const features = basemap.land.features.flatMap(({ geometry }) => geometry.coordinates);
-  const rings = features.flat();
+  const rings = basemap.land.features.flatMap(({ geometry }) => geometry.coordinates).flat();
   assert.ok(rings.length > 100);
   for (const ring of rings) {
     assert.deepEqual(ring[0], ring.at(-1));

@@ -22,6 +22,8 @@
       <nav class="primary-nav" aria-label="页面导航">
         <a href="#overview" aria-current="location" data-i18n="navOverview">态势总览</a>
         <a href="#fleet" data-i18n="navFleet">舰队档案</a>
+        <a href="#history" data-i18n="navHistory">历史资料</a>
+        <a href="#updates" data-i18n="navUpdates">更新日志</a>
       </nav>
       <div class="languages" role="group" aria-label="语言 / Language">
         <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
@@ -34,13 +36,14 @@
       <div class="hero">
         <div>
           <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
-          <p data-i18n="subtitle">浏览现役舰艇公开档案与历史部署区域演示。</p>
+          <p data-i18n="subtitle">查询航母历史档案、公开资料核验情况与部署区域演示。</p>
         </div>
         <div class="hero-meta">
           <span class="demo-badge"><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
           <div class="snapshot"><span data-icon="calendar"></span><span id="roster-date" data-i18n="snapshot">名录快照</span></div>
         </div>
       </div>
+      <aside id="roster-alert" class="verification-banner" hidden></aside>
       <div class="metrics" id="metrics" aria-label="舰队状态统计"></div>
       <p id="load-error" class="error" role="alert" hidden></p>
       <noscript><p class="error">请启用 JavaScript 以加载仪表盘。 Enable JavaScript to load the dashboard.</p></noscript>
@@ -69,11 +72,19 @@
     </section>
 
     <section id="fleet" class="fleet-section" aria-labelledby="fleet-title">
-      <div class="section-title fleet-title">
-        <span class="section-icon" data-icon="ship"></span>
-        <div>
-          <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
-          <p data-i18n="fleetSubtitle">浏览舰艇档案。筛选依据为模拟状态。</p>
+      <div class="research-heading fleet-title">
+        <div class="section-title">
+          <span class="section-icon" data-icon="ship"></span>
+          <div>
+            <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
+            <p data-i18n="fleetSubtitle">浏览历史舰艇档案。筛选依据为模拟状态。</p>
+          </div>
+        </div>
+        <div class="export-tools">
+          <button type="button" class="control export-control" id="export-research" disabled>
+            <span data-icon="download"></span><span data-i18n="export">导出 Excel</span>
+          </button>
+          <span id="export-message" role="status"></span>
         </div>
       </div>
       <div class="fleet-toolbar">
@@ -104,6 +115,62 @@
             <tbody id="fleet-rows"></tbody>
           </table>
         </div>
+      </section>
+    </section>
+
+    <section id="history" class="panel research-panel" aria-labelledby="history-title">
+      <div class="panel-heading section-title">
+        <span class="section-icon" data-icon="calendar"></span>
+        <div>
+          <h2 id="history-title" data-i18n="historyTitle">历史资料</h2>
+          <p data-i18n="historySubtitle">查询经过核验且已归档的公开报道，或切换到演示记录。</p>
+        </div>
+      </div>
+      <p id="research-error" class="error" role="alert" data-i18n="researchFailed" hidden>历史资料或更新日志加载失败。</p>
+      <form id="history-filters" class="history-filters">
+        <label>
+          <span data-i18n="historyKind">资料类型</span>
+          <select name="dataset">
+            <option value="public" data-i18n="publicOnly">已核验公开资料</option>
+            <option value="demo" data-i18n="demoOnly">演示记录</option>
+          </select>
+        </label>
+        <label><span data-i18n="keyword">舰名、舷号、区域或来源</span><input type="search" name="query"></label>
+        <label><span data-i18n="from">事件起始日期</span><input type="date" name="from"></label>
+        <label><span data-i18n="to">事件结束日期</span><input type="date" name="to"></label>
+        <button type="button" class="control" id="clear-history" data-i18n="clear">清除查询</button>
+      </form>
+      <div class="history-meta">
+        <p id="history-note"></p>
+        <p id="history-count" role="status"></p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="history-title">
+        <table aria-labelledby="history-title">
+          <thead><tr>
+            <th scope="col" data-i18n="event">事件</th>
+            <th scope="col" data-i18n="region">概略区域</th>
+            <th scope="col" data-i18n="eventDate">事件日期</th>
+            <th scope="col" data-i18n="reportDate">报道日期</th>
+            <th scope="col" data-i18n="sourceName">来源</th>
+            <th scope="col" data-i18n="verification">核验状态</th>
+          </tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="updates" class="panel research-panel" aria-labelledby="updates-title">
+      <div class="panel-heading section-title">
+        <span class="section-icon" data-icon="table"></span>
+        <div>
+          <h2 id="updates-title" data-i18n="updatesTitle">数据更新日志</h2>
+          <p data-i18n="updatesSubtitle">数据变更、核验尝试及所用来源。</p>
+        </div>
+      </div>
+      <ol id="update-entries" class="update-list"></ol>
+      <section id="sources" class="source-section" aria-labelledby="sources-title">
+        <h3 id="sources-title" data-i18n="sourcesTitle">公开来源与访问情况</h3>
+        <div id="source-list" class="source-grid"></div>
       </section>
     </section>
 

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "phase3-source-check",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "blocked",
+      "sourceIds": [
+        "navy",
+        "nvr",
+        "usni",
+        "dvids",
+        "navsea",
+        "hii"
+      ],
+      "summary": {
+        "zh": "尝试访问六类来源的首页与资料入口，云代理返回 403。未更新现役名录，未新增已核验公开记录。",
+        "en": "The proxy returned 403 for the six source sites and the tested endpoints. The active roster was not updated and no verified public records were added."
+      }
+    },
+    {
+      "id": "phase3-archive-migration",
+      "date": "2026-12-02",
+      "type": "data",
+      "state": "completed",
+      "sourceIds": [],
+      "summary": {
+        "zh": "归档旧版 2025-01-01 快照，分离舰艇字段、历史公开资料、演示数据和更新日志。",
+        "en": "Archived the existing 2025-01-01 snapshot and split profiles, public history, presentation demos, and the update log."
+      }
+    }
+  ]
+}

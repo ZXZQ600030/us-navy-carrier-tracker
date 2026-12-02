@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "navy",
+      "name": {
+        "zh": "美国海军官网",
+        "en": "U.S. Navy"
+      },
+      "url": "https://www.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/",
+          "label": {
+            "zh": "舰种资料页",
+            "en": "Carrier fact file"
+          }
+        },
+        {
+          "url": "https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=663&max=10",
+          "label": {
+            "zh": "RSS 候选入口",
+            "en": "RSS candidate"
+          }
+        },
+        {
+          "url": "https://www.navy.mil/RSS/",
+          "label": {
+            "zh": "RSS 目录候选入口",
+            "en": "Candidate RSS directory"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "优先人工核验舰种资料和新闻原文。RSS 参数需核对。",
+        "en": "Prioritize manual checks of fact files and news. Confirm RSS parameters."
+      }
+    },
+    {
+      "id": "nvr",
+      "name": {
+        "zh": "美国海军舰艇登记册",
+        "en": "Naval Vessel Register"
+      },
+      "url": "https://www.nvr.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
+          "label": {
+            "zh": "舰艇详情候选入口",
+            "en": "Candidate ship record"
+          }
+        },
+        {
+          "url": "https://nvr.navy.mil/",
+          "label": {
+            "zh": "备用域名",
+            "en": "Alternate hostname"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "优先用于核对名录与正式服役状态。未确认 API 或 RSS。",
+        "en": "Use as a primary reference for the roster and commissioning status. API and RSS availability are unconfirmed."
+      }
+    },
+    {
+      "id": "usni",
+      "name": {
+        "zh": "USNI News",
+        "en": "USNI News"
+      },
+      "url": "https://news.usni.org/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://news.usni.org/feed",
+          "label": {
+            "zh": "RSS 候选入口",
+            "en": "RSS candidate"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "以报道为交叉参考。先核对 RSS、使用条款与转载范围。",
+        "en": "Use as a secondary source. Check the feed, terms of use, and republication limits."
+      }
+    },
+    {
+      "id": "dvids",
+      "name": {
+        "zh": "美国国防视觉信息分发服务",
+        "en": "DVIDS"
+      },
+      "url": "https://www.dvidshub.net/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://api.dvidshub.net/docs",
+          "label": {
+            "zh": "公开 API 文档入口",
+            "en": "Public API documentation"
+          }
+        },
+        {
+          "url": "https://www.dvidshub.net/rss",
+          "label": {
+            "zh": "RSS 候选入口",
+            "en": "RSS candidate"
+          }
+        },
+        {
+          "url": "https://www.dvidshub.net/about/api",
+          "label": {
+            "zh": "API 申请候选入口",
+            "en": "Candidate API registration"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "优先评估公开 API，确认密钥申请、限额、日期字段与素材权利。",
+        "en": "Evaluate the public API first. Confirm key registration, quotas, date fields, and media rights."
+      }
+    },
+    {
+      "id": "navsea",
+      "name": {
+        "zh": "美国海军海上系统司令部",
+        "en": "NAVSEA"
+      },
+      "url": "https://www.navsea.navy.mil/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://www.navsea.navy.mil/Media/News/",
+          "label": {
+            "zh": "新闻归档",
+            "en": "News archive"
+          }
+        },
+        {
+          "url": "https://www.navsea.navy.mil/RSS/",
+          "label": {
+            "zh": "RSS 目录候选入口",
+            "en": "Candidate RSS directory"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "适合核对维护和交付公告。RSS 与 API 未确认。",
+        "en": "Check maintenance and delivery announcements. RSS and API availability are unconfirmed."
+      }
+    },
+    {
+      "id": "hii",
+      "name": {
+        "zh": "HII",
+        "en": "HII"
+      },
+      "url": "https://hii.com/",
+      "checkedAt": "2026-12-02",
+      "access": "proxyDenied",
+      "proxyStatus": 403,
+      "endpoints": [
+        {
+          "url": "https://hii.com/news/",
+          "label": {
+            "zh": "新闻归档",
+            "en": "News archive"
+          }
+        },
+        {
+          "url": "https://hii.com/feed/",
+          "label": {
+            "zh": "RSS 候选入口",
+            "en": "RSS candidate"
+          }
+        }
+      ],
+      "nextStep": {
+        "zh": "适合核对建造和交付报道。公司公告仅作辅助，不作为服役状态依据。",
+        "en": "Use for construction and delivery coverage. Company announcements are supplementary for service status."
+      }
+    }
+  ]
+}
