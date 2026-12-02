@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "snapshotDate": "2025-01-01",
-  "snapshotSourceUrl": "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json",
+  "snapshotSourceUrl": "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json",
   "freshnessDays": 365,
   "currentRoster": {
     "count": null,
@@ -102,7 +102,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -179,7 +179,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -256,7 +256,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -333,7 +333,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -410,7 +410,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -486,7 +486,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -562,7 +562,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -638,7 +638,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -714,7 +714,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -791,7 +791,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
@@ -868,7 +868,7 @@
           "verifiedAt": null,
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/d0d8376a130923837c4a6a88f14bf6ebc0220d0a/data/fleet.json"
+            "https://github.com/ZXZQ600030/us-navy-carrier-tracker/blob/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
           ]
         },
         "nameEn": {
