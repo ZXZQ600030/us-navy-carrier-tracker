@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "profileUpdates": [],
+  "historyRecords": [],
+  "rosterUpdates": [
+    {
+      "asOf": "2026-06-11",
+      "hulls": "CVN-68,CVN-69,CVN-70,CVN-71,CVN-72,CVN-73,CVN-74,CVN-75,CVN-76,CVN-77,CVN-78",
+      "sourceUrl": "https://www.secnav.navy.mil/doni/Directives/04000%20Logistical%20Support%20and%20Services/04-00%20General%20Logistical%20Support/4026.1.pdf#page=15",
+      "sourceDescriptionZh": "美国海军 OPNAVINST 4026.1 附件三表1（舰载燃料供应点名册中的全部CVN）",
+      "sourceDescriptionEn": "U.S. Navy OPNAVINST 4026.1, enclosure (3), table 1: complete CVN section of the afloat DFSP list",
+      "checkedOn": "2026-12-02",
+      "reviewState": "pending",
+      "evidenceNote": "2026年6月11日文件逐行列全11组舰名与舷号。与3月逐舰现役清单一致；11月1日国会预算办公室的分项仅用来交叉核对总量，不用作6月名单的逐舰来源。"
+    }
+  ]
+}

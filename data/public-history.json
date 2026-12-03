@@ -370,6 +370,303 @@
       },
       "activityType": "ceremony",
       "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-68",
+      "title": {
+        "zh": "尼米兹号完成维修后首场综合评估演练",
+        "en": "Nimitz completes its first post-maintenance evaluation exercise"
+      },
+      "region": {
+        "zh": "太平洋",
+        "en": "Pacific Ocean"
+      },
+      "eventDate": "2024-09-27",
+      "reportDate": "2024-10-14",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/482290/nimitz-passes-final-evaluation-problem",
+      "id": "work-18e2ec7d719aec5a329c",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "首段给出9月27日及太平洋。Date Taken 为10月1日，Date Posted 为10月14日。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "exercise"
+    },
+    {
+      "hull": "CVN-68",
+      "title": {
+        "zh": "尼米兹号结束部署，抵达新母港诺福克",
+        "en": "Nimitz arrives at its new Norfolk homeport after deployment"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2026-07-09",
+      "reportDate": "2026-07-09",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/569611/uss-nimitz-arrives-final-homeport-naval-station-norfolk",
+      "id": "work-8f0dd282deabfab23c71",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "首段给出7月9日抵达；后文明确当时变更母港。区域仅标抵达地。与基线7月4日检阅是两个事件。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "deployment",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-69",
+      "title": {
+        "zh": "艾森豪威尔号结束计划维护与海试后返港",
+        "en": "Dwight D. Eisenhower returns after planned maintenance and sea trials"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2026-04-24",
+      "reportDate": "2026-04-24",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/563538/uss-dwight-d-eisenhower-completes-planned-incremental-availability-norfolk-naval-shipyard",
+      "id": "work-bf0e3cbfe428b0d6a8d9",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "首段确认海试标志计划维护完成。4月24日返港日期见同舰照片图注 https://www.dvidshub.net/image/9659347/ike-returns-naval-station-norfolk-after-conducting-sea-trials 。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "maintenance",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-70",
+      "title": {
+        "zh": "卡尔·文森号在环太演习期间返回珍珠港",
+        "en": "Carl Vinson returns to Pearl Harbor during RIMPAC 2024"
+      },
+      "region": {
+        "zh": "中太平洋，夏威夷群岛",
+        "en": "Central Pacific, Hawaiian Islands"
+      },
+      "eventDate": "2024-07-29",
+      "reportDate": "2024-07-31",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/image/8557813/sailors-aboard-uss-carl-vinson-return-joint-base-pearl-harbor-hickam",
+      "id": "work-818d5bd7785c760e1458",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "图注、Date Taken 证实7月29日返港，Date Posted 为7月31日。记录单舰返港，与基线6月抵达参演不同。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "exercise",
+      "mapRegionId": "central-pacific"
+    },
+    {
+      "hull": "CVN-71",
+      "title": {
+        "zh": "西奥多·罗斯福号完成维护与海试后返回北岛",
+        "en": "Theodore Roosevelt returns to North Island after maintenance and sea trials"
+      },
+      "region": {
+        "zh": "美国西海岸，南加利福尼亚",
+        "en": "U.S. West Coast, Southern California"
+      },
+      "eventDate": "2023-03-23",
+      "reportDate": "2023-03-23",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/image/7698093/uss-theodore-roosevelt-cvn-71-returns-nasni",
+      "id": "work-78713c3fe808c4395e51",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "图注首段给出3月23日返港并说明之前完成维护及海试；取返港日。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "maintenance",
+      "mapRegionId": "eastern-pacific-coast"
+    },
+    {
+      "hull": "CVN-72",
+      "title": {
+        "zh": "亚伯拉罕·林肯号完成换料综合大修后重新交付",
+        "en": "Abraham Lincoln is redelivered after refueling and complex overhaul"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2017-05-12",
+      "reportDate": "2017-05-12",
+      "sourceId": "hii",
+      "originalUrl": "https://www.hii.com/news/video-release-huntington-ingalls-industries-redelivers-aircraft-carrier-uss-abraham-lincoln-to-u-s-navy",
+      "id": "work-e8aa177af395e4453517",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "公告日期与首段给出2017年5月12日重新交付里程碑；交付在海试之后。区域为大修所在州。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "overhaul",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-73",
+      "title": {
+        "zh": "乔治·华盛顿号完成换料综合大修后重新交付",
+        "en": "George Washington is redelivered after refueling and complex overhaul"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2023-05-25",
+      "reportDate": "2023-05-25",
+      "sourceId": "hii",
+      "originalUrl": "https://www.hii.com/news/hii-redelivers-uss-george-washington-cvn-73-to-u-s-navy",
+      "id": "work-02bffbf659e7d4dc5504",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "公告首段确认大修及海试后重新交付。5月25日返港另见海军同日影像（DVIDS 7821780）。区域为大修所在州。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "overhaul",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-74",
+      "title": {
+        "zh": "约翰·C·斯坦尼斯号结束部署，抵达新母港诺福克",
+        "en": "John C. Stennis concludes deployment at its new Norfolk homeport"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2019-05-16",
+      "reportDate": "2019-05-16",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/image/5368904/aircraft-carrier-uss-john-c-stennis-cvn-74-pulls-into-norfolk",
+      "id": "work-e7940490915afc2d8ff5",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "海军图注明确5月16日抵达及新母港，出发仅载2018年10月。区域仅标返港。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "deployment",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-75",
+      "title": {
+        "zh": "杜鲁门号随打击群完成综合训练单元演习",
+        "en": "Harry S. Truman completes COMPTUEX with its strike group"
+      },
+      "region": {
+        "zh": "大西洋",
+        "en": "Atlantic Ocean"
+      },
+      "eventDate": "2024-08-23",
+      "reportDate": "2024-08-27",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/479546/harry-s-truman-csg-completes-joint-forces-most-complex-training-event",
+      "id": "work-80bc0a6220e1a113e4f0",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "首段给出大西洋及8月23日；末段列该舰为旗舰。Date Posted 为8月27日。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "exercise"
+    },
+    {
+      "hull": "CVN-76",
+      "title": {
+        "zh": "罗纳德·里根号抵达新母港基萨普海军基地",
+        "en": "Ronald Reagan arrives at its new homeport at Naval Base Kitsap"
+      },
+      "region": {
+        "zh": "美国西北太平洋沿岸，华盛顿州",
+        "en": "U.S. Pacific Northwest, Washington state"
+      },
+      "eventDate": "2024-08-13",
+      "reportDate": "2024-08-13",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/printable/478538",
+      "id": "work-3c8d2596d4bc72fbb9e5",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "舰方正文第1段明确8月13日抵达新母港。已入库7月换舰交接是较早的另一里程碑；现有活动枚举未单列母港迁移。",
+        "reviewer": "ZXZQ600030"
+      },
+      "mapRegionId": "pacific-northwest-coast"
+    },
+    {
+      "hull": "CVN-77",
+      "title": {
+        "zh": "布什号完成十个月维护及海试后返港",
+        "en": "George H.W. Bush returns after ten months of maintenance and subsequent sea trials"
+      },
+      "region": {
+        "zh": "美国东海岸，弗吉尼亚州",
+        "en": "U.S. East Coast, Virginia"
+      },
+      "eventDate": "2024-11-16",
+      "reportDate": "2024-11-18",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/485520/uss-george-hw-bush-completes-10-month-maintenance-period-and-sea-trials-time",
+      "id": "work-b0855e8d846dcca64377",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "首段及图注明确11月16日返港，Date Posted 为11月18日。十个月为约数。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "maintenance",
+      "mapRegionId": "western-north-atlantic"
+    },
+    {
+      "hull": "CVN-78",
+      "title": {
+        "zh": "福特号完成跨多个舰队辖区的部署",
+        "en": "Gerald R. Ford completes a deployment across multiple fleet operating areas"
+      },
+      "region": {
+        "zh": "跨多个舰队辖区",
+        "en": "Multiple U.S. fleet operating areas"
+      },
+      "eventDate": "2025-06-24",
+      "reportDate": "2026-05-16",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/565462/worlds-largest-aircraft-carrier-and-strike-group-return-historic-11-month-deployment",
+      "eventEndDate": "2026-05-16",
+      "id": "work-ef9536d04f7edcda46c2",
+      "verification": {
+        "state": "verified",
+        "verifiedAt": "2026-12-03",
+        "checkedOn": "2026-12-02",
+        "evidenceNote": "编成段给出2025年6月24日部署及旗舰；首段给出2026年5月16日返港。多个辖区，无单一地图区域。",
+        "reviewer": "ZXZQ600030"
+      },
+      "activityType": "deployment"
     }
   ]
 }

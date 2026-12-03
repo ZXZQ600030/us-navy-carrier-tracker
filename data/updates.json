@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "work-import-c69e4cd32d525b50-2026-12-03",
+      "date": "2026-12-03",
+      "type": "data",
+      "state": "completed",
+      "sourceIds": [],
+      "summary": {
+        "zh": "导入已审核的研究资料",
+        "en": "Imported reviewed research data"
+      }
+    },
+    {
       "id": "v1.1-verified-baseline",
       "date": "2026-12-02",
       "type": "verification",
