@@ -2,7 +2,7 @@ const day = 86_400_000;
 
 export const activityTypes = ['deployment', 'maintenance', 'overhaul', 'exercise', 'ceremony', 'portVisit', 'transition'];
 
-export function toFleet(archive, demo) {
+export function toFleet(archive, demo, fleetConfig) {
   const profiles = archive.ships.map(({ id, fields }) => ({
     ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])),
     name: { zh: fields.nameZh.value, en: fields.nameEn.value },
@@ -11,7 +11,7 @@ export function toFleet(archive, demo) {
   }));
   return {
     profiles,
-    fleet: profiles.filter(({ hull }) => demo || archive.verifiedRoster.hulls.includes(hull)),
+    fleet: profiles.filter(({ hull }) => demo || fleetConfig?.hulls.includes(hull)),
     rosterDate: demo ? archive.snapshotDate : archive.verifiedRoster.asOf,
     freshnessDays: archive.freshnessDays,
     demoStatusDate: demo?.statusDate,

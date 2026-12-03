@@ -50,6 +50,7 @@
 
 | 路径 | 用途和字段 |
 | --- | --- |
+| `data/fleet-config.json` | 维护者配置，`schemaVersion:1`、`hulls[]` 舷号、`countEvidence`（`asOf` 统计日、`reportDate` 发布日、`count` 统计艘数、`sourceUrl` 原文 HTTPS 地址、`table` 表号）。Work 交换包不修改此配置。 |
 | `data/profiles.json` | `schemaVersion:1`、`snapshotDate`、`snapshotSourceUrl`、`freshnessDays` 正整数、`currentRoster`、`verifiedRoster`、`ships[]`。旧快照字段用于来源追溯。 |
 | `data/public-history.json` | `schemaVersion:1`、`minimumDelayDays` 整数且 ≥90、`records[]`。正式库只含通过审核的历史证据。 |
 | `data/sources.json` | `schemaVersion:1`、`sources[]`。来源项含 `id` 字符串、`name` 双语、`url` HTTPS、`access` 为 `accessible/limited/proxyDenied`、可空 `httpStatus/proxyStatus` 整数、`checkedAt` 日期、`nextStep` 双语、`endpoints[]`。入口对象含 `label` 双语、`url` HTTPS、可空 `httpStatus` 整数。以当前目录为准。 |
@@ -64,7 +65,7 @@
 
 - `ships[]` 为 `{id, fields}`。每个字段对象含 `value`（字符串、双语对象或 `null`）、`state`（`verified/pending`）、可空 `asOf`、可空 `verifiedAt`、`attemptedAt`、`sourceUrls[]`。新版导入可另有 `reviewer` 和 `evidenceNote`。字段名与模板的 `field` 枚举一致。
 - `verifiedRoster` 含 `asOf`、`verifiedAt`、`sourceUrl`、`hulls[]`、`sourceDescription` 双语，可含 `reviewer` 和 `evidenceNote`。`currentRoster` 含 `state`、可空 `count`、可空 `verifiedAt`、`attemptedAt`、`sourceUrls[]`，可有 `referenceNotes[]`，元素为 `{date,url,label}`，其中 `label` 为双语。
-- 新舰的未知字段保留 `value:null` 和 `state:pending`。正式默认舰队列表使用有日期名录；历史详情能读取全部已归档舰艇。
+- 新舰的未知字段保留 `value:null` 和 `state:pending`。正式默认舰队列表使用基础舰队配置；历史详情能读取全部已归档舰艇。
 
 **历史子结构**
 

@@ -20,10 +20,9 @@
         <img src="./assets/citic-securities-logo.png" alt="中信证券 · CITIC Securities" width="887" height="500">
       </a>
       <nav class="primary-nav" aria-label="页面导航">
-        <a href="#overview" aria-current="location" data-i18n="navOverview">态势总览</a>
+        <a href="#overview" aria-current="location" data-i18n="navOverview">首页</a>
         <a href="#fleet" data-i18n="navFleet">舰队档案</a>
         <a href="#history" data-i18n="navHistory">历史资料</a>
-        <a href="#updates" data-i18n="navUpdates">更新日志</a>
       </nav>
       <div class="languages" role="group" aria-label="语言 / Language">
         <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
@@ -34,17 +33,13 @@
   <main id="main" class="container">
     <section id="overview" aria-labelledby="overview-title">
       <div class="hero">
-        <div>
-          <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
-          <p data-i18n="subtitle">查阅有来源的舰艇档案及已结束的公开历史活动。</p>
-        </div>
-        <div class="hero-meta">
-          <span class="demo-badge" id="demo-badge" hidden><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
-          <a class="control" id="mode-link" href="?mode=demo" data-i18n="demoMode">演示模式</a>
-        </div>
+        <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
+        <span class="demo-badge" id="demo-badge" hidden><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
+        <dl class="overview-meta">
+          <div><dt data-i18n="fleetScale">基础舰队规模</dt><dd id="fleet-scale">—</dd></div>
+          <div><dt data-i18n="databaseUpdatedAt">数据库最近更新时间</dt><dd id="overview-updated">—</dd></div>
+        </dl>
       </div>
-      <div class="metrics" id="metrics" aria-label="舰队状态统计"></div>
-      <aside id="roster-alert" class="roster-context" hidden></aside>
       <p id="load-error" class="error" role="alert" hidden></p>
       <noscript><p class="error">请启用 JavaScript 以加载仪表盘。 Enable JavaScript to load the dashboard.</p></noscript>
     </section>
@@ -55,7 +50,6 @@
           <span class="section-icon" data-icon="globe"></span>
           <div>
             <h2 id="map-title" data-i18n="mapTitle">历史活动地图</h2>
-            <p data-i18n="mapSubtitle">每舰显示最近一条已核验历史区域。事件结束和报道发布均须满 90 天。</p>
           </div>
         </div>
         <button type="button" class="reset control" id="reset-map" disabled><span data-icon="target"></span><span data-i18n="resetMap">重置视图</span></button>
@@ -71,9 +65,8 @@
         </div>
         <aside class="map-sidebar">
           <h3 data-i18n="regionTitle">有历史区域的舰艇</h3>
-          <p data-i18n="regionHint">选择舰艇可查看历史资料。</p>
           <div id="regions" class="region-list"></div>
-          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">图标仅标示历史概略区域，不代表精确或当前位置。</span></p>
+          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">图标为历史概略区域示意。</span></p>
         </aside>
       </div>
     </section>
@@ -84,7 +77,6 @@
           <span class="section-icon" data-icon="ship"></span>
           <div>
             <h2 id="fleet-title" data-i18n="fleetTitle">舰队档案</h2>
-            <p data-i18n="fleetSubtitle">部分中文译名待核实。来源与核验记录见舰艇详情。</p>
           </div>
         </div>
         <div class="export-tools">
@@ -94,7 +86,7 @@
           <span id="export-message" role="status"></span>
         </div>
       </div>
-      <div class="fleet-toolbar">
+      <div class="fleet-toolbar" hidden>
         <div id="filters" class="filters" role="group" aria-label="按状态筛选"></div>
         <p id="result-count" aria-live="polite"></p>
       </div>
@@ -123,15 +115,13 @@
       </section>
     </section>
 
-    <section id="history" class="panel research-panel" aria-labelledby="history-title">
+    <section id="history" class="panel research-panel" aria-labelledby="history-title" hidden>
       <div class="panel-heading section-title">
         <span class="section-icon" data-icon="calendar"></span>
         <div>
           <h2 id="history-title" data-i18n="historyTitle">历史资料</h2>
-          <p data-i18n="historySubtitle">查询已核验公开报道及历史活动类型。</p>
         </div>
       </div>
-      <p id="research-error" class="error" role="alert" data-i18n="researchFailed" hidden>历史资料或更新日志加载失败。</p>
       <form id="history-filters" class="history-filters">
         <label><span data-i18n="keyword">舰名、舷号、区域或来源</span><input type="search" name="query"></label>
         <label><span data-i18n="from">事件起始日期</span><input type="date" name="from"></label>
@@ -157,35 +147,6 @@
       </div>
     </section>
 
-    <section id="updates" class="panel research-panel" aria-labelledby="updates-title">
-      <div class="panel-heading section-title">
-        <span class="section-icon" data-icon="table"></span>
-        <div>
-          <h2 id="updates-title" data-i18n="updatesTitle">数据更新日志</h2>
-          <p data-i18n="updatesSubtitle">数据变更、核验尝试及所用来源。</p>
-        </div>
-      </div>
-      <dl id="archive-dates" class="archive-dates"></dl>
-      <ol id="update-entries" class="update-list"></ol>
-      <section id="sources" class="source-section" aria-labelledby="sources-title">
-        <h3 id="sources-title" data-i18n="sourcesTitle">公开来源与访问情况</h3>
-        <div id="source-list" class="source-grid"></div>
-      </section>
-    </section>
-
-    <footer id="data-notes" class="data-notes" aria-labelledby="notes-title">
-      <div class="section-title">
-        <span class="section-icon" data-icon="info"></span>
-        <div>
-          <h2 id="notes-title" data-i18n="notesTitle">数据说明</h2>
-          <p data-i18n="notes">舰名、舰级、母港和服役日期按历史名录展示。所有舰艇状态与地图区域均为演示示例，未核验当前部署。资料日期指本页名录快照日期。</p>
-          <div class="source-links">
-            <a href="https://www.nvr.navy.mil/" target="_blank" rel="noopener noreferrer" data-i18n="nvr">美国海军舰艇登记册</a>
-            <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
-          </div>
-        </div>
-      </div>
-    </footer>
   </main>
 
   <dialog id="ship-dialog" aria-labelledby="detail-title">

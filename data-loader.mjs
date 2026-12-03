@@ -9,6 +9,12 @@ const profilesValid = (data) => Array.isArray(data.verifiedRoster?.hulls) && isD
 
 const validators = {
   profiles: profilesValid,
+  'fleet-config': ({ schemaVersion, hulls, countEvidence }) => schemaVersion === 1 &&
+    Array.isArray(hulls) && hulls.length > 0 && new Set(hulls).size === hulls.length &&
+    hulls.every((hull) => typeof hull === 'string' && /^CVN-\d+$/.test(hull)) &&
+    isDate(countEvidence?.asOf) && isDate(countEvidence.reportDate) &&
+    countEvidence.asOf <= countEvidence.reportDate && Number.isInteger(countEvidence.count) &&
+    countEvidence.count > 0 && /^https:\/\//.test(countEvidence.sourceUrl),
   'public-history': (data) => Number.isFinite(data.minimumDelayDays) && Array.isArray(data.records) &&
     data.records.every((record) => isBilingual(record?.title) && isBilingual(record.region) && isObject(record.verification)),
   sources: (data) => Array.isArray(data.sources) &&

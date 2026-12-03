@@ -181,8 +181,16 @@ test('formal view uses the dated roster and maps only verified reports with geog
   checkDate(verifiedAt);
   assert.ok(profiles.snapshotDate < asOf && asOf <= verifiedAt);
   assert.equal(new URL(sourceUrl).protocol, 'https:');
-  const { fleet, regions: demoRegions, rosterDate } = toFleet(profiles);
-  assert.deepEqual(fleet.map(({ hull }) => hull).sort(), [...hulls].sort());
+  const fleetConfig = require('../data/fleet-config.json');
+  const { fleet, profiles: allProfiles, regions: demoRegions, rosterDate } = toFleet(profiles, undefined, fleetConfig);
+  assert.deepEqual(fleet.map(({ hull }) => hull).sort(), [...fleetConfig.hulls].sort());
+  assert.ok(hulls.every((hull) => allProfiles.some((profile) => profile.hull === hull)));
+  const [firstHull] = fleetConfig.hulls;
+  const reduced = toFleet(profiles, undefined, { ...fleetConfig, hulls: [firstHull] });
+  assert.deepEqual(reduced.fleet.map(({ hull }) => hull), [firstHull]);
+  assert.equal(reduced.profiles.length, allProfiles.length);
+  checkDate(fleetConfig.countEvidence.asOf);
+  checkDate(fleetConfig.countEvidence.reportDate);
   assert.equal(rosterDate, asOf);
   assert.deepEqual(demoRegions, []);
   assert.ok(fleet.every(({ demoStatus }) => demoStatus === 'unknown'));
@@ -198,7 +206,7 @@ test('formal view uses the dated roster and maps only verified reports with geog
     assert.ok(south >= -85 && north <= 85 && north - south >= 10);
     assert.ok(west >= -180 && east <= 180 && east - west >= 10);
   }
-  const ships = new Map(toFleet(profiles).profiles.map((ship) => [ship.hull, ship]));
+  const ships = new Map(allProfiles.map((ship) => [ship.hull, ship]));
   assert.ok(shipMatches(ships.get('CVN-73'), 'George Washington'));
   const named = searchRecords(records, { query: 'George Washington' }, new Map(), ships);
   assert.ok(named.length > 0 && named.every(({ hull }) => hull === 'CVN-73'));

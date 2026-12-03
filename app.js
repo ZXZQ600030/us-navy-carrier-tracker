@@ -4,91 +4,77 @@ import { loadDataset } from './data-loader.mjs';
 
 const copy = {
   zh: {
-    skip: '跳至主要内容', navOverview: '态势总览', navFleet: '舰队档案', navLabel: '页面导航',
-    navHistory: '历史资料', navUpdates: '更新日志',
-    demo: '演示数据', title: '美国海军航母监测', subtitle: '查询航母历史档案、公开资料核验情况与部署区域演示。',
-    snapshot: '历史名录快照', all: '全部', total: '快照舰艇总数', deployed: '部署中', training: '训练中',
-    maintenance: '维护中', port: '在港', unknown: '状态未知', metricLabel: '舰队状态统计（演示）',
-    mapTitle: '全球态势地图', mapSubtitle: '仅展示历史时期的概略区域示例。',
+    skip: '跳至主要内容', navOverview: '首页', navFleet: '舰队档案', navLabel: '页面导航',
+    navHistory: '历史资料',
+    demo: '演示数据', title: '美国海军航母监测',
+    fleetScale: '基础舰队规模', fleetSize: (count) => `${count} 艘`, 'fleet-config': '基础舰队配置',
+    all: '全部', deployed: '部署中', training: '训练中',
+    maintenance: '维护中', port: '在港', unknown: '状态未知',
+    mapTitle: '全球态势地图',
     mapLabel: '全球历史部署区域演示地图', resetMap: '重置视图', regionTitle: '历史区域示例',
-    regionHint: '选择区域以查看地图。', regionNote: '区域为模拟示意，与具体舰艇无关联。',
+    regionNote: '区域为模拟示意，与具体舰艇无关联。',
     pacific: '太平洋', atlantic: '大西洋', indian: '印度洋', zoomIn: '放大地图', zoomOut: '缩小地图',
-    fleetTitle: '舰队档案', fleetSubtitle: '浏览历史舰艇档案。筛选依据为模拟状态。', filterLabel: '按状态筛选',
+    fleetTitle: '舰队档案', filterLabel: '按状态筛选',
     tableTitle: '舰艇汇总表', hull: '舷号', shipName: '舰名', class: '舰级', homePort: '母港',
     commissioned: '服役日期', status: '演示状态', demoDate: '演示状态日期',
     nimitz: '尼米兹级', ford: '杰拉尔德·R·福特级',
-    notesTitle: '数据说明',
-    notes: '历史快照是舰艇档案的底稿。已核实字段附来源日期，其余字段及当前正式现役名录显示为待核实。状态筛选和地图区域使用演示数据。',
-    nvr: '美国海军舰艇登记册', close: '关闭详情',
+    close: '关闭详情',
     detailNote: '正式服役情况与演示状态分开显示。展开逐项记录可查看核实日期和来源。',
     results: (shown, total) => `显示 ${shown} / ${total} 艘`,
     empty: '此状态下暂无舰艇。',
     mapFailed: '地图组件暂不可用。', unavailable: '暂不可用',
     loadNotice: (items) => `部分资料暂不可用（${items}）。可继续查看已加载的内容。`,
     basemap: '地图底图', 'history-regions': '地图区域', profiles: '舰艇档案',
-    'public-history': '历史记录', sources: '来源目录', updates: '更新日志',
+    'public-history': '历史记录', sources: '来源目录',
     'archive-status': '数据库更新时间'
   },
   en: {
-    skip: 'Skip to content', navOverview: 'Overview', navFleet: 'Fleet', navLabel: 'Page navigation',
-    navHistory: 'History', navUpdates: 'Updates',
-    demo: 'Demo data', title: 'U.S. Navy Carrier Tracker', subtitle: 'Explore historical carrier profiles, source verification, and illustrative deployment regions.',
-    snapshot: 'Historical roster', all: 'All', total: 'Ships in snapshot', deployed: 'Deployed', training: 'Training',
-    maintenance: 'Maintenance', port: 'In port', unknown: 'Unknown', metricLabel: 'Fleet status counts (demo)',
-    mapTitle: 'Global overview map', mapSubtitle: 'Illustrative broad regions for historical periods.',
+    skip: 'Skip to content', navOverview: 'Home', navFleet: 'Fleet', navLabel: 'Page navigation',
+    navHistory: 'History',
+    demo: 'Demo data', title: 'U.S. Navy Carrier Tracker',
+    fleetScale: 'Base fleet size', fleetSize: (count) => `${count} carriers`, 'fleet-config': 'base fleet configuration',
+    all: 'All', deployed: 'Deployed', training: 'Training',
+    maintenance: 'Maintenance', port: 'In port', unknown: 'Unknown',
+    mapTitle: 'Global overview map',
     mapLabel: 'Illustrative world map of historical deployment regions', resetMap: 'Reset view', regionTitle: 'Historical region examples',
-    regionHint: 'Select a region to focus the map.', regionNote: 'Regions are simulated and unlinked to individual ships.',
+    regionNote: 'Regions are simulated and unlinked to individual ships.',
     pacific: 'PACIFIC OCEAN', atlantic: 'ATLANTIC OCEAN', indian: 'INDIAN OCEAN', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
-    fleetTitle: 'Fleet profiles', fleetSubtitle: 'Browse historical profiles. Filters use simulated statuses.', filterLabel: 'Filter by status',
+    fleetTitle: 'Fleet profiles', filterLabel: 'Filter by status',
     tableTitle: 'Fleet summary', hull: 'Hull number', shipName: 'Ship name', class: 'Class', homePort: 'Home port',
     commissioned: 'Commissioned', status: 'Demo status', demoDate: 'Demo status date',
     nimitz: 'Nimitz class', ford: 'Gerald R. Ford class',
-    notesTitle: 'Data notes',
-    notes: 'Profiles start from a historical roster. Verified fields show their source dates. Remaining fields and the official current roster are pending verification. Status filters and map regions use demo data.',
-    nvr: 'U.S. Naval Vessel Register', close: 'Close details',
+    close: 'Close details',
     detailNote: 'Commissioning status and demo status are listed separately. Expand the field records for sources and verification dates.',
     results: (shown, total) => `Showing ${shown} of ${total} carriers`,
     empty: 'No carriers have this status.',
     mapFailed: 'The map component is unavailable.', unavailable: 'Unavailable',
     loadNotice: (items) => `Some content is unavailable (${items}). Loaded sections remain accessible.`,
     basemap: 'basemap', 'history-regions': 'map regions', profiles: 'ship profiles',
-    'public-history': 'historical records', sources: 'source catalogue', updates: 'update log',
+    'public-history': 'historical records', sources: 'source catalogue',
     'archive-status': 'database timestamps'
   }
 };
 
 const publicCopy = {
   zh: {
-    subtitle: '查阅有来源的舰艇档案及已结束的公开历史活动。',
-    demoMode: '演示模式', researchMode: '返回研究版', rosterTotal: '有日期名录', historyTotal: '核验历史记录',
-    metricLabel: '档案与历史资料统计', empty: '没有符合舰名或舷号的档案。',
-    historyCovered: '历史记录覆盖舰艇', portTotal: '有母港来源的档案', filterShip: '舰名或舷号',
+    empty: '没有符合舰名或舷号的档案。', filterShip: '舰名或舷号',
     activityKind: '历史活动类型', mapTitle: '历史活动地图',
-    mapSubtitle: '每舰显示最近一条已核验历史区域。事件结束和报道发布均须满 90 天。', mapLabel: '全球历史活动地图',
-    regionTitle: '有历史区域的舰艇', regionHint: '选择舰艇可查看历史资料。',
-    regionNote: '图标仅标示历史概略区域，不代表精确或当前位置。',
+    regionTitle: '有历史区域的舰艇',
+    regionNote: '图标为历史概略区域示意。',
     affiliation: '公开行政隶属', deploymentPeriod: '已结束部署起止日期',
     noMapRegions: '这些筛选条件下暂无有依据的地图区域。', regionCount: (count) => `${count} 条历史记录`,
-    notes: '服役档案以逐项来源日期为准。地图和历史活动仅覆盖已结束的公开事件。',
-    fleetSubtitle: '部分中文译名待核实。来源与核验记录见舰艇详情。',
     detailNote: '展开可查看逐项资料的核验依据。',
     shipOnMap: '查看该舰历史', translationPending: '中文译名待核实',
     deployment: '已结束部署', maintenance: '历史维护', overhaul: '大修里程碑', exercise: '历史演训',
     ceremony: '历史典礼', portVisit: '历史访问', transition: '历史换舰交接'
   },
   en: {
-    subtitle: 'Explore sourced carrier profiles and completed public historical activities.',
-    demoMode: 'Demo mode', researchMode: 'Back to research', rosterTotal: 'Dated roster', historyTotal: 'Verified historical records',
-    metricLabel: 'Profile and history totals', empty: 'No carrier profiles match this name or hull number.',
-    historyCovered: 'Ships with historical records', portTotal: 'Profiles with home port sources', filterShip: 'Ship name or hull number',
+    empty: 'No carrier profiles match this name or hull number.', filterShip: 'Ship name or hull number',
     activityKind: 'Historical activity type', mapTitle: 'Historical activity map',
-    mapSubtitle: 'Latest verified region per ship, at least 90 days after both the event ended and the report was published.', mapLabel: 'Global historical activity map',
-    regionTitle: 'Ships with dated regions', regionHint: 'Select a ship to review its historical record.',
-    regionNote: 'Symbols show broad historical regions. They do not indicate precise or current positions.',
+    regionTitle: 'Ships with dated regions',
+    regionNote: 'Markers indicate approximate historical regions.',
     affiliation: 'Public administrative affiliation', deploymentPeriod: 'Completed deployment dates',
     noMapRegions: 'There are no sourced map regions for these filters.', regionCount: (count) => `${count} historical records`,
-    notes: 'Service records apply as of the cited dates. The map and timeline cover completed public events.',
-    fleetSubtitle: 'Some Chinese names await verification. Open a ship profile for sources and evidence.',
     detailNote: 'Expand the evidence for individual fields.',
     shipOnMap: 'View ship history', translationPending: 'Chinese name pending verification',
     deployment: 'Completed deployment', maintenance: 'Historical maintenance', overhaul: 'Overhaul milestone', exercise: 'Historical exercise',
@@ -99,11 +85,7 @@ const publicCopy = {
 const icons = {
   ship: '<path d="M3 13h18l-3 5H6l-3-5Zm4 0V9h10v4M12 9V5m0 0h3M3 21c2 0 2-1 4-1s2 1 5 1 3-1 5-1 2 1 4 1"/>',
   carrier: '<path d="M2 11h20l-3.5 6H5.5L2 11Zm4.5 0v-2h10m-3 0V6H17v3M3 20h18"/>',
-  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
   target: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
-  tool: '<path d="M20 6a5 5 0 0 1-6 6l-7 7a2 2 0 0 1-3-3l7-7a5 5 0 0 1 6-6l-3 3 3 3 3-3Z"/>',
-  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13m-4-9h8M4 14a8 6 0 0 0 16 0M4 14v3m16-3v3"/>',
-  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.3 1-1.7 1.3-1.7 2.7m0 2.8v.1"/>',
   calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16m-4-6v4M8 4v4"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.7" ry="8.5"/><path d="M3.5 12h17"/>',
   area: '<rect x="5" y="6" width="14" height="12" rx="3" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="1.5"/>',
@@ -114,7 +96,7 @@ const icons = {
   download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>'
 };
 
-const statuses = { all: 'ship', deployed: 'compass', training: 'target', maintenance: 'tool', port: 'anchor', unknown: 'help' };
+const statuses = ['all', 'deployed', 'training', 'maintenance', 'port', 'unknown'];
 const select = (selector) => document.querySelector(selector);
 const dialog = select('#ship-dialog');
 const mapElement = select('#map');
@@ -126,7 +108,9 @@ const demoMode = new URLSearchParams(location.search).get('mode') === 'demo';
 let allHistory;
 let regionCatalogue = {};
 let historySources = new Map();
-let visibleHistory = [];
+let fleetConfig;
+let archiveStatus;
+let basemap;
 let language = 'zh';
 let activeFilter = 'all';
 let activeActivity = 'all';
@@ -165,29 +149,24 @@ function statusPill(status) {
   return `<span class="status-pill tone-${status}"><span class="signal"></span>${t(status)}</span>`;
 }
 
-function renderMetrics() {
-  const demoCounts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
-  const confirmedPorts = fleetData?.fleet.filter(({ fields }) => fields.homePort.state === 'verified').length;
-  demoCounts.all = fleetData?.fleet.length;
-  if (demoMode && fleetData) for (const ship of fleetData.fleet) demoCounts[ship.demoStatus] += 1;
-  const metrics = demoMode
-    ? Object.entries(statuses).map(([status, symbol]) => [status, status === 'all' ? 'total' : status, symbol, fleetData ? demoCounts[status] : undefined])
-    : [
-        ['all', 'rosterTotal', 'ship', fleetData?.fleet.length],
-        ['all', 'portTotal', 'anchor', confirmedPorts],
-        ['all', 'historyTotal', 'calendar', allHistory?.length],
-        ['all', 'historyCovered', 'globe', allHistory && new Set(allHistory.map(({ hull }) => hull).filter(Boolean)).size]
-      ];
-  select('#metrics').innerHTML = metrics.map(([status, label, symbol, count]) => `
-    <div class="metric tone-${status}" data-metric="${status}">
-      <div class="metric-label"><span>${t(label)}</span><span class="metric-icon">${icon(symbol)}</span></div>
-      <strong class="metric-value"${count == null ? ` aria-label="${t('unavailable')}"` : ''}>${count ?? '—'}</strong>
-    </div>`).join('');
+function renderOverview() {
+  select('#fleet-scale').textContent = fleetConfig ? t('fleetSize')(fleetConfig.hulls.length) : '—';
+  const updated = select('#overview-updated');
+  if (!archiveStatus) {
+    updated.textContent = '—';
+    return;
+  }
+  const value = document.createElement('time');
+  value.dateTime = archiveStatus.databaseUpdatedAt;
+  value.textContent = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', {
+    dateStyle: 'medium', timeZone: 'Asia/Shanghai'
+  }).format(new Date(value.dateTime));
+  updated.replaceChildren(value);
 }
 
 function renderFilters() {
   if (!demoMode || !fleetData) return;
-  select('#filters').innerHTML = Object.keys(statuses).map((status) => `
+  select('#filters').innerHTML = statuses.map((status) => `
     <button type="button" data-filter="${status}" class="filter tone-${status}" aria-pressed="${status === activeFilter}">
       ${status === 'all' ? '' : '<span class="signal"></span>'}${t(status)}
     </button>`).join('');
@@ -195,7 +174,8 @@ function renderFilters() {
 
 function renderFleet() {
   const ships = matchingShips().filter((ship) => !demoMode || activeFilter === 'all' || ship.demoStatus === activeFilter);
-  const emptyText = t(fleetData ? 'empty' : 'unavailable');
+  const emptyText = t(fleetData && (demoMode || fleetConfig) ? 'empty' : 'unavailable');
+  select('.fleet-toolbar').hidden = !demoMode && !select('#ship-filter').value.trim();
   select('#result-count').textContent = fleetData ? t('results')(ships.length, fleetData.fleet.length) : '';
   select('#fleet-cards').innerHTML = ships.map((ship) => `
     <article class="ship-card">
@@ -249,7 +229,8 @@ function formatPeriod(period) {
 
 function displayedMapItems() {
   if (demoMode) return fleetData?.regions.map((region) => ({ id: region.id, region })) ?? [];
-  return historicalMarkers(visibleHistory, regionCatalogue, historySources)
+  const records = filteredHistory().filter(({ hull }) => !fleetConfig || fleetConfig.hulls.includes(hull));
+  return historicalMarkers(records, regionCatalogue, historySources)
     .map((record) => ({ id: record.hull, region: regionCatalogue[record.mapRegionId], record }));
 }
 
@@ -404,7 +385,6 @@ function renderLanguage() {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   });
   select('.primary-nav').setAttribute('aria-label', t('navLabel'));
-  select('#metrics').setAttribute('aria-label', t('metricLabel'));
   select('#filters').hidden = !demoMode;
   select('#filters').setAttribute('aria-label', t('filterLabel'));
   mapElement.setAttribute('aria-label', t('mapLabel'));
@@ -413,10 +393,10 @@ function renderLanguage() {
     `<option value="${kind}" ${kind === activeActivity ? 'selected' : ''}>${t(kind)}</option>`).join('');
   select('#ship-options').innerHTML = (fleetData?.fleet ?? []).map((ship) =>
     `<option value="${escapeHtml(ship.hull)}">${escapeHtml(ship.name[language] ?? '')}</option>`).join('');
-  select('#mode-link').textContent = t(demoMode ? 'researchMode' : 'demoMode');
-  renderMetrics();
+  renderOverview();
   renderFilters();
   renderFleet();
+  refreshMap();
   research?.render(language);
   translateMap();
 }
@@ -466,6 +446,7 @@ function applyPublicFilters() {
   if (demoMode) return;
   activeActivity = select('#activity-filter').value;
   renderFleet();
+  refreshMap();
   research?.refreshHistory();
 }
 
@@ -484,30 +465,67 @@ document.addEventListener('click', (event) => {
     select('#ship-filter').value = filter.dataset.filterHull;
     select('#activity-filter').value = 'all';
     applyPublicFilters();
-    select('#historical-map').scrollIntoView();
+    showMap();
   }
   if (historyButton && !demoMode) {
-    const record = visibleHistory.find(({ id }) => id === historyButton.dataset.historyRecord);
+    const record = allHistory?.find(({ id }) => id === historyButton.dataset.historyRecord);
     if (!record || !hasMapEvidence(record, regionCatalogue, historySources)) return;
-    select('#historical-map').scrollIntoView();
-    openMapItem({ record, region: regionCatalogue[record.mapRegionId] }, historyButton);
+    showMap();
+    openMapItem({ record, region: regionCatalogue[record.mapRegionId] }, select('#ship-filter'));
   }
 });
 
 select('#demo-badge').hidden = !demoMode;
-select('#mode-link').href = demoMode ? '?' : '?mode=demo';
 select('#map-filters').hidden = demoMode;
 document.documentElement.classList.toggle('demo-mode', demoMode);
 
 resetMap.addEventListener('click', resetView);
 
+function showMap() {
+  if (location.hash === '#history') {
+    location.hash = '#historical-map';
+    updateNavigation();
+  }
+  select('#historical-map').scrollIntoView();
+}
+
 function updateNavigation() {
-  const section = window.location.hash === '#sources' ? '#updates' : window.location.hash;
-  const current = ['#fleet', '#history', '#updates'].includes(section) ? section : '#overview';
+  const section = location.hash;
+  const historyView = section === '#history';
+  const returningHome = select('#historical-map').hidden && !historyView;
+  for (const selector of ['#overview', '#historical-map', '#fleet']) select(selector).hidden = historyView;
+  select('#history').hidden = !historyView;
+
+  if (returningHome) {
+    map?.invalidateSize();
+    ensureMap();
+  }
+  if (historyView || returningHome) (document.getElementById(section.slice(1)) ?? select('#main')).scrollIntoView();
+
+  const current = ['#fleet', '#history'].includes(section) ? section : '#overview';
   select('.primary-nav').querySelectorAll('a').forEach((link) => {
     if (link.hash === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+}
+
+function ensureMap() {
+  if (map || mapFailed || basemap === undefined || select('#historical-map').hidden) return;
+  try {
+    if (typeof L === 'undefined') throw new Error('Leaflet script did not load');
+    initializeMap(basemap);
+    refreshMap();
+    translateMap();
+  } catch (error) {
+    console.error(error);
+    map?.remove();
+    map = undefined;
+    mapItems.clear();
+    resetMap.disabled = true;
+    mapFailed = true;
+    renderErrors();
+    refreshMap();
+  }
 }
 
 window.addEventListener('hashchange', updateNavigation);
@@ -516,7 +534,7 @@ updateNavigation();
 async function initialize() {
   // The standalone build defines this lexical constant in the same script as the app.
   const embedded = typeof carrierPreviewData === 'undefined' ? null : carrierPreviewData;
-  const names = ['profiles', 'public-history', 'sources', 'updates', 'archive-status', 'history-regions', 'basemap'];
+  const names = ['profiles', 'fleet-config', 'public-history', 'sources', 'archive-status', 'history-regions', 'basemap'];
   if (demoMode) names.push('demo');
   const data = Object.fromEntries(await Promise.all(names.map(async (name) => {
     try {
@@ -532,28 +550,17 @@ async function initialize() {
   regionCatalogue = data['history-regions'] ?? {};
   historySources = new Map((catalogue?.sources ?? []).map((source) => [source.id, source]));
   allHistory = history ? publicRecords(history) : undefined;
-  fleetData = archive && (!demoMode || demo) ? toFleet(archive, demo) : undefined;
+  fleetConfig = data['fleet-config'];
+  archiveStatus = data['archive-status'];
+  fleetData = archive && (!demoMode || demo) ? toFleet(archive, demo, fleetConfig) : undefined;
   research = createResearch({
-    archive, history, catalogue, log: data.updates, archiveStatus: data['archive-status'],
+    archive, history, catalogue, archiveStatus, fleetConfig,
     regions: demo?.regions, demoMode, ships: fleetData?.fleet ?? [], profileShips: fleetData?.profiles ?? [], filteredHistory,
-    hasRegion: (record) => hasMapEvidence(record, regionCatalogue, historySources),
-    onHistoryResults(records) {
-      visibleHistory = records;
-      refreshMap();
-    }
+    hasRegion: (record) => hasMapEvidence(record, regionCatalogue, historySources)
   }, { t, escapeHtml, time });
 
-  try {
-    if (typeof L === 'undefined') throw new Error('Leaflet script did not load');
-    initializeMap(data.basemap);
-  } catch (error) {
-    console.error(error);
-    map?.remove();
-    map = undefined;
-    mapItems.clear();
-    resetMap.disabled = true;
-    mapFailed = true;
-  }
+  basemap = data.basemap;
+  ensureMap();
   renderLanguage();
 }
 
