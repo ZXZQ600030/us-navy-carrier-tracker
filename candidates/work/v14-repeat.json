@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "profileUpdates": [],
+  "historyRecords": [
+    {
+      "hull": "CVN-68",
+      "titleZh": "尼米兹号完成维修后首场综合评估演练",
+      "titleEn": "Nimitz completes its first post-maintenance evaluation exercise",
+      "regionZh": "太平洋",
+      "regionEn": "Pacific Ocean",
+      "eventDate": "2024-09-27",
+      "eventEndDate": null,
+      "reportDate": "2024-10-14",
+      "sourceId": "dvids",
+      "originalUrl": "https://www.dvidshub.net/news/482290/nimitz-passes-final-evaluation-problem",
+      "checkedOn": "2026-12-02",
+      "reviewState": "pending",
+      "evidenceNote": "首段给出9月27日及太平洋。Date Taken 为10月1日，Date Posted 为10月14日。",
+      "activityType": "exercise",
+      "mapRegionId": null,
+      "affiliationZh": null,
+      "affiliationEn": null,
+      "affiliationUrl": null
+    }
+  ],
+  "rosterUpdates": []
+}
