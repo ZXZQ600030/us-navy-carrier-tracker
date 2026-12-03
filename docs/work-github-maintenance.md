@@ -2,7 +2,7 @@
 
 Work 整理公开资料并交付 V2 JSON。GitHub Actions 校验候选文件并生成差异。管理员审阅原始证据，批准后由 Actions 生成独立的数据分支。管理员合并该分支的入库 PR 后，现有 GitHub Pages 会按 `main` 的更新自动部署。
 
-当前 V1.4 验收使用 `v1.1-verified-data`。合并 PR #2 前，以下步骤的目标分支均选 `v1.1-verified-data`。V1.4 经批准上线后，日常使用 `main`。本文中的 PR 合并是日常发布步骤，V1.4 验收期间无需合并。
+当前 V1.4 验收使用 `v1.1-verified-data`。合并 PR #2 前，目标分支选 `v1.1-verified-data`，用 **Run workflow** 手动校验。默认分支取得新版工作流后，候选 PR 才会自动触发校验。V1.4 经批准上线后，日常使用 `main`。本文中的 PR 合并是日常发布步骤，V1.4 验收期间无需合并。
 
 ## 1. 提交候选包
 
@@ -12,7 +12,7 @@ Work 整理公开资料并交付 V2 JSON。GitHub Actions 校验候选文件并�
 2. 进入 `candidates/work/`，点击 **Add file → Upload files**，上传一个小写文件名的 V2 JSON，大小不超过 2 MB。每批只新增此文件。候选包会出现在 GitHub 仓库中，上传前请删除个人联系方式、凭据和非公开资料。
 3. 从候选分支创建 PR，**base** 选当前目标分支。这个 PR 用于查看 Work 的原始输入，可在入库后关闭。
 
-如果 Work 的连接器具备仓库写入能力，可以由 Work 完成以上三步。只有读取或分析能力时，由管理员按上述步骤手动上传即可。
+ChatGPT 的内置 GitHub 连接器用于读取仓库。使用该连接器时，由管理员按上述步骤上传。如果 Work 另有授权的 GitHub 写入工具，可以由 Work 完成以上三步。[ChatGPT GitHub 连接器说明](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)
 
 ## 2. 查看自动校验和差异
 
