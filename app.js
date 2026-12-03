@@ -60,11 +60,12 @@ const publicCopy = {
     empty: '没有符合舰名或舷号的档案。', filterShip: '舰名或舷号',
     activityKind: '历史活动类型', mapTitle: '历史活动地图',
     regionTitle: '有历史区域的舰艇',
-    regionNote: '图标为历史概略区域示意。',
+    regionNote: '图标仅展示最近获批 Work 批次提及舰艇的历史概略区域。',
     affiliation: '公开行政隶属', deploymentPeriod: '已结束部署起止日期',
     noMapRegions: '这些筛选条件下暂无有依据的地图区域。', regionCount: (count) => `${count} 条历史记录`,
     detailNote: '展开可查看逐项资料的核验依据。',
-    mapRecordStatus: '历史地图状态', noMappedDeployment: '未部署（暂无符合条件的历史区域）',
+    mapRecordStatus: 'Work 批次地图分组', mappedDeployment: '部署中', noMappedDeployment: '未部署',
+    mapStatusNote: '状态仅用于 Work 批次的历史地图分组。', noWorkBatch: '暂无获批的 Work 批次。',
     shipOnMap: '查看该舰历史', translationPending: '中文译名待核实',
     deployment: '已结束部署', maintenance: '历史维护', overhaul: '大修里程碑', exercise: '历史演训',
     ceremony: '历史典礼', portVisit: '历史访问', transition: '历史换舰交接'
@@ -73,11 +74,12 @@ const publicCopy = {
     empty: 'No carrier profiles match this name or hull number.', filterShip: 'Ship name or hull number',
     activityKind: 'Historical activity type', mapTitle: 'Historical activity map',
     regionTitle: 'Ships with dated regions',
-    regionNote: 'Markers indicate approximate historical regions.',
+    regionNote: 'Markers show approximate historical regions for ships named in the latest approved Work batch.',
     affiliation: 'Public administrative affiliation', deploymentPeriod: 'Completed deployment dates',
     noMapRegions: 'There are no sourced map regions for these filters.', regionCount: (count) => `${count} historical records`,
     detailNote: 'Expand the evidence for individual fields.',
-    mapRecordStatus: 'Historical map status', noMappedDeployment: 'Not mapped (no eligible historical region)',
+    mapRecordStatus: 'Work batch map group', mappedDeployment: 'Deployed', noMappedDeployment: 'Not deployed',
+    mapStatusNote: 'These statuses group ships on the historical map for the Work batch.', noWorkBatch: 'No approved Work batch yet.',
     shipOnMap: 'View ship history', translationPending: 'Chinese name pending verification',
     deployment: 'Completed deployment', maintenance: 'Historical maintenance', overhaul: 'Overhaul milestone', exercise: 'Historical exercise',
     ceremony: 'Historical ceremony', portVisit: 'Historical port call', transition: 'Historical carrier handover'
@@ -112,6 +114,7 @@ let regionCatalogue = {};
 let historySources = new Map();
 let fleetConfig;
 let archiveStatus;
+let workMapHulls;
 let basemap;
 let language = 'zh';
 let activeFilter = 'all';
@@ -206,16 +209,26 @@ function portCell(ship) {
   return escapeHtml(ship.fields.homePort.state === 'verified' ? ship.homePort?.[language] ?? t('missing') : t('pending'));
 }
 
+function canMapShip(hull) {
+  return workMapHulls?.has(hull) && fleetConfig?.hulls.includes(hull);
+}
+
+function shipMapStatus(hull) {
+  if (!workMapHulls) return null;
+  if (!workMapHulls.has(hull)) return 'noMappedDeployment';
+  if (!allHistory || failedDatasets.has('history-regions') || failedDatasets.has('sources')) return 'unavailable';
+  return allHistory.some((record) => record.hull === hull && hasMapEvidence(record, regionCatalogue, historySources))
+    ? 'mappedDeployment' : 'pending';
+}
+
 function renderDetail(ship) {
+  const mapStatus = demoMode ? null : shipMapStatus(ship.hull);
   const particulars = [
     ['class', t(ship.class) ?? t('missing')], ['homePort', portCell(ship)],
     ['commissioned', time(ship.commissioned)],
     ...(demoMode ? [['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]] : [])
   ];
-  if (!demoMode && allHistory && !failedDatasets.has('history-regions') && !failedDatasets.has('sources') &&
-      !allHistory.some((record) => record.hull === ship.hull && hasMapEvidence(record, regionCatalogue, historySources))) {
-    particulars.push(['mapRecordStatus', t('noMappedDeployment')]);
-  }
+  if (mapStatus) particulars.push(['mapRecordStatus', t(mapStatus)]);
   select('#ship-detail').innerHTML = `
     <div class="hull">${escapeHtml(ship.hull)}</div>
     <h2 id="detail-title">${shipName(ship, language)}</h2>
@@ -223,9 +236,10 @@ function renderDetail(ship) {
     <dl class="detail-list">
       ${particulars.map(([key, value]) => `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`).join('')}
     </dl>
+    ${mapStatus ? `<p class="detail-note">${t('mapStatusNote')}</p>` : ''}
     <p class="detail-note">${t('detailNote')}</p>
     ${!demoMode && ship.fields.nameZh.state === 'pending' ? `<p class="detail-note">${t('translationPending')}</p>` : ''}
-    ${!demoMode ? `<button class="control" type="button" data-filter-hull="${escapeHtml(ship.hull)}">${t('shipOnMap')}</button>` : ''}
+    ${mapStatus === 'mappedDeployment' ? `<button class="control" type="button" data-filter-hull="${escapeHtml(ship.hull)}">${t('shipOnMap')}</button>` : ''}
     ${renderEvidence(ship, fleetData.freshnessDays, { t, escapeHtml, time })}`;
 }
 
@@ -235,7 +249,7 @@ function formatPeriod(period) {
 
 function displayedMapItems() {
   if (demoMode) return fleetData?.regions.map((region) => ({ id: region.id, region })) ?? [];
-  const records = filteredHistory().filter(({ hull }) => !fleetConfig || fleetConfig.hulls.includes(hull));
+  const records = filteredHistory().filter(({ hull }) => canMapShip(hull));
   return historicalMarkers(records, regionCatalogue, historySources)
     .map((record) => ({ id: record.hull, region: regionCatalogue[record.mapRegionId], record }));
 }
@@ -250,6 +264,7 @@ function mapRecordDetails({ record, region }) {
   const affiliation = record.administrativeAffiliation;
   const source = historySources.get(record.sourceId);
   const details = [
+    ['mapRecordStatus', t('mappedDeployment')],
     ['region', escapeHtml(region.name[language])],
     ['activityKind', t(record.activityType) ?? t('missing')],
     ...(record.activityType === 'deployment' && record.eventEndDate ? [
@@ -280,7 +295,8 @@ function renderMapList(items) {
       <span class="region-chevron">${icon('chevron')}</span>
     </button>`;
   }).join('') || `<p class="map-empty">${t(
-    (demoMode ? ['demo'] : ['public-history', 'history-regions', 'sources']).some((key) => failedDatasets.has(key)) ? 'unavailable' : 'noMapRegions'
+    (demoMode ? ['demo'] : ['public-history', 'history-regions', 'sources', 'archive-status', 'fleet-config'])
+      .some((key) => failedDatasets.has(key)) ? 'unavailable' : !demoMode && !workMapHulls ? 'noWorkBatch' : 'noMapRegions'
   )}</p>`;
 }
 
@@ -475,7 +491,7 @@ document.addEventListener('click', (event) => {
   }
   if (historyButton && !demoMode) {
     const record = allHistory?.find(({ id }) => id === historyButton.dataset.historyRecord);
-    if (!record || !hasMapEvidence(record, regionCatalogue, historySources)) return;
+    if (!record || !canMapShip(record.hull) || !hasMapEvidence(record, regionCatalogue, historySources)) return;
     showMap();
     openMapItem({ record, region: regionCatalogue[record.mapRegionId] }, select('#ship-filter'));
   }
@@ -558,11 +574,12 @@ async function initialize() {
   allHistory = history ? publicRecords(history) : undefined;
   fleetConfig = data['fleet-config'];
   archiveStatus = data['archive-status'];
+  workMapHulls = archiveStatus?.latestWorkBatch ? new Set(archiveStatus.latestWorkBatch.hulls) : undefined;
   fleetData = archive && (!demoMode || demo) ? toFleet(archive, demo, fleetConfig) : undefined;
   research = createResearch({
     archive, history, catalogue, archiveStatus, fleetConfig,
     regions: demo?.regions, demoMode, ships: fleetData?.fleet ?? [], profileShips: fleetData?.profiles ?? [], filteredHistory,
-    hasRegion: (record) => hasMapEvidence(record, regionCatalogue, historySources)
+    hasRegion: (record) => canMapShip(record.hull) && hasMapEvidence(record, regionCatalogue, historySources)
   }, { t, escapeHtml, time });
 
   basemap = data.basemap;

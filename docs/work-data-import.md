@@ -48,4 +48,4 @@ python3 -B scripts/exchange_data.py rollback FULL_GIT_SHA \
 python3 -B scripts/exchange_data.py check-stage /tmp/work-restored
 ```
 
-这会从指定提交恢复舰艇档案和历史记录，生成新的数据库日期和回退日志，并保留云端任务时间。按导入步骤一次提交四份 JSON，代码和 Git 历史仍可追溯。基础舰队配置如需恢复，单独审核有效的 Git 版本。只恢复旧 Actions 历史库的方式仍见 [云端归档说明](cloud-archive.md)。
+这会从指定提交恢复舰艇档案、历史记录和 Work 批次地图范围，生成新的数据库日期和回退日志，并保留云端任务时间。按导入步骤一次提交四份 JSON，代码和 Git 历史仍可追溯。基础舰队配置如需恢复，单独审核有效的 Git 版本。只恢复旧 Actions 历史库的方式仍见 [云端归档说明](cloud-archive.md)。

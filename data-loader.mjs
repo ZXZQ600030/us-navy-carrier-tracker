@@ -22,7 +22,11 @@ const validators = {
   updates: (data) => Array.isArray(data.entries) &&
     data.entries.every((entry) => isDate(entry?.date) && Array.isArray(entry.sourceIds)),
   'archive-status': (data) => isDate(data.databaseUpdatedAt) &&
-    (data.lastSuccessfulRun == null || isDate(data.lastSuccessfulRun.finishedAt)),
+    (data.lastSuccessfulRun == null || isDate(data.lastSuccessfulRun.finishedAt)) &&
+    (data.latestWorkBatch == null || (isObject(data.latestWorkBatch) &&
+      typeof data.latestWorkBatch.digest === 'string' && /^[0-9a-f]{64}$/.test(data.latestWorkBatch.digest) &&
+      Array.isArray(data.latestWorkBatch.hulls) && new Set(data.latestWorkBatch.hulls).size === data.latestWorkBatch.hulls.length &&
+      data.latestWorkBatch.hulls.every((hull) => typeof hull === 'string' && /^CVN-[1-9][0-9]{1,2}$/.test(hull)))),
   'history-regions': (data) => Object.values(data).every((region) => isBilingual(region?.name) &&
     Array.isArray(region.bounds) && region.bounds.length === 2 && region.bounds.every((corner) =>
       Array.isArray(corner) && corner.length === 2 && corner.every(Number.isFinite))),

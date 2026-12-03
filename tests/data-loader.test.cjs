@@ -27,3 +27,12 @@ test('network data reports the relative asset path for HTTP, JSON and schema fai
   await assert.rejects(loadDataset('updates', { fetchResource: fetchResource(Response.json({ entries: [{}] })) }),
     /updates\.json: Invalid dataset structure/);
 });
+
+test('map scope accepts legacy data without a batch but rejects malformed scope', async () => {
+  const { loadDataset } = await import('../data-loader.mjs');
+  const { latestWorkBatch, ...legacy } = require('../data/archive-status.json');
+  await loadDataset('archive-status', { embedded: { 'archive-status': legacy } });
+  await assert.rejects(loadDataset('archive-status', {
+    embedded: { 'archive-status': { ...legacy, latestWorkBatch: { ...latestWorkBatch, hulls: ['CVN-68', 'CVN-68'] } } }
+  }), /Invalid dataset structure/);
+});

@@ -2,10 +2,11 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+import json
 import subprocess
 import unittest
 
-from test_exchange import AT, NOW, exchange, history_row, packet
+from test_exchange import AT, NOW, exchange, history_row, packet, research_row
 from work_candidates import plan, prepare
 
 
@@ -50,6 +51,8 @@ class WorkCandidateTest(unittest.TestCase):
         report, *_ = plan(self.root, candidate, AT, "validation-only")
         self.assertEqual(report["status"], "ready")
         self.assertEqual(report["newHistory"][0]["hull"], "CVN-73")
+        self.assertEqual(report["mapHulls"], ["CVN-73"])
+        self.assertIn("CVN-68", report["previousMapHulls"])
         with self.assertRaisesRegex(ValueError, "digest differs"):
             prepare(self.root, candidate, self.base, "0" * 64, "review-test", AT, self.output)
         with patch("work_candidates.write_json", side_effect=OSError("audit write interrupted")):
@@ -69,6 +72,7 @@ class WorkCandidateTest(unittest.TestCase):
         current = exchange.read_database(self.root)
         self.assertEqual(len(current["public-history.json"]["records"]),
                          len(self.old["public-history.json"]["records"]) + 1)
+        self.assertEqual(current["archive-status.json"]["latestWorkBatch"]["hulls"], ["CVN-73"])
         self.assertEqual(exchange.rollback(self.root, self.base, current, NOW)["public-history.json"],
                          self.old["public-history.json"])
         with self.assertRaisesRegex(ValueError, "base changed"):
@@ -81,7 +85,10 @@ class WorkCandidateTest(unittest.TestCase):
         ledger = self.root / "archive/work-imports" / audit_path.name
         exchange.write_json(ledger, audit)
         restored = exchange.rollback(self.root, audit["baseSha"], current, NOW)
+        self.assertEqual(restored["archive-status.json"]["latestWorkBatch"],
+                         self.old["archive-status.json"]["latestWorkBatch"])
         exchange.write_json(self.root / "data/public-history.json", restored["public-history.json"])
+        exchange.write_json(self.root / "data/archive-status.json", restored["archive-status.json"])
         self.base = self.commit("Restore earlier data, retain review audit")
         after_rollback, *_ = plan(self.root, self.candidate(), AT, "validation-only")
         self.assertEqual(after_rollback["status"], "no-change")
@@ -94,6 +101,18 @@ class WorkCandidateTest(unittest.TestCase):
         self.commit("Trusted branch advanced")
         with self.assertRaises(subprocess.CalledProcessError):
             plan(self.root, extra, AT, "validation-only")
+
+    def test_scope_only_change_requires_review_without_rewriting_facts(self):
+        ship = next(ship for ship in self.old["profiles.json"]["ships"] if ship["id"] == "CVN-68")
+        field = ship["fields"]["commissioned"]
+        source = {**packet(), "profileUpdates": [research_row("profileUpdates", hull=ship["id"], field="commissioned",
+            value=field["value"], sourceDate=field["asOf"], sourceUrl=field["sourceUrls"][0])]}
+        candidate = self.candidate(raw=json.dumps(source))
+        report, _, after, _ = plan(self.root, candidate, AT, "validation-only")
+        self.assertEqual(report["status"], "ready")
+        self.assertEqual(report["mapHulls"], ["CVN-68"])
+        self.assertEqual(after["profiles.json"], self.old["profiles.json"])
+        self.assertEqual(after["public-history.json"], self.old["public-history.json"])
 
     def test_malformed_or_too_recent_candidate_keeps_database_unchanged(self):
         for row, raw, error in [

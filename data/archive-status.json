@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "databaseUpdatedAt": "2026-12-03T00:56:22Z",
+  "latestWorkBatch": {
+    "digest": "c69e4cd32d525b50250c945fe248382eee6b0ca9eb5ce6115a64a89607d69328",
+    "hulls": ["CVN-68", "CVN-69", "CVN-70", "CVN-71", "CVN-72", "CVN-73", "CVN-74", "CVN-75", "CVN-76", "CVN-77", "CVN-78"]
+  },
   "lastSuccessfulRun": {
     "finishedAt": "2026-12-02T09:26:50Z",
     "mode": "collect",

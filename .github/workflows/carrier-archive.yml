@@ -21,19 +21,20 @@ on:
           - rollback
           - work-validate
           - work-approve
+          - work-rollback
         default: collect
         required: true
       review_digest:
         description: "approve 模式使用的完整候选指纹"
         type: string
       rollback_sha:
-        description: "rollback 模式使用的完整 Git 提交 SHA"
+        description: "rollback 或 work-rollback 用的完整目标版本 SHA"
         type: string
       work_candidate_sha:
         description: "Work 候选提交的完整 SHA"
         type: string
       work_base_sha:
-        description: "work-approve 使用的完整 base_sha"
+        description: "work-approve 用报告中的 base_sha，work-rollback 用当前分支 SHA"
         type: string
       work_packet_digest:
         description: "work-approve 使用的完整 packet_digest"
@@ -154,7 +155,7 @@ jobs:
 
   work-approve:
     if: >-
-      github.event_name == 'workflow_dispatch' && inputs.mode == 'work-approve' &&
+      github.event_name == 'workflow_dispatch' && (inputs.mode == 'work-approve' || inputs.mode == 'work-rollback') &&
       contains(fromJSON('["refs/heads/main","refs/heads/v1.1-verified-data"]'), github.ref)
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -164,24 +165,33 @@ jobs:
       group: work-approve-${{ github.ref }}
       cancel-in-progress: false
     env:
+      WORK_MODE: ${{ inputs.mode }}
       CANDIDATE_SHA: ${{ inputs.work_candidate_sha }}
       BASE_SHA: ${{ inputs.work_base_sha }}
       PACKET_DIGEST: ${{ inputs.work_packet_digest }}
+      ROLLBACK_SHA: ${{ inputs.rollback_sha }}
     steps:
       - name: Require the repository owner to approve
         if: github.actor != github.repository_owner || github.triggering_actor != github.repository_owner
         run: |
-          echo '请由仓库所有者使用本人账号批准。' >> "$GITHUB_STEP_SUMMARY"
+          echo '请由仓库所有者使用本人账号批准或回退。' >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Revalidate approved candidate and stage the database
+      - name: Stage the reviewed import or rollback
         run: |
-          [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ && "$BASE_SHA" =~ ^[a-f0-9]{40}$ && "$PACKET_DIGEST" =~ ^[a-f0-9]{64}$ ]] || { echo '请输入报告中的三个完整值'; exit 1; }
+          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo '请输入完整的基线 SHA'; exit 1; }
           [[ "$(git rev-parse HEAD)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
+          if [[ "$WORK_MODE" == 'work-rollback' ]]; then
+            echo '## Work 数据回退' >> "$GITHUB_STEP_SUMMARY"
+            python3 -B scripts/exchange_data.py rollback "$ROLLBACK_SHA" --reviewer "$GITHUB_ACTOR" \
+              --output "$RUNNER_TEMP/work-approval/reviewed" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ && "$PACKET_DIGEST" =~ ^[a-f0-9]{64}$ ]] || { echo '请输入报告中的候选 SHA 和指纹'; exit 1; }
           git fetch --no-tags origin "$CANDIDATE_SHA"
           python3 -B scripts/work_candidates.py approve "$CANDIDATE_SHA" --base-sha "$BASE_SHA" \
             --digest "$PACKET_DIGEST" --reviewer "$GITHUB_ACTOR" --output "$RUNNER_TEMP/work-approval"
@@ -190,10 +200,16 @@ jobs:
         run: |
           root="$RUNNER_TEMP/work-approval/reviewed"
           if [[ ! -d "$root" ]]; then
-            echo '数据已经存在或没有实质变化，无需创建入库分支。' >> "$GITHUB_STEP_SUMMARY"
+            echo '数据库没有变化，无需创建数据分支。' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          branch="work-release/${BASE_SHA:0:16}-${PACKET_DIGEST:0:16}"
+          if [[ "$WORK_MODE" == 'work-rollback' ]]; then
+            branch="work-release/${BASE_SHA:0:16}-rollback-${ROLLBACK_SHA:0:16}"
+            message="Restore Work data from ${ROLLBACK_SHA:0:16}"
+          else
+            branch="work-release/${BASE_SHA:0:16}-${PACKET_DIGEST:0:16}"
+            message="Import reviewed Work data ${PACKET_DIGEST:0:16}"
+          fi
           target_sha() { git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1; }
           [[ "$(target_sha)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
           [[ "$GITHUB_ACTOR_ID" =~ ^[0-9]+$ && "$GITHUB_ACTOR" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || exit 1
@@ -202,13 +218,15 @@ jobs:
             cp "$root/data/$name.json" "data/$name.json"
             git add "data/$name.json"
           done
-          mkdir -p archive/work-imports
-          cp "$root/audit/$PACKET_DIGEST.json" "archive/work-imports/$PACKET_DIGEST.json"
-          git add "archive/work-imports/$PACKET_DIGEST.json"
+          if [[ "$WORK_MODE" == 'work-approve' ]]; then
+            mkdir -p archive/work-imports
+            cp "$root/audit/$PACKET_DIGEST.json" "archive/work-imports/$PACKET_DIGEST.json"
+            git add "archive/work-imports/$PACKET_DIGEST.json"
+          fi
           node --test
           python3 -B scripts/archive_ops.py validate
           git -c user.name="$GITHUB_ACTOR" -c user.email="$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com" \
-            commit --quiet -m "Import reviewed Work data ${PACKET_DIGEST:0:16}"
+            commit --quiet -m "$message"
           [[ "$(target_sha)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
           if [[ -n "$(git ls-remote origin "refs/heads/$branch")" ]]; then
             git fetch --no-tags origin "refs/heads/$branch"
@@ -218,7 +236,7 @@ jobs:
           else
             git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           fi
-          printf '\n[打开入库 PR](%s/%s/compare/%s...%s?expand=1)（请核对目标分支与改动后再合并）\n' \
+          printf '\n[打开数据 PR](%s/%s/compare/%s...%s?expand=1)（请核对目标分支与改动后再合并）\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$branch" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Show approval summary

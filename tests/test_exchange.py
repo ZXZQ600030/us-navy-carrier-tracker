@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from shutil import copytree
 import importlib.util
+import json
 import subprocess
 import sys
 import unittest
@@ -141,5 +142,9 @@ class ExchangeTest(unittest.TestCase):
         hashes = exchange.checksums(exchange.ROOT)
         updated = exchange.merge_database(self.original, {**packet(), "historyRecords": [history_row()]}, NOW, "review-test")
         self.assertNotEqual(updated, self.original)
-        self.assertEqual(self.original, exchange.rollback(exchange.ROOT, ref, updated, NOW))
+        restored = exchange.rollback(exchange.ROOT, ref, updated, NOW)
+        for name in ("profiles.json", "public-history.json"):
+            self.assertEqual(restored[name], self.original[name])
+        committed_status = json.loads(exchange.git(exchange.ROOT, "show", f"{ref}:data/archive-status.json"))
+        self.assertEqual(restored["archive-status.json"].get("latestWorkBatch"), committed_status.get("latestWorkBatch"))
         self.assertEqual(hashes, exchange.checksums(exchange.ROOT))

@@ -49,6 +49,8 @@ def change_summary(before, after):
         "newHistory": [{"id": r["id"], "hull": r["hull"], "source": r["originalUrl"]} for r in new_history],
         "enrichedHistory": [{"id": r["id"], "hull": r["hull"], "source": r["originalUrl"]} for r in enriched],
         "datedRosterChanged": before["profiles.json"]["verifiedRoster"] != after["profiles.json"]["verifiedRoster"],
+        "previousMapHulls": before["archive-status.json"].get("latestWorkBatch", {}).get("hulls"),
+        "mapHulls": after["archive-status.json"].get("latestWorkBatch", {}).get("hulls"),
     }
 
 
@@ -57,8 +59,7 @@ def plan(root, candidate, at, reviewer):
     path, packet = read_candidate(root, base, candidate)
     digest = fingerprint(packet)
     before = read_database(root)
-    published = root / "archive" / "work-imports" / f"{digest}.json"
-    after = before if published.exists() else merge_database(before, packet, at.date(), reviewer, root)
+    after = merge_database(before, packet, at.date(), reviewer, root)
     report = {
         "status": "ready" if before != after else "no-change",
         "baseSha": base, "candidateSha": candidate, "path": path, "digest": digest,
@@ -99,10 +100,13 @@ def summary(report, approved=False):
     result = "重复资料或无实质变化"
     if report["status"] == "ready":
         result = "已批准并生成数据库快照" if approved else "有实质变化，等待审核"
+    hulls = report["mapHulls"]
+    scope = '、'.join(hulls) if hulls else ('无' if hulls == [] else '暂无获批批次')
     return (
         f"## Work 数据校验\n\n{result}\n\n- 档案字段：{changed_fields}\n"
         f"- 新增历史记录：{len(report['newHistory'])}\n- 补充历史记录：{len(report['enrichedHistory'])}\n"
         f"- 有日期名录：{'有变化' if report['datedRosterChanged'] else '无变化'}\n"
+        f"- Work 地图范围：{scope}{'（有变化）' if hulls != report['previousMapHulls'] else '（无变化）'}\n"
         f"- base_sha：`{report['baseSha']}`\n- candidate_sha：`{report['candidateSha']}`\n"
         f"- packet_digest：`{report['digest']}`\n"
     )

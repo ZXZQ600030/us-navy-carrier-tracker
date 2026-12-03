@@ -236,10 +236,18 @@ def source_catalog(root):
 
 
 def merge_database(original, packet, now, reviewer, root=ROOT):
+    digest = fingerprint(packet)
+    if (root / "archive" / "work-imports" / f"{digest}.json").is_file():
+        return original
     result = deepcopy(original)
     ships = import_profiles(result["profiles.json"], packet["profileUpdates"], packet["rosterUpdates"], now, reviewer)
     import_history(result["public-history.json"], packet["historyRecords"], ships, source_catalog(root),
                    read_json(root / "data/history-regions.json"), now, reviewer)
+    hulls = sorted({row["hull"] for section in ("profileUpdates", "historyRecords")
+                    for row in packet[section] if row["hull"]})
+    status = result["archive-status.json"]
+    if original != result or status.get("latestWorkBatch", {}).get("hulls") != hulls:
+        status["latestWorkBatch"] = {"digest": digest, "hulls": hulls}
     return result
 
 
@@ -253,6 +261,12 @@ def rollback(root, ref, original, now):
     result = deepcopy(original)
     for name in ("profiles.json", "public-history.json"):
         result[name] = json.loads(git(root, "show", f"{ref}:data/{name}"))
+    previous_status = json.loads(git(root, "show", f"{ref}:data/archive-status.json"))
+    status = result["archive-status.json"]
+    if "latestWorkBatch" in previous_status:
+        status["latestWorkBatch"] = previous_status["latestWorkBatch"]
+    else:
+        status.pop("latestWorkBatch", None)
     profile = result["profiles.json"]
     require(profile["schemaVersion"] == 1 and set(profile["verifiedRoster"]["hulls"]) <= {
         ship["id"] for ship in profile["ships"] if set(ship["fields"]) == FIELDS}, "rollback target has an incompatible profile schema")
@@ -315,6 +329,9 @@ def main():
         if args.command == "rollback":
             result = rollback(ROOT, args.input, original, at.date())
             reference = args.input
+            if result == original:
+                print("The selected version matches the active database.")
+                return
         else:
             packet = load_exchange(Path(args.input))
             reference = fingerprint(packet)
