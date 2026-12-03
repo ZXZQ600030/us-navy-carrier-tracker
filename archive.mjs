@@ -65,10 +65,28 @@ export function searchRecords(records, { query, from, to }, sources, ships = new
   }).sort((first, second) => second.eventDate.localeCompare(first.eventDate));
 }
 
-export function historicalMarkers(records, catalogue, preferredId) {
-  const eligible = records.filter(({ hull, mapRegionId }) => hull && Object.hasOwn(catalogue, mapRegionId));
+function reportHost(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password && !url.port) return url.hostname;
+  } catch {
+    // A malformed source URL cannot qualify a record for the map.
+  }
+  return undefined;
+}
+
+export function hasMapEvidence(record, regions, sources) {
+  const source = sources.get(record.sourceId);
+  if (!record.hull || !Object.hasOwn(regions, record.mapRegionId) || !source) return false;
+
+  const host = reportHost(record.originalUrl);
+  return Boolean(host && [source.url, ...source.endpoints.map(({ url }) => url)]
+    .some((url) => reportHost(url) === host));
+}
+
+export function historicalMarkers(records, regions, sources) {
+  const eligible = records.filter((record) => hasMapEvidence(record, regions, sources));
   eligible.sort((a, b) =>
-    Number(b.id === preferredId) - Number(a.id === preferredId) ||
     (b.eventEndDate ?? b.eventDate).localeCompare(a.eventEndDate ?? a.eventDate) ||
     b.reportDate.localeCompare(a.reportDate) || a.id.localeCompare(b.id));
   const byHull = new Map();

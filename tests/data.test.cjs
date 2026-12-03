@@ -187,7 +187,8 @@ test('formal view uses the dated roster and maps only verified reports with geog
   assert.deepEqual(demoRegions, []);
   assert.ok(fleet.every(({ demoStatus }) => demoStatus === 'unknown'));
   const records = publicRecords(history);
-  const mapped = historicalMarkers(records, regions);
+  const sources = new Map(sourceCatalogue.sources.map((source) => [source.id, source]));
+  const mapped = historicalMarkers(records, regions, sources);
   const eligible = records.filter(({ hull, mapRegionId }) => hull && Object.hasOwn(regions, mapRegionId));
   assert.deepEqual(mapped.map(({ hull }) => hull), [...new Set(eligible.map(({ hull }) => hull))].sort());
   assert.ok(records.every(({ activityType }) => !activityType || activityTypes.includes(activityType)));
@@ -201,8 +202,33 @@ test('formal view uses the dated roster and maps only verified reports with geog
   assert.ok(shipMatches(ships.get('CVN-73'), 'George Washington'));
   const named = searchRecords(records, { query: 'George Washington' }, new Map(), ships);
   assert.ok(named.length > 0 && named.every(({ hull }) => hull === 'CVN-73'));
-  const [latest, previous] = named.filter(({ mapRegionId }) => mapRegionId);
-  assert.equal(historicalMarkers([latest, previous], regions)[0].id, latest.id);
-  assert.equal(historicalMarkers([latest, previous], regions, previous.id)[0].id, previous.id);
-  assert.deepEqual(historicalMarkers([{ hull: 'CVN-73', mapRegionId: 'fabricated' }, {}], regions), []);
+});
+
+test('map uses the latest eligible event end per hull and corroborates the registered source', async () => {
+  const { historicalMarkers, publicRecords } = await import('../archive.mjs');
+  const regions = require('../data/history-regions.json');
+  const sources = new Map(sourceCatalogue.sources.map((source) => [source.id, source]));
+  const older = {
+    id: 'older', hull: 'CVN-73', mapRegionId: 'western-pacific', eventDate: '2025-02-01',
+    reportDate: '2025-04-19', sourceId: 'dvids', originalUrl: 'https://www.dvidshub.net/news/1/report',
+    verification: { state: 'verified', verifiedAt: '2025-06-03' }
+  };
+  const newest = {
+    ...older, id: 'newest', eventDate: '2025-01-01', eventEndDate: '2025-04-02', reportDate: '2025-04-02'
+  };
+  const laterPublication = { ...newest, id: 'later-publication', reportDate: '2025-04-03' };
+  const cases = [
+    older, newest, laterPublication, { ...newest, id: 'another-hull', hull: 'CVN-78' },
+    { ...newest, id: 'no-region', eventEndDate: '2025-04-10', reportDate: '2025-04-10', mapRegionId: 'fabricated' },
+    { ...newest, id: 'unreviewed', eventEndDate: '2025-04-10', reportDate: '2025-04-10', verification: { state: 'pending' } },
+    { ...newest, id: 'unauthorized-host', eventEndDate: '2025-04-10', reportDate: '2025-04-10', originalUrl: 'https://example.org/report' },
+    { ...newest, id: 'unknown-source', eventEndDate: '2025-04-10', reportDate: '2025-04-10', sourceId: 'unknown' },
+    { ...newest, id: 'recent', eventEndDate: '2025-05-04', reportDate: '2025-05-04' }
+  ];
+  const approved = (list) => publicRecords({ ...history, records: list }, Date.parse('2025-08-01'));
+  for (const ordered of [cases, [...cases].reverse()]) {
+    assert.deepEqual(historicalMarkers(approved(ordered), regions, sources).map(({ id }) => id),
+      ['later-publication', 'another-hull']);
+  }
+  assert.deepEqual(historicalMarkers(approved(cases), regions, new Map()), []);
 });

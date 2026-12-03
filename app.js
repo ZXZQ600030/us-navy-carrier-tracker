@@ -1,4 +1,4 @@
-import { activityTypes, historicalMarkers, publicRecords, shipMatches, toFleet } from './archive.mjs';
+import { activityTypes, hasMapEvidence, historicalMarkers, publicRecords, shipMatches, toFleet } from './archive.mjs';
 import { createResearch, renderEvidence, researchCopy } from './research.js';
 import { loadDataset } from './data-loader.mjs';
 
@@ -64,11 +64,10 @@ const publicCopy = {
     metricLabel: '档案与历史资料统计', empty: '没有符合舰名或舷号的档案。',
     historyCovered: '历史记录覆盖舰艇', portTotal: '有母港来源的档案', filterShip: '舰名或舷号',
     activityKind: '历史活动类型', mapTitle: '历史活动地图',
-    mapSubtitle: '已核验且距事件结束和报道发布至少 90 天。', mapLabel: '全球历史活动地图',
+    mapSubtitle: '每舰显示最近一条已核验历史区域。事件结束和报道发布均须满 90 天。', mapLabel: '全球历史活动地图',
     regionTitle: '有历史区域的舰艇', regionHint: '选择舰艇可查看历史资料。',
     regionNote: '图标仅标示历史概略区域，不代表精确或当前位置。',
-    affiliation: '行政隶属', areaDate: '历史区域资料日期', deploymentPeriod: '已结束部署起止日期',
-
+    affiliation: '公开行政隶属', deploymentPeriod: '已结束部署起止日期',
     noMapRegions: '这些筛选条件下暂无有依据的地图区域。', regionCount: (count) => `${count} 条历史记录`,
     notes: '服役档案以逐项来源日期为准。地图和历史活动仅覆盖已结束的公开事件。',
     fleetSubtitle: '部分中文译名待核实。来源与核验记录见舰艇详情。',
@@ -83,11 +82,10 @@ const publicCopy = {
     metricLabel: 'Profile and history totals', empty: 'No carrier profiles match this name or hull number.',
     historyCovered: 'Ships with historical records', portTotal: 'Profiles with home port sources', filterShip: 'Ship name or hull number',
     activityKind: 'Historical activity type', mapTitle: 'Historical activity map',
-    mapSubtitle: 'Verified records with at least 90 days since event end and publication.', mapLabel: 'Global historical activity map',
+    mapSubtitle: 'Latest verified region per ship, at least 90 days after both the event ended and the report was published.', mapLabel: 'Global historical activity map',
     regionTitle: 'Ships with dated regions', regionHint: 'Select a ship to review its historical record.',
     regionNote: 'Symbols show broad historical regions. They do not indicate precise or current positions.',
-    affiliation: 'Administrative affiliation', areaDate: 'Historical region date', deploymentPeriod: 'Completed deployment dates',
-
+    affiliation: 'Public administrative affiliation', deploymentPeriod: 'Completed deployment dates',
     noMapRegions: 'There are no sourced map regions for these filters.', regionCount: (count) => `${count} historical records`,
     notes: 'Service records apply as of the cited dates. The map and timeline cover completed public events.',
     fleetSubtitle: 'Some Chinese names await verification. Open a ship profile for sources and evidence.',
@@ -127,13 +125,12 @@ const displayLongitudes = [centerLongitude - 180, centerLongitude + 180];
 const demoMode = new URLSearchParams(location.search).get('mode') === 'demo';
 let allHistory;
 let regionCatalogue = {};
-let sourceNames = new Map();
+let historySources = new Map();
 let visibleHistory = [];
 let language = 'zh';
 let activeFilter = 'all';
 let activeActivity = 'all';
 let activeShip;
-let preferredRecord;
 let fleetData;
 let research;
 let map;
@@ -252,7 +249,7 @@ function formatPeriod(period) {
 
 function displayedMapItems() {
   if (demoMode) return fleetData?.regions.map((region) => ({ id: region.id, region })) ?? [];
-  return historicalMarkers(visibleHistory, regionCatalogue, preferredRecord)
+  return historicalMarkers(visibleHistory, regionCatalogue, historySources)
     .map((record) => ({ id: record.hull, region: regionCatalogue[record.mapRegionId], record }));
 }
 
@@ -264,23 +261,25 @@ function mapRecordDetails({ record, region }) {
   if (!record) return `<h2 id="detail-title">${escapeHtml(region.name[language])}</h2><p>${formatPeriod(region.period)}</p>`;
   const ship = fleetData?.profiles.find((entry) => entry.hull === record.hull);
   const affiliation = record.administrativeAffiliation;
-  const dates = record.eventEndDate ? `${time(record.eventDate)} – ${time(record.eventEndDate)}` : time(record.eventDate);
+  const source = historySources.get(record.sourceId);
   const details = [
-    ['class', t(ship?.class) ?? t('missing')],
+    ['region', escapeHtml(region.name[language])],
     ['activityKind', t(record.activityType) ?? t('missing')],
-    ...(record.activityType === 'deployment' ? [['deploymentPeriod', record.eventEndDate ? dates : t('missing')]] : []),
-    ['affiliation', affiliation
-      ? `${escapeHtml(affiliation[language])} · ${reportLink(affiliation.sourceUrl, t('reference'))}` : t('missing')],
-    ['areaDate', `${escapeHtml(region.name[language])} · ${dates}`],
-    ['verifiedAt', time(record.verification.verifiedAt)]
+    ...(record.activityType === 'deployment' && record.eventEndDate ? [
+      ['deploymentPeriod', `${time(record.eventDate)} – ${time(record.eventEndDate)}`]
+    ] : []),
+    ...(affiliation?.[language] ? [
+      ['affiliation', `${escapeHtml(affiliation[language])} · ${reportLink(affiliation.sourceUrl, t('reference'))}`]
+    ] : []),
+    ['eventDate', time(record.eventDate)],
+    ['reportDate', time(record.reportDate)],
+    ['sourceName', reportLink(record.originalUrl, source.name[language])]
   ];
-  const names = ship ? `${shipName(ship, language)}<span lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span>` : '';
+  const names = ship ? `${shipName(ship, language)}<span lang="${otherLanguage()}">${shipName(ship, otherLanguage())}</span>` : t('missing');
   return `<article class="map-record">
     <span class="hull">${escapeHtml(record.hull)}</span>
-    <h2 id="detail-title">${names || escapeHtml(record.title[language])}</h2>
-    <p>${escapeHtml(record.title[language])}</p>
+    <h2 id="detail-title">${names}</h2>
     <dl>${details.map(([key, value]) => `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`).join('')}</dl>
-    <p>${reportLink(record.originalUrl, sourceNames.get(record.sourceId)?.[language] ?? t('original'))}</p>
   </article>`;
 }
 
@@ -294,12 +293,11 @@ function renderMapList(items) {
       <span class="region-chevron">${icon('chevron')}</span>
     </button>`;
   }).join('') || `<p class="map-empty">${t(
-    [demoMode ? 'demo' : 'public-history', 'history-regions'].some((key) => failedDatasets.has(key)) ? 'unavailable' : 'noMapRegions'
+    (demoMode ? ['demo'] : ['public-history', 'history-regions', 'sources']).some((key) => failedDatasets.has(key)) ? 'unavailable' : 'noMapRegions'
   )}</p>`;
 }
 
-function openMapItem(id, trigger) {
-  const item = mapItems.get(id);
+function openMapItem(item, trigger) {
   if (!item) return;
   activeShip = trigger;
   select('#ship-detail').innerHTML = mapRecordDetails(item);
@@ -371,7 +369,7 @@ function refreshMap() {
         iconSize: [70, 27], iconAnchor: [35, 14 - offset * 30]
       });
       item.marker = L.marker(position, { icon: symbol, title: label }).addTo(map);
-      item.marker.on('click', () => openMapItem(id, item.marker.getElement()));
+      item.marker.on('click', () => openMapItem(item, item.marker.getElement()));
     }
     mapItems.set(id, item);
   }
@@ -461,12 +459,11 @@ dialog.addEventListener('close', () => {
 
 select('#regions').addEventListener('click', (event) => {
   const button = event.target.closest('[data-map-item]');
-  if (button) openMapItem(button.dataset.mapItem, button);
+  if (button) openMapItem(mapItems.get(button.dataset.mapItem), button);
 });
 
 function applyPublicFilters() {
   if (demoMode) return;
-  preferredRecord = undefined;
   activeActivity = select('#activity-filter').value;
   renderFleet();
   research?.refreshHistory();
@@ -491,11 +488,9 @@ document.addEventListener('click', (event) => {
   }
   if (historyButton && !demoMode) {
     const record = visibleHistory.find(({ id }) => id === historyButton.dataset.historyRecord);
-    if (!record) return;
-    preferredRecord = record.id;
-    refreshMap();
+    if (!record || !hasMapEvidence(record, regionCatalogue, historySources)) return;
     select('#historical-map').scrollIntoView();
-    openMapItem(record.hull, historyButton);
+    openMapItem({ record, region: regionCatalogue[record.mapRegionId] }, historyButton);
   }
 });
 
@@ -504,11 +499,7 @@ select('#mode-link').href = demoMode ? '?' : '?mode=demo';
 select('#map-filters').hidden = demoMode;
 document.documentElement.classList.toggle('demo-mode', demoMode);
 
-resetMap.addEventListener('click', () => {
-  preferredRecord = undefined;
-  resetView();
-  refreshMap();
-});
+resetMap.addEventListener('click', resetView);
 
 function updateNavigation() {
   const section = window.location.hash === '#sources' ? '#updates' : window.location.hash;
@@ -539,13 +530,13 @@ async function initialize() {
 
   const { profiles: archive, 'public-history': history, sources: catalogue, demo } = data;
   regionCatalogue = data['history-regions'] ?? {};
-  sourceNames = new Map((catalogue?.sources ?? []).map(({ id, name }) => [id, name]));
+  historySources = new Map((catalogue?.sources ?? []).map((source) => [source.id, source]));
   allHistory = history ? publicRecords(history) : undefined;
   fleetData = archive && (!demoMode || demo) ? toFleet(archive, demo) : undefined;
   research = createResearch({
     archive, history, catalogue, log: data.updates, archiveStatus: data['archive-status'],
     regions: demo?.regions, demoMode, ships: fleetData?.fleet ?? [], profileShips: fleetData?.profiles ?? [], filteredHistory,
-    hasRegion: (record) => Boolean(record.hull) && Object.hasOwn(regionCatalogue, record.mapRegionId),
+    hasRegion: (record) => hasMapEvidence(record, regionCatalogue, historySources),
     onHistoryResults(records) {
       visibleHistory = records;
       refreshMap();
