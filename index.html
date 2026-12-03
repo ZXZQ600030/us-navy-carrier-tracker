@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="美国海军航空母舰已核验档案与滞后公开历史资料。">
+  <meta name="description" content="美国海军航母基础档案与 USNI 周度研究摘要。">
   <title>US Navy Carrier Tracker</title>
   <link rel="icon" href="./assets/anchor.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
@@ -22,7 +22,6 @@
       <nav class="primary-nav" aria-label="页面导航">
         <a href="#overview" aria-current="location" data-i18n="navOverview">首页</a>
         <a href="#fleet" data-i18n="navFleet">舰队档案</a>
-        <a href="#history" data-i18n="navHistory">历史资料</a>
       </nav>
       <div class="languages" role="group" aria-label="语言 / Language">
         <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
@@ -34,40 +33,32 @@
     <section id="overview" aria-labelledby="overview-title">
       <div class="hero">
         <h1 id="overview-title" data-i18n="title">美国海军航母监测</h1>
-        <span class="demo-badge" id="demo-badge" hidden><span class="signal"></span><span data-i18n="demo">演示数据</span></span>
         <dl class="overview-meta">
           <div><dt data-i18n="fleetScale">基础舰队规模</dt><dd id="fleet-scale">—</dd></div>
-          <div><dt data-i18n="databaseUpdatedAt">数据库最近更新时间</dt><dd id="overview-updated">—</dd></div>
         </dl>
       </div>
-      <p id="load-error" class="error" role="alert" hidden></p>
       <noscript><p class="error">请启用 JavaScript 以加载仪表盘。 Enable JavaScript to load the dashboard.</p></noscript>
     </section>
 
-    <section class="panel map-panel" id="historical-map" aria-labelledby="map-title">
+    <section class="panel map-panel" id="weekly" aria-labelledby="weekly-title">
       <div class="panel-heading">
         <div class="section-title">
           <span class="section-icon" data-icon="globe"></span>
-          <div>
-            <h2 id="map-title" data-i18n="mapTitle">历史活动地图</h2>
-          </div>
+          <h2 id="weekly-title" data-i18n="weeklyTitle">USNI 周度研究摘要</h2>
         </div>
-        <button type="button" class="reset control" id="reset-map" disabled><span data-icon="target"></span><span data-i18n="resetMap">重置视图</span></button>
+        <a id="weekly-source" data-i18n="source" target="_blank" rel="noopener noreferrer" hidden>查看原始报告 ↗</a>
       </div>
-      <form id="map-filters" class="map-filters" hidden>
-        <label><span data-i18n="filterShip">舰名或舷号</span><input id="ship-filter" type="search" list="ship-options" autocomplete="off"><datalist id="ship-options"></datalist></label>
-        <label><span data-i18n="activityKind">历史活动类型</span><select id="activity-filter"><option value="all" data-i18n="all">全部</option></select></label>
-        <button type="button" class="control" id="clear-map-filters" data-i18n="clear">清除查询</button>
-      </form>
-      <div class="map-layout">
-        <div id="map" role="region" aria-label="全球历史活动地图">
-          <p id="map-load-error" class="error" data-i18n="mapFailed" hidden>地图组件暂不可用。</p>
-        </div>
-        <aside class="map-sidebar">
-          <h3 data-i18n="regionTitle">有历史区域的舰艇</h3>
-          <div id="regions" class="region-list"></div>
-          <p class="region-note"><span data-icon="info"></span><span data-i18n="regionNote">图标为历史概略区域示意。</span></p>
-        </aside>
+      <div class="weekly-copy">
+        <dl class="overview-meta" id="weekly-dates" hidden>
+          <div><dt data-i18n="reportDate">原始报告发布日期</dt><dd><time id="report-date"></time></dd></div>
+          <div><dt data-i18n="updatedOn">研究更新时间</dt><dd><time id="updated-on"></time></dd></div>
+        </dl>
+        <p id="weekly-summary" aria-live="polite" data-i18n="loading">载入资料…</p>
+      </div>
+      <div id="map" role="region" aria-label="太平洋居中的周报地图"></div>
+      <div class="weekly-map-tools">
+        <p id="map-note"></p>
+        <button class="control" type="button" id="reset-map" data-i18n="resetMap" disabled>重置视图</button>
       </div>
     </section>
 
@@ -85,10 +76,6 @@
           </button>
           <span id="export-message" role="status"></span>
         </div>
-      </div>
-      <div class="fleet-toolbar" hidden>
-        <div id="filters" class="filters" role="group" aria-label="按状态筛选"></div>
-        <p id="result-count" aria-live="polite"></p>
       </div>
       <div id="fleet-cards" class="fleet-grid"></div>
       <section class="panel table-panel" aria-labelledby="table-title">
@@ -113,38 +100,6 @@
           </table>
         </div>
       </section>
-    </section>
-
-    <section id="history" class="panel research-panel" aria-labelledby="history-title" hidden>
-      <div class="panel-heading section-title">
-        <span class="section-icon" data-icon="calendar"></span>
-        <div>
-          <h2 id="history-title" data-i18n="historyTitle">历史资料</h2>
-        </div>
-      </div>
-      <form id="history-filters" class="history-filters">
-        <label><span data-i18n="keyword">舰名、舷号、区域或来源</span><input type="search" name="query"></label>
-        <label><span data-i18n="from">事件起始日期</span><input type="date" name="from"></label>
-        <label><span data-i18n="to">事件结束日期</span><input type="date" name="to"></label>
-        <button type="button" class="control" id="clear-history" data-i18n="clear">清除查询</button>
-      </form>
-      <div class="history-meta">
-        <p id="history-note"></p>
-        <p id="history-count" role="status"></p>
-      </div>
-      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="history-title">
-        <table aria-labelledby="history-title">
-          <thead><tr>
-            <th scope="col" data-i18n="event">事件</th>
-            <th scope="col" data-i18n="region">概略区域</th>
-            <th scope="col" data-i18n="eventDate">事件日期</th>
-            <th scope="col" data-i18n="reportDate">报道日期</th>
-            <th scope="col" data-i18n="sourceName">来源</th>
-            <th scope="col" data-i18n="verification">核验状态</th>
-          </tr></thead>
-          <tbody id="history-rows"></tbody>
-        </table>
-      </div>
     </section>
 
   </main>

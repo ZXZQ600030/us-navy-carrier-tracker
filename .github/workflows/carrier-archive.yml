@@ -1,247 +1,153 @@
-name: carrier-archive
+name: USNI Weekly Summary
 
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
   pull_request_target:
     branches: [main, v1.1-verified-data]
-    paths: ['candidates/work/**']
-    types: [opened, synchronize, reopened, edited]
-  schedule:
-    - cron: '23 2 * * 1'
+    paths: ['candidates/weekly/**']
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       mode:
-        description: "历史归档或 Work 候选校验与批准"
+        description: "校验、批准或回退 USNI 周报"
         type: choice
-        options:
-          - collect
-          - approve
-          - rollback
-          - work-validate
-          - work-approve
-          - work-rollback
-        default: collect
+        options: [weekly-validate, weekly-approve, weekly-rollback]
+        default: weekly-validate
         required: true
-      review_digest:
-        description: "approve 模式使用的完整候选指纹"
+      candidate_sha:
+        description: "候选提交的完整 SHA（校验和批准）"
+        type: string
+      base_sha:
+        description: "审核报告中的基线 SHA（批准）或目标分支当前 SHA（回退）"
+        type: string
+      digest:
+        description: "审核报告中的完整 SHA-256（批准）"
         type: string
       rollback_sha:
-        description: "rollback 或 work-rollback 用的完整目标版本 SHA"
-        type: string
-      work_candidate_sha:
-        description: "Work 候选提交的完整 SHA"
-        type: string
-      work_base_sha:
-        description: "work-approve 用报告中的 base_sha，work-rollback 用当前分支 SHA"
-        type: string
-      work_packet_digest:
-        description: "work-approve 使用的完整 packet_digest"
+        description: "要恢复的祖先提交 SHA（回退）"
         type: string
 
 permissions:
   contents: read
 
 jobs:
-  archive:
+  tests:
     if: >-
-      github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && !startsWith(inputs.mode, 'work-')) ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["carrier-tracker-dashboard","v1.1-verified-data"]'), github.event.pull_request.head.ref))
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.head_ref == 'v1.1-verified-data' || startsWith(github.head_ref, 'weekly-release/'))
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
-      ARCHIVE_MODE: ${{ inputs.mode || 'collect' }}
-      REVIEW_DIGEST: ${{ inputs.review_digest || '' }}
-      ROLLBACK_SHA: ${{ inputs.rollback_sha || '' }}
-      REVIEWER: ${{ github.actor }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Test and validate
+      - name: Check weekly data and archived tools
         run: |
           node --test
-          python3 -m unittest discover -s tests -p 'test_*.py'
-          python3 scripts/archive_ops.py validate
+          python3 -B -m unittest discover -s tests -p 'test_*.py'
+          python3 -B scripts/weekly_summary.py check
 
-      - name: Prepare archive artifacts
-        id: prepare
-        run: |
-          output=$(mktemp -d "$RUNNER_TEMP/carrier-archive.XXXXXX")
-          echo "output=$output" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -f archive/review.json ]; then
-            python3 scripts/archive_ops.py request --output "$output" \
-              --review-file archive/review.json --reviewer "$REVIEWER"
-          else
-            python3 scripts/archive_ops.py "$ARCHIVE_MODE" --output "$output" \
-              --digest "$REVIEW_DIGEST" --reviewer "$REVIEWER" --ref "$ROLLBACK_SHA"
-          fi
-
-      - name: Add run summary
-        if: always()
-        env:
-          ARCHIVE_OUTPUT: ${{ steps.prepare.outputs.output }}
-        run: |
-          echo '## 历史资料归档' >> "$GITHUB_STEP_SUMMARY"
-          if [ -n "$ARCHIVE_OUTPUT" ] && [ -f "$ARCHIVE_OUTPUT/run.json" ]; then
-            printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
-            cat "$ARCHIVE_OUTPUT/run.json" >> "$GITHUB_STEP_SUMMARY"
-            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo '归档未执行或日志未生成，请查看测试与准备步骤。' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Upload archive results
-        if: always() && steps.prepare.outputs.output != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: carrier-archive-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ steps.prepare.outputs.output }}
-          retention-days: 14
-          if-no-files-found: warn
-
-  work-validate:
+  weekly-validate:
     if: >-
-      (github.event_name == 'pull_request_target' && startsWith(github.event.pull_request.head.ref, 'work-candidate/')) ||
-      (github.event_name == 'workflow_dispatch' && inputs.mode == 'work-validate' &&
+      (github.event_name == 'pull_request_target' && startsWith(github.event.pull_request.head.ref, 'weekly-candidate/')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'weekly-validate' &&
       contains(fromJSON('["refs/heads/main","refs/heads/v1.1-verified-data"]'), github.ref))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || inputs.work_candidate_sha }}
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || inputs.candidate_sha }}
       CANDIDATE_PR: ${{ github.event.pull_request.number }}
     steps:
-      # Candidate commits are fetched as Git objects. All executable code comes from the base.
+      # Only the trusted base supplies executable code.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha || github.sha }}
           fetch-depth: 0
 
-      - name: Validate candidate and report changes
+      - name: Read and validate the candidate JSON
         run: |
-          [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo '请输入完整的候选 SHA'; exit 1; }
+          [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo '请输入完整候选 SHA'; exit 1; }
           if [[ "$CANDIDATE_PR" =~ ^[0-9]+$ ]]; then
             git fetch --no-tags origin "refs/pull/$CANDIDATE_PR/head"
-            [[ "$(git rev-parse FETCH_HEAD)" == "$CANDIDATE_SHA" ]] || { echo '候选 PR 已更新，请查看最新一次校验'; exit 1; }
+            [[ "$(git rev-parse FETCH_HEAD)" == "$CANDIDATE_SHA" ]]
           else
             git fetch --no-tags origin "$CANDIDATE_SHA"
           fi
-          python3 -B scripts/work_candidates.py validate "$CANDIDATE_SHA" --output "$RUNNER_TEMP/work-review"
+          python3 -B scripts/weekly_summary.py validate "$CANDIDATE_SHA" --output "$RUNNER_TEMP/weekly-review" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Show review summary
-        if: always()
-        run: |
-          if [[ -f "$RUNNER_TEMP/work-review/summary.md" ]]; then
-            cat "$RUNNER_TEMP/work-review/summary.md" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo '无法读取候选提交，请查看校验步骤。' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Upload review report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: work-review-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/work-review/
-          retention-days: 14
-          if-no-files-found: ignore
-
-  work-approve:
+  weekly-publish:
     if: >-
-      github.event_name == 'workflow_dispatch' && (inputs.mode == 'work-approve' || inputs.mode == 'work-rollback') &&
+      github.event_name == 'workflow_dispatch' && (inputs.mode == 'weekly-approve' || inputs.mode == 'weekly-rollback') &&
       contains(fromJSON('["refs/heads/main","refs/heads/v1.1-verified-data"]'), github.ref)
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     permissions:
       contents: write
     concurrency:
-      group: work-approve-${{ github.ref }}
+      group: weekly-publish-${{ github.ref }}
       cancel-in-progress: false
     env:
-      WORK_MODE: ${{ inputs.mode }}
-      CANDIDATE_SHA: ${{ inputs.work_candidate_sha }}
-      BASE_SHA: ${{ inputs.work_base_sha }}
-      PACKET_DIGEST: ${{ inputs.work_packet_digest }}
+      MODE: ${{ inputs.mode }}
+      BASE_SHA: ${{ inputs.base_sha }}
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      DIGEST: ${{ inputs.digest }}
       ROLLBACK_SHA: ${{ inputs.rollback_sha }}
     steps:
-      - name: Require the repository owner to approve
+      - name: Require owner review
         if: github.actor != github.repository_owner || github.triggering_actor != github.repository_owner
-        run: |
-          echo '请由仓库所有者使用本人账号批准或回退。' >> "$GITHUB_STEP_SUMMARY"
-          exit 1
+        run: exit 1
 
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Stage the reviewed import or rollback
+      - name: Stage a reviewed weekly snapshot
+        id: stage
         run: |
-          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo '请输入完整的基线 SHA'; exit 1; }
-          [[ "$(git rev-parse HEAD)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
-          if [[ "$WORK_MODE" == 'work-rollback' ]]; then
-            echo '## Work 数据回退' >> "$GITHUB_STEP_SUMMARY"
-            python3 -B scripts/exchange_data.py rollback "$ROLLBACK_SHA" --reviewer "$GITHUB_ACTOR" \
-              --output "$RUNNER_TEMP/work-approval/reviewed" | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ && "$PACKET_DIGEST" =~ ^[a-f0-9]{64}$ ]] || { echo '请输入报告中的候选 SHA 和指纹'; exit 1; }
-          git fetch --no-tags origin "$CANDIDATE_SHA"
-          python3 -B scripts/work_candidates.py approve "$CANDIDATE_SHA" --base-sha "$BASE_SHA" \
-            --digest "$PACKET_DIGEST" --reviewer "$GITHUB_ACTOR" --output "$RUNNER_TEMP/work-approval"
-
-      - name: Verify and push a separate data-only branch
-        run: |
-          root="$RUNNER_TEMP/work-approval/reviewed"
-          if [[ ! -d "$root" ]]; then
-            echo '数据库没有变化，无需创建数据分支。' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [[ "$WORK_MODE" == 'work-rollback' ]]; then
-            branch="work-release/${BASE_SHA:0:16}-rollback-${ROLLBACK_SHA:0:16}"
-            message="Restore Work data from ${ROLLBACK_SHA:0:16}"
+          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ && "$(git rev-parse HEAD)" == "$BASE_SHA" ]] || {
+            echo '基线已前进，请重新校验。'; exit 1;
+          }
+          if [[ "$MODE" == 'weekly-rollback' ]]; then
+            [[ "$ROLLBACK_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+            python3 -B scripts/weekly_summary.py rollback "$ROLLBACK_SHA" --base "$BASE_SHA" \
+              --output "$RUNNER_TEMP/weekly-release" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "branch=weekly-release/rollback-${BASE_SHA:0:16}-${ROLLBACK_SHA:0:16}" >> "$GITHUB_OUTPUT"
+            echo "message=Restore USNI weekly summary from $ROLLBACK_SHA" >> "$GITHUB_OUTPUT"
           else
-            branch="work-release/${BASE_SHA:0:16}-${PACKET_DIGEST:0:16}"
-            message="Import reviewed Work data ${PACKET_DIGEST:0:16}"
+            [[ "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ && "$DIGEST" =~ ^[a-f0-9]{64}$ ]] || exit 1
+            git fetch --no-tags origin "$CANDIDATE_SHA"
+            python3 -B scripts/weekly_summary.py approve "$CANDIDATE_SHA" --base "$BASE_SHA" --digest "$DIGEST" \
+              --output "$RUNNER_TEMP/weekly-release" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "branch=weekly-release/${BASE_SHA:0:16}-${DIGEST:0:16}" >> "$GITHUB_OUTPUT"
+            echo "message=Approve USNI weekly summary $DIGEST from $CANDIDATE_SHA" >> "$GITHUB_OUTPUT"
           fi
-          target_sha() { git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1; }
-          [[ "$(target_sha)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
+
+      - name: Create a weekly-only release branch
+        env:
+          BRANCH: ${{ steps.stage.outputs.branch }}
+          MESSAGE: ${{ steps.stage.outputs.message }}
+        run: |
+          staged="$RUNNER_TEMP/weekly-release/weekly-summary.json"
+          if [[ ! -f "$staged" ]]; then exit 0; fi
           [[ "$GITHUB_ACTOR_ID" =~ ^[0-9]+$ && "$GITHUB_ACTOR" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || exit 1
-          python3 -B scripts/exchange_data.py check-stage "$root"
-          for name in profiles public-history updates archive-status; do
-            cp "$root/data/$name.json" "data/$name.json"
-            git add "data/$name.json"
-          done
-          if [[ "$WORK_MODE" == 'work-approve' ]]; then
-            mkdir -p archive/work-imports
-            cp "$root/audit/$PACKET_DIGEST.json" "archive/work-imports/$PACKET_DIGEST.json"
-            git add "archive/work-imports/$PACKET_DIGEST.json"
-          fi
-          node --test
-          python3 -B scripts/archive_ops.py validate
+          cp "$staged" data/weekly-summary.json
+          python3 -B scripts/weekly_summary.py check
+          git add -- data/weekly-summary.json
           git -c user.name="$GITHUB_ACTOR" -c user.email="$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com" \
-            commit --quiet -m "$message"
-          [[ "$(target_sha)" == "$BASE_SHA" ]] || { echo '基础分支已前进，请重新校验和审核'; exit 1; }
-          if [[ -n "$(git ls-remote origin "refs/heads/$branch")" ]]; then
-            git fetch --no-tags origin "refs/heads/$branch"
-            [[ "$(git rev-parse 'FETCH_HEAD^')" == "$BASE_SHA" ]] && git diff --quiet FETCH_HEAD HEAD || {
-              echo '入库分支已存在且与本次审核快照不同，请检查原入库分支。'; exit 1;
-            }
+            commit --quiet -m "$MESSAGE"
+          [[ "$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)" == "$BASE_SHA" ]] || {
+            echo '目标分支已前进，请重新校验。'; exit 1;
+          }
+          remote_ref="refs/heads/$BRANCH"
+          if [[ -n "$(git ls-remote origin "$remote_ref")" ]]; then
+            git fetch --no-tags origin "$remote_ref"
+            [[ "$(git rev-parse 'FETCH_HEAD^')" == "$BASE_SHA" ]] && git diff --quiet FETCH_HEAD HEAD
           else
-            git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+            git push --force-with-lease="$remote_ref:" origin "HEAD:$remote_ref"
           fi
-          printf '\n[打开数据 PR](%s/%s/compare/%s...%s?expand=1)（请核对目标分支与改动后再合并）\n' \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$branch" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Show approval summary
-        if: always()
-        run: |
-          if [[ -f "$RUNNER_TEMP/work-approval/summary.md" ]]; then
-            cat "$RUNNER_TEMP/work-approval/summary.md" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          printf '\n[打开周报数据 PR](%s/%s/compare/%s...%s?expand=1)\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$BRANCH" >> "$GITHUB_STEP_SUMMARY"

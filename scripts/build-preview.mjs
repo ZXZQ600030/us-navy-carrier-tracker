@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,8 +12,8 @@ const dataUrl = (path, mime) => `data:${mime};base64,${readFileSync(join(root, p
 const escapeScript = (text) => text.replace(/<\/script/gi, '<\\/script');
 const leafletStyles = read('assets/leaflet/leaflet.css').replace(/url\((images\/[^)]+)\)/g, (_, path) =>
   `url(${dataUrl(join('assets/leaflet', path), 'image/png')})`);
-const data = Object.fromEntries(readdirSync(join(root, 'data')).filter((file) => file.endsWith('.json'))
-  .map((file) => [file.slice(0, -5), JSON.parse(read(join('data', file)))]));
+const datasets = ['base-fleet', 'weekly-summary', 'basemap', 'map-regions'];
+const data = Object.fromEntries(datasets.map((name) => [name, JSON.parse(read(`data/${name}.json`))]));
 const leaflet = read('assets/leaflet/leaflet.js').replace(/^\/\/# sourceMappingURL=.*$/m, '');
 const app = execFileSync(process.env.ESBUILD_BIN || 'esbuild', [
   'app.js', '--bundle', '--format=iife', '--target=es2022', '--legal-comments=inline'

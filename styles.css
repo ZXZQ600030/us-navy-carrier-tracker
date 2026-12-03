@@ -268,3 +268,13 @@ html:not(.demo-mode) .region-symbol { color: var(--accent); background: #20394a;
 .map-record dl div { display: grid; grid-template-columns: minmax(70px, 0.75fr) 1fr; gap: 6px; }
 .map-record dt { color: var(--muted); }
 .map-record dd { margin: 0; overflow-wrap: anywhere; }
+
+.weekly-copy { padding: 14px 17px 17px; }
+.weekly-copy .overview-meta { margin: 0 0 8px; }
+#weekly-summary { max-width: 85ch; white-space: pre-line; overflow-wrap: anywhere; }
+#weekly-source { flex: 0 0 auto; font-size: 12px; }
+.weekly-map-tools { display: flex; gap: 12px; justify-content: flex-end; align-items: center; padding: 8px 12px; }
+#map-note { color: var(--muted); font-size: 12px; }
+@media (max-width: 440px) {
+  .weekly-copy { padding-inline: 10px; }
+}
