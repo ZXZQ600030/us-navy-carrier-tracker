@@ -64,6 +64,7 @@ const publicCopy = {
     affiliation: '公开行政隶属', deploymentPeriod: '已结束部署起止日期',
     noMapRegions: '这些筛选条件下暂无有依据的地图区域。', regionCount: (count) => `${count} 条历史记录`,
     detailNote: '展开可查看逐项资料的核验依据。',
+    mapRecordStatus: '历史地图状态', noMappedDeployment: '未部署（暂无符合条件的历史区域）',
     shipOnMap: '查看该舰历史', translationPending: '中文译名待核实',
     deployment: '已结束部署', maintenance: '历史维护', overhaul: '大修里程碑', exercise: '历史演训',
     ceremony: '历史典礼', portVisit: '历史访问', transition: '历史换舰交接'
@@ -76,6 +77,7 @@ const publicCopy = {
     affiliation: 'Public administrative affiliation', deploymentPeriod: 'Completed deployment dates',
     noMapRegions: 'There are no sourced map regions for these filters.', regionCount: (count) => `${count} historical records`,
     detailNote: 'Expand the evidence for individual fields.',
+    mapRecordStatus: 'Historical map status', noMappedDeployment: 'Not mapped (no eligible historical region)',
     shipOnMap: 'View ship history', translationPending: 'Chinese name pending verification',
     deployment: 'Completed deployment', maintenance: 'Historical maintenance', overhaul: 'Overhaul milestone', exercise: 'Historical exercise',
     ceremony: 'Historical ceremony', portVisit: 'Historical port call', transition: 'Historical carrier handover'
@@ -210,6 +212,10 @@ function renderDetail(ship) {
     ['commissioned', time(ship.commissioned)],
     ...(demoMode ? [['status', statusPill(ship.demoStatus)], ['demoDate', time(fleetData.demoStatusDate)]] : [])
   ];
+  if (!demoMode && allHistory && !failedDatasets.has('history-regions') && !failedDatasets.has('sources') &&
+      !allHistory.some((record) => record.hull === ship.hull && hasMapEvidence(record, regionCatalogue, historySources))) {
+    particulars.push(['mapRecordStatus', t('noMappedDeployment')]);
+  }
   select('#ship-detail').innerHTML = `
     <div class="hull">${escapeHtml(ship.hull)}</div>
     <h2 id="detail-title">${shipName(ship, language)}</h2>

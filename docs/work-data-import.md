@@ -2,6 +2,8 @@
 
 Work 交付的 JSON 或 Excel 是待审数据包。把文件交给 Codex 或有仓库权限的审核者。现有的 RSS 和 GitHub Actions 候选审核流程继续运行，两条流程都由人工确认原文。
 
+日常 JSON 候选包可在 GitHub 上完成校验、审批和入库。本文也提供本地验证、离线导入和回退命令。[Work 与 GitHub 日常维护](work-github-maintenance.md)
+
 ## 导入新数据
 
 1. 在当前开发分支保存或下载 Work 的交付包。优先用 JSON，Python 标准库可直接读取。选择 XLSX 时，维护环境需要 `openpyxl==3.1.5`。空白模板用于填写，校验器会拒绝没有记录的交换包。

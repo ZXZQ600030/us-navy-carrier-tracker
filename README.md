@@ -56,6 +56,7 @@ GitHub Pages 继续直接使用仓库中的 `index.html` 和 JSON。若某个外
 - [数据库接口说明书](docs/work-data-interface.md)与 [Work 标准研究任务](docs/work-research-task.md)
 - [JSON 模板](templates/data-import.json)与 [Excel 模板](templates/data-import.xlsx)
 - [数据验证、导入及回退操作说明](docs/work-data-import.md)
+- [Work 与 GitHub 日常维护](docs/work-github-maintenance.md)
 
 ## 云端资料归档
 

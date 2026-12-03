@@ -78,10 +78,17 @@ def parse_excel(path, schema):
         workbook.close()
 
 
+def unique_json_keys(pairs):
+    values = dict(pairs)
+    require(len(values) == len(pairs), "duplicate JSON key")
+    return values
+
+
 def load_exchange(path):
     schema = read_json(ROOT / "templates/data-import.json")
     require(path.suffix.lower() in (".json", ".xlsx"), "expected a .json or .xlsx exchange file")
-    packet = parse_excel(path, schema) if path.suffix.lower() == ".xlsx" else read_json(path)
+    packet = (parse_excel(path, schema) if path.suffix.lower() == ".xlsx" else
+              json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_json_keys))
     require(isinstance(packet, dict) and set(packet) == set(schema) and type(packet["schemaVersion"]) is int
             and packet["schemaVersion"] == 2, "expected the version 2 exchange envelope")
     for section in SHEETS:
@@ -90,6 +97,8 @@ def load_exchange(path):
         normalized = []
         for row in rows:
             require(isinstance(row, dict) and set(row) == set(schema[section][0]), f"{section} has invalid columns")
+            require(all(value is None or isinstance(value, str) for value in row.values()),
+                    f"{section} values must be text or null")
             row = {key: (value.strip() or None) if isinstance(value, str) else value for key, value in row.items()}
             if all(value is None for key, value in row.items() if key != "reviewState") and row["reviewState"] in (None, "pending"):
                 continue
