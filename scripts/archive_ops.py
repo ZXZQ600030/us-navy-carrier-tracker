@@ -30,7 +30,9 @@ REGIONS = {
     "indian-ocean": {"zh": "印度洋", "en": "Indian Ocean"},
 }
 RECORD_KEYS = {"id", "hull", "title", "region", "eventDate", "eventEndDate", "reportDate",
-               "sourceId", "originalUrl", "verification"}
+               "sourceId", "originalUrl", "verification", "activityType", "mapRegionId", "administrativeAffiliation"}
+
+ACTIVITY_TYPES = {"deployment", "maintenance", "overhaul", "exercise", "ceremony", "portVisit", "transition"}
 
 
 def read_json(path):
@@ -197,17 +199,28 @@ def collect(queue, official, cutoff, get=None):
     return candidates, events
 
 
-def validate_database(database, now, source_ids):
+def validate_database(database, now, source_ids, map_regions=None):
     if database["schemaVersion"] != 1 or database["minimumDelayDays"] < 90:
         raise ValueError("unsupported schema or insufficient publication delay")
     cutoff = now - timedelta(days=database["minimumDelayDays"])
     ids, urls = set(), set()
+    if map_regions is None:
+        map_regions = read_json(ROOT / "data" / "history-regions.json")
     for record in database["records"]:
         if set(record) - RECORD_KEYS or record["sourceId"] not in source_ids:
             raise ValueError("unexpected history fields or unknown source")
+        if ("activityType" in record and record["activityType"] not in ACTIVITY_TYPES
+                or "mapRegionId" in record and record["mapRegionId"] not in map_regions):
+            raise ValueError("unexpected historical activity type or map region")
         if any(not isinstance(record[key].get(lang), str) or not record[key][lang].strip()
                for key in ("title", "region") for lang in ("zh", "en")):
             raise ValueError("historical records require bilingual titles and broad regions")
+        affiliation = record.get("administrativeAffiliation")
+        if affiliation is not None:
+            if set(affiliation) != {"zh", "en", "sourceUrl"} or any(
+                    not isinstance(affiliation[lang], str) or not affiliation[lang].strip() for lang in ("zh", "en")):
+                raise ValueError("administrative affiliation requires bilingual text and a source")
+            canonical_url(affiliation["sourceUrl"])
         url = canonical_url(record["originalUrl"])
         if record["id"] in ids or url in urls:
             raise ValueError("duplicate public record id or URL")

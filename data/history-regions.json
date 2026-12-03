@@ -1,0 +1,10 @@
+{
+  "western-north-atlantic": {"name":{"zh":"北大西洋西部","en":"Western North Atlantic"},"bounds":[[26,-78],[51,-49]]},
+  "central-pacific": {"name":{"zh":"中太平洋","en":"Central Pacific"},"bounds":[[11,-172],[31,-140]]},
+  "eastern-pacific-coast": {"name":{"zh":"东太平洋沿岸","en":"Eastern Pacific coast"},"bounds":[[23,-131],[41,-109]]},
+  "western-pacific": {"name":{"zh":"西太平洋","en":"Western Pacific"},"bounds":[[6,128],[41,158]]},
+  "mediterranean": {"name":{"zh":"地中海","en":"Mediterranean Sea"},"bounds":[[29,-7],[47,36]]},
+  "north-atlantic": {"name":{"zh":"北大西洋","en":"North Atlantic"},"bounds":[[35,-48],[62,-15]]},
+  "red-sea-region": {"name":{"zh":"红海及邻近海域","en":"Red Sea and adjacent waters"},"bounds":[[8,29],[33,52]]},
+  "pacific-northwest-coast": {"name":{"zh":"美国西北太平洋沿岸","en":"Pacific Northwest coast"},"bounds":[[41,-134],[53,-120]]}
+}

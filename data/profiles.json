@@ -36,6 +36,14 @@
           "zh": "HII 公告记载 CVN-79 当时达成预验收，正式交付及服役须另行核对。",
           "en": "HII reported preliminary acceptance of CVN-79 on this date. Formal delivery and commissioning require separate evidence."
         }
+      },
+      {
+        "date": "2026-11-09",
+        "url": "https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators",
+        "label": {
+          "zh": "海军报道确认尼米兹号于该日仍在执行服役职责；结论只适用于该舰及报道时点。",
+          "en": "The Navy confirms Nimitz was performing fleet duties on this date. This evidence applies to one ship and its source date."
+        }
       }
     ]
   },
@@ -46,32 +54,41 @@
         "hull": {
           "value": "CVN-68",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 68 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1975-05-03",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.dvidshub.net/news/559617/uss-nimitz-conducts-milestone-departure-naval-base-kitsap"
           ],
-          "asOf": "2026-03-07"
+          "asOf": "2026-03-07",
+          "evidenceNote": "2025年版印刷页88，CVN 68 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
@@ -87,33 +104,43 @@
           "asOf": "2026-11-09"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
-          "attemptedAt": "2026-12-02",
-          "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
-        },
-        "nameZh": {
-          "value": "尼米兹号",
-          "state": "pending",
-          "verifiedAt": null,
-          "attemptedAt": "2026-12-02",
-          "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
-        },
-        "nameEn": {
-          "value": "USS Nimitz",
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
           "state": "verified",
           "verifiedAt": "2026-12-02",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.dvidshub.net/news/578957/nimitz-trains-new-returning-naval-aviators",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-11-09"
+        },
+        "nameZh": {
+          "value": "尼米兹号",
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://news.cntv.cn/military/20110720/110122.shtml"
+          ],
+          "asOf": "2011-07-20",
+          "evidenceNote": "美国段舷号与中文简称对照，仅用于 CVN-68 译名。 对应“尼米兹”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
+        },
+        "nameEn": {
+          "value": "USS Nimitz",
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
+          "attemptedAt": "2026-12-02",
+          "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/559617/uss-nimitz-conducts-milestone-departure-naval-base-kitsap"
           ],
-          "asOf": "2026-03-07"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -123,32 +150,41 @@
         "hull": {
           "value": "CVN-69",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 69 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1977-10-18",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/69.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 69 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
@@ -156,41 +192,56 @@
             "en": "Norfolk, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2021/07/18/ike-is-back-eisenhower-carrier-strike-group-wraps-up-back-to-back-deployments"
           ],
-          "asOf": "2021-07-18"
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS Dwight D. Eisenhower 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_69.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Dwight D. Eisenhower 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "德怀特·D·艾森豪威尔号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/mil/2024-03/18/c_1212342643.htm"
+          ],
+          "asOf": "2024-03-18",
+          "evidenceNote": "首段舰名及中间首字母 D。 对应“德怀特·D·艾森豪威尔”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Dwight D. Eisenhower",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2024/07/20/carrier-dwight-d-eisenhower-returns-home-following-seven-month-fight-with-houthi-drones-missiles"
           ],
-          "asOf": "2024-07-20"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -200,74 +251,97 @@
         "hull": {
           "value": "CVN-70",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 70 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1982-03-13",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/70.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 70 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
-            "zh": "圣迭戈，美国",
-            "en": "San Diego, USA"
+            "zh": "北岛海军航空站，美国",
+            "en": "Naval Air Station North Island, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.dvidshub.net/news/545615/carl-vinson-carrier-strike-group-returns-9-month-deployment"
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html"
           ],
-          "asOf": "2025-08-14"
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS Carl Vinson 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_70.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Carl Vinson 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "卡尔·文森号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://news.cctv.com/2025/03/02/ARTIw8pBC91ZuoYXB0JFK2qw250302.shtml"
+          ],
+          "asOf": "2025-03-02",
+          "evidenceNote": "标题、首段均给出中文全称。 对应“卡尔·文森”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Carl Vinson",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/545615/carl-vinson-carrier-strike-group-returns-9-month-deployment"
           ],
-          "asOf": "2025-08-14"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -277,74 +351,97 @@
         "hull": {
           "value": "CVN-71",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 71 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1986-10-25",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/71.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 71 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
-            "zh": "圣迭戈，美国",
-            "en": "San Diego, USA"
+            "zh": "北岛海军航空站，美国",
+            "en": "Naval Air Station North Island, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east"
+            "https://www.dvidshub.net/image/9949867/cvn71-fy27-chief-pinning-ceremony"
           ],
-          "asOf": "2024-10-15"
+          "asOf": "2026-09-18",
+          "evidenceNote": "图注将北岛海军航空站列为该舰当时在圣迭戈的母港设施。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_71.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Theodore Roosevelt 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "西奥多·罗斯福号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/milpro/20240826/e27bf6f0b71e471bafb4c4f3d6f522c5/c.html"
+          ],
+          "asOf": "2024-08-26",
+          "evidenceNote": "文末同时列出 CVN-71 与 CVN-72 对应译名。 对应“西奥多·罗斯福”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Theodore Roosevelt",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2024/10/15/uss-theodore-roosevelt-returns-to-san-diego-following-deployment-to-indo-pacific-middle-east"
           ],
-          "asOf": "2024-10-15"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -354,74 +451,97 @@
         "hull": {
           "value": "CVN-72",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 72 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1989-11-11",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/72.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 72 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
-            "zh": "圣迭戈，美国",
-            "en": "San Diego, USA"
+            "zh": "北岛海军航空站，美国",
+            "en": "Naval Air Station North Island, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://news.usni.org/2025/12/29/usni-news-fleet-and-marine-tracker-dec-29-2025"
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html"
           ],
-          "asOf": "2025-12-29"
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS Abraham Lincoln 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_72.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Abraham Lincoln 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "亚伯拉罕·林肯号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/milpro/20240826/e27bf6f0b71e471bafb4c4f3d6f522c5/c.html"
+          ],
+          "asOf": "2024-08-26",
+          "evidenceNote": "文末同时列出 CVN-71 与 CVN-72 对应译名。 对应“亚伯拉罕·林肯”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Abraham Lincoln",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2024/12/20/abraham-lincoln-carrier-strike-group-back-home-after-pacific-middle-east-deployment"
           ],
-          "asOf": "2024-12-20"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -431,73 +551,99 @@
         "hull": {
           "value": "CVN-73",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 73 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1992-07-04",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/73.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 73 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
             "zh": "横须贺，日本",
             "en": "Yokosuka, Japan"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://news.usni.org/2024/11/22/carrier-uss-george-washington-returns-to-japan",
+            "https://www.navsource.net/archives/02/73.htm"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS George Washington 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_73.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS George Washington 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "乔治·华盛顿号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/milpro/20241125/f9e166ba5b1b4c72a357dbfa70450754/c.html"
+          ],
+          "asOf": "2024-11-25",
+          "evidenceNote": "首段和回顾2015年接替的段落区分 CVN-73 与 CVN-76。 对应“乔治·华盛顿”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS George Washington",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2024/07/25/uss-ronald-reagan-uss-george-washington-begin-carrier-hull-swap-in-san-diego"
           ],
-          "asOf": "2024-07-25"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -507,73 +653,98 @@
         "hull": {
           "value": "CVN-74",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 74 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1995-12-09",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/74.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 74 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
             "zh": "诺福克，美国",
             "en": "Norfolk, USA"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.navsource.net/archives/02/74.htm"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS John C. Stennis 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_74.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS John C. Stennis 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "约翰·C·斯坦尼斯号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.chinanews.com/gj/2016/03-23/7808190.shtml"
+          ],
+          "asOf": "2016-03-23",
+          "evidenceNote": "釜山图片说明明确使用带 C 的译名。 对应“约翰·C·斯坦尼斯”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS John C. Stennis",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/147498/dpia-complete-stennis-looks-ahead"
           ],
-          "asOf": "2014-11-10"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -583,73 +754,97 @@
         "hull": {
           "value": "CVN-75",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 75 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "1998-07-25",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.dvidshub.net/news/576120/uss-harry-s-truman-departs-norfolk-begins-move-newport-news-rcoh"
           ],
-          "asOf": "2026-10-01"
+          "asOf": "2026-10-01",
+          "evidenceNote": "2025年版印刷页88，CVN 75 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
             "zh": "诺福克，美国",
             "en": "Norfolk, USA"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML"
-          ]
+            "https://www.stripes.com/branches/navy/2026-10-01/uss-harry-s-truman-complex-overhaul-23027978.html"
+          ],
+          "asOf": "2026-10-01",
+          "evidenceNote": "10月1日报道追述9月30日由诺福克母港转至船厂。海军2025年6月1日返港通稿也明确诺福克为母港。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_75.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Harry S. Truman 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "哈里·S·杜鲁门号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.chinanews.com/mil/2013/09-03/5236713.shtml"
+          ],
+          "asOf": "2013-09-03",
+          "evidenceNote": "“尼米兹”号交接段落写出带 S 的杜鲁门号译名。 对应“哈里·S·杜鲁门”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Harry S. Truman",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/576120/uss-harry-s-truman-departs-norfolk-begins-move-newport-news-rcoh"
           ],
-          "asOf": "2026-10-01"
+          "asOf": "2026-10-01",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -659,73 +854,98 @@
         "hull": {
           "value": "CVN-76",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 76 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "2003-07-12",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/76.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 76 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
-            "zh": "布雷默顿，美国",
-            "en": "Bremerton, USA"
+            "zh": "基萨普海军基地，美国",
+            "en": "Naval Base Kitsap, USA"
           },
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.navsource.net/archives/02/76.htm"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS Ronald Reagan 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_76.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Ronald Reagan 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "罗纳德·里根号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/milpro/20241125/f9e166ba5b1b4c72a357dbfa70450754/c.html"
+          ],
+          "asOf": "2024-11-25",
+          "evidenceNote": "首段和回顾2015年接替的段落区分 CVN-73 与 CVN-76。 对应“罗纳德·里根”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Ronald Reagan",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2024/07/25/uss-ronald-reagan-uss-george-washington-begin-carrier-hull-swap-in-san-diego"
           ],
-          "asOf": "2024-07-25"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -735,32 +955,41 @@
         "hull": {
           "value": "CVN-77",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "nimitz",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 77 行 Class 栏为 68；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "2009-01-10",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.navsource.net/archives/02/77.htm"
           ],
-          "asOf": null
+          "asOf": null,
+          "evidenceNote": "2025年版印刷页88，CVN 77 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
@@ -768,41 +997,56 @@
             "en": "Norfolk, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2023/04/24/carrier-uss-george-h-w-bush-returns-from-8-month-mediterranean-deployment"
           ],
-          "asOf": "2023-04-24"
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS George H.W. Bush 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_77.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS George H.W. Bush 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "乔治·H·W·布什号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://www.news.cn/world/20260401/18d6a28a2bc847bdb7d6e8b8bdc7b7fe/c.html"
+          ],
+          "asOf": "2026-04-01",
+          "evidenceNote": "导语给出 H、W 两个中间首字母。 对应“乔治·H·W·布什”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS George H.W. Bush",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://news.usni.org/2023/04/24/carrier-uss-george-h-w-bush-returns-from-8-month-mediterranean-deployment"
           ],
-          "asOf": "2023-04-24"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     },
@@ -812,32 +1056,41 @@
         "hull": {
           "value": "CVN-78",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "原 S01 返回 503。美国海军核动力计划/美国能源部 2025 年鉴印刷页88对应行明示 Hull Nr.。年份已知，出版日留空。",
+          "reviewer": "ZXZQ600030"
         },
         "class": {
           "value": "ford",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 78 行 Class 栏为 78；按首舰对应舰级。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "commissioned": {
           "value": "2017-07-22",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf#page=94",
             "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
           ],
-          "asOf": "2025-12-04"
+          "asOf": "2025-12-04",
+          "evidenceNote": "2025年版印刷页88，CVN 78 行 Comm’d 栏。表内采用月/日/年。出版日未精确到日。",
+          "reviewer": "ZXZQ600030"
         },
         "homePort": {
           "value": {
@@ -845,43 +1098,80 @@
             "en": "Norfolk, USA"
           },
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/433992/gerald-r-ford-carrier-strike-group-returns-homeport-concluding-inaugural-deployment"
           ],
-          "asOf": "2022-11-26"
+          "asOf": "2026-03-09",
+          "evidenceNote": "2026年3月9日逐舰档案，USS Gerald R. Ford 小节的 Homeport 行。",
+          "reviewer": "ZXZQ600030"
         },
         "serviceStatus": {
-          "value": null,
-          "state": "pending",
-          "verifiedAt": null,
+          "value": {
+            "zh": "列入现役航母力量",
+            "en": "Listed in active carrier force"
+          },
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_78.HTML",
-            "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/"
-          ]
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
+            "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf"
+          ],
+          "asOf": "2026-03-09",
+          "evidenceNote": "3月9日导语统计11艘，USS Gerald R. Ford 有独立舰名与 Commissioned 栏，另节列出 PCUs。结论限于该刊载日。",
+          "reviewer": "ZXZQ600030"
         },
         "nameZh": {
           "value": "杰拉尔德·R·福特号",
-          "state": "pending",
-          "verifiedAt": null,
+          "state": "verified",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
-            "https://raw.githubusercontent.com/ZXZQ600030/us-navy-carrier-tracker/796ee7f1ca5d7b0ba1a169b97ce40c9fdb1c8731/data/fleet.json"
-          ]
+            "https://news.cctv.com/2026/02/26/ARTILMBuTRxVFNc5vnUDaTbN260226.shtml"
+          ],
+          "asOf": "2026-02-26",
+          "evidenceNote": "首段给出带 R 的福特号译名。 对应“杰拉尔德·R·福特”号。只提取舰名。",
+          "reviewer": "ZXZQ600030"
         },
         "nameEn": {
           "value": "USS Gerald R. Ford",
           "state": "verified",
-          "verifiedAt": "2026-12-02",
+          "verifiedAt": "2026-12-03",
           "attemptedAt": "2026-12-02",
           "sourceUrls": [
+            "https://www.stripes.com/branches/navy/2026-03-09/where-are-the-11-us-navy-aircraft-carriers-21006519.html",
             "https://www.dvidshub.net/news/433992/gerald-r-ford-carrier-strike-group-returns-homeport-concluding-inaugural-deployment"
           ],
-          "asOf": "2022-11-26"
+          "asOf": "2026-03-09",
+          "evidenceNote": "原 S01 返回 503。2026-03-09《星条旗报》逐舰分节明示英文舰名，并与美国海军核动力计划年鉴印刷页88对齐。使用舰名的通用标点。",
+          "reviewer": "ZXZQ600030"
         }
       }
     }
-  ]
+  ],
+  "verifiedRoster": {
+    "asOf": "2025-12-04",
+    "verifiedAt": "2026-12-02",
+    "sourceUrl": "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.302.pdf",
+    "hulls": [
+      "CVN-68",
+      "CVN-69",
+      "CVN-70",
+      "CVN-71",
+      "CVN-72",
+      "CVN-73",
+      "CVN-74",
+      "CVN-75",
+      "CVN-76",
+      "CVN-77",
+      "CVN-78"
+    ],
+    "sourceDescription": {
+      "zh": "美国国会研究处 RS20643 固定版本",
+      "en": "Congressional Research Service RS20643, version 302"
+    }
+  }
 }

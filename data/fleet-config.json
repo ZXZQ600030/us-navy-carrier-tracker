@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "hulls": [
+    "CVN-68",
+    "CVN-69",
+    "CVN-70",
+    "CVN-71",
+    "CVN-72",
+    "CVN-73",
+    "CVN-74",
+    "CVN-75",
+    "CVN-76",
+    "CVN-77",
+    "CVN-78"
+  ],
+  "countEvidence": {
+    "asOf": "2026-11-01",
+    "reportDate": "2026-11-19",
+    "count": 11,
+    "sourceUrl": "https://www.cbo.gov/system/files/2026-11/62884-shipbuilding.pdf#page=11",
+    "table": "Table 3"
+  }
+}

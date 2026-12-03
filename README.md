@@ -1,49 +1,35 @@
 # US Navy Carrier Tracker
 
-美国海军航母公开资料研究仪表盘。默认中文，可切换英文。舰艇卡片、汇总表、模拟状态筛选与历史查询共用同一网页。地图支持拖动、缩放和区域聚焦，点击「重置视图」返回太平洋居中、欧亚大陆在左、美洲大陆在右的概览。
+美国海军航母公开资料研究网页。默认中文，可切换英文。保留中信证券 Logo、深色界面、太平洋居中地图和舰艇档案。
 
-## 数据口径
+| 前台模块 | 数据文件 | 更新方式 |
+| --- | --- | --- |
+| 基础舰艇数据库 | `data/base-fleet.json` | 固定保留 CVN-68 至 CVN-78。经所有者明确授权后单独更新。Excel 仅导出基础字段 |
+| USNI 周度研究摘要 | `data/weekly-summary.json` | Work 提供当期摘要，经 Actions 校验及所有者批准后整期替换 |
 
-2025-01-01 为舰艇档案底稿的历史快照日期。已补充部分字段的有效来源和原文日期，其余字段沿用底稿并标为待核实。当前正式现役名录、总数及各舰正式现役情况仍待核实。页面分别展示来源日期、核实日期和尝试日期，资料超过 365 天时会提示过期。
-
-地图的四个历史区域和卡片上的状态均为演示数据。历史查询默认显示经过核验且满足时滞的公开记录。可切换到独立的演示记录。「导出 Excel」下载完整舰艇档案、逐项核验记录、公开历史、演示记录及数据口径五张工作表，结果不受页面筛选影响。
-
-| 文件 | 用途 |
-| --- | --- |
-| `data/profiles.json` | 历史名录和逐字段来源、核验状态与日期，以及当前名录核验结果 |
-| `data/public-history.json` | 经公开发布的历史资料，按核验状态和时滞控制展示 |
-| `data/demo.json` | 演示状态和概略地图区域 |
-| `data/sources.json` | 来源和访问检查结果 |
-| `data/updates.json` | 数据更新日志 |
-
-历史记录字段及后续接入方案见[来源访问评估及维护说明](docs/source-access.md)。
+只有原始报告满足 90 天时滞且当期原文明确支持的宽泛区域才可在地图展示。初始数据没有获批周报，网页显示等待状态。旧历史活动数据和工具已 [封存](archive/v1.4/README.md)。
 
 ## 开发与验证
 
-网站使用 HTML、CSS、JavaScript、Leaflet 和 fflate，无需数据库、密钥、第三方地图服务或构建步骤。地图底图来自 Natural Earth 1:110m，经 world-atlas 转换；底图边界仅供地理参考。随项目提供的依赖附各自许可证。
-
-在仓库根目录启动本地服务，随后在运行服务的电脑上访问 `http://127.0.0.1:3000/`。
+网站使用静态 HTML、CSS、JavaScript、Leaflet 和 fflate。Natural Earth 地图底图和地区边界仅用于地理参考。运行站点和验收命令如下。
 
 ```sh
 python3 -m http.server 3000 --bind 127.0.0.1
+node --test
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+python3 -B scripts/weekly_summary.py check
 ```
 
-使用 Node.js 20 或以上运行测试。
+可生成带 Logo、底图及当前两套数据的离线 HTML。报道原文链接需要联网。
 
 ```sh
-node --test
+npm exec --yes --package=esbuild@0.27.3 -- node scripts/build-preview.mjs /tmp/carrier-tracker-preview.html
 ```
 
-## GitHub Pages 部署
+现有 GitHub Pages 从 `main` 根目录发布。经审核合并后由现有 Pages 配置自动构建。
 
-未来如需上线，审核并合并开发分支后，可在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，设置为默认分支和 **/ (root)**。本阶段未执行部署。
+## Work 交接
 
-## 云端资料归档
-
-GitHub Actions 提供只读采集、候选审核、运行日志和历史库回退稿。使用方法见[云端历史资料归档操作说明](docs/cloud-archive.md)。
-
-## 验收与交接
-
-- [待核实数据清单](docs/pending-verification.md)和[导入模板](templates/)
-- [日常维护操作手册](docs/cloud-archive.md)
-- [正式发布操作手册](docs/publish-guide.md)与[风险清单](docs/release-risks.md)
+- [周报 JSON 模板](templates/weekly-summary.json)
+- [Work 周报接口说明](docs/work-weekly-interface.md)
+- [周报校验、批准、发布及回退](docs/weekly-summary.md)

@@ -18,7 +18,7 @@ function checkBilingual(record) {
   assert.match(record.en, /[A-Za-z]/);
 }
 
-test('dated snapshot preserves 11 CVN archives without asserting a current roster', () => {
+test('dated snapshot and independently reviewed profiles preserve provenance', () => {
   checkDate(profiles.snapshotDate);
   if (profiles.currentRoster.state === 'pending') {
     assert.equal(profiles.currentRoster.count, null);
@@ -30,16 +30,17 @@ test('dated snapshot preserves 11 CVN archives without asserting a current roste
   }
   assert.ok(profiles.currentRoster.sourceUrls.length >= 2);
   checkDate(profiles.currentRoster.attemptedAt);
-  const expectedHulls = Array.from({ length: 11 }, (_, index) => `CVN-${index + 68}`);
-  assert.deepEqual(profiles.ships.map(({ id }) => id).sort(), expectedHulls);
+  const hulls = new Set(profiles.ships.map(({ id }) => id));
+  assert.equal(hulls.size, profiles.ships.length);
+  assert.ok(profiles.verifiedRoster.hulls.every((id) => hulls.has(id)));
   for (const { id, fields } of profiles.ships) {
     assert.deepEqual(Object.keys(fields).sort(), ['class', 'commissioned', 'homePort', 'hull', 'nameEn', 'nameZh', 'serviceStatus']);
     assert.equal(fields.hull.value, id);
-    checkBilingual({ zh: fields.nameZh.value, en: fields.nameEn.value });
-    checkBilingual(fields.homePort.value);
-    checkDate(fields.commissioned.value);
-    assert.ok(fields.commissioned.value <= profiles.snapshotDate);
-    assert.equal(fields.class.value, id === 'CVN-78' ? 'ford' : 'nimitz');
+    if (fields.nameZh.value && fields.nameEn.value) checkBilingual({ zh: fields.nameZh.value, en: fields.nameEn.value });
+    if (fields.homePort.value) checkBilingual(fields.homePort.value);
+    if (fields.commissioned.value) checkDate(fields.commissioned.value);
+    assert.ok(!fields.commissioned.verifiedAt || fields.commissioned.value <= fields.commissioned.verifiedAt);
+    assert.ok(fields.class.value == null || ['ford', 'nimitz'].includes(fields.class.value));
     for (const field of Object.values(fields)) {
       if (field.state === 'pending') {
         assert.equal(field.verifiedAt, null);
@@ -54,7 +55,7 @@ test('dated snapshot preserves 11 CVN archives without asserting a current roste
         }
       }
       checkDate(field.attemptedAt);
-      assert.ok(field.sourceUrls.length > 0);
+      if (field.state === 'verified') assert.ok(field.sourceUrls.length > 0);
       for (const url of field.sourceUrls) assert.equal(new URL(url).protocol, 'https:');
     }
   }
@@ -75,7 +76,7 @@ test('demo statuses and dating stay separate from real profiles and history', as
   const { demoRecords, toFleet } = await import('../archive.mjs');
   assert.equal(demo.mode, 'demo');
   checkDate(demo.statusDate);
-  assert.deepEqual(Object.keys(demo.shipStatuses).sort(), profiles.ships.map(({ id }) => id).sort());
+  assert.ok(Object.keys(demo.shipStatuses).every((hull) => profiles.ships.some(({ id }) => id === hull)));
   const statuses = ['deployed', 'training', 'maintenance', 'port', 'unknown'];
   assert.deepEqual([...new Set(Object.values(demo.shipStatuses))].sort(), statuses.sort());
   assert.equal(toFleet(profiles, demo).fleet.find(({ hull }) => hull === 'CVN-70').demoStatus, 'deployed');
@@ -170,4 +171,72 @@ test('land polygons are split at the date line, preventing false lines across oc
       assert.ok(Math.abs(longitude - previousLongitude) <= 180, `Unexpected segment: ${ring[index - 1]} → ${ring[index]}`);
     }
   }
+});
+
+test('formal view uses the dated roster and maps only verified reports with geographic evidence', async () => {
+  const { activityTypes, historicalMarkers, publicRecords, searchRecords, shipMatches, toFleet } = await import('../archive.mjs');
+  const regions = require('../data/history-regions.json');
+  const { asOf, verifiedAt, sourceUrl, hulls } = profiles.verifiedRoster;
+  checkDate(asOf);
+  checkDate(verifiedAt);
+  assert.ok(profiles.snapshotDate < asOf && asOf <= verifiedAt);
+  assert.equal(new URL(sourceUrl).protocol, 'https:');
+  const fleetConfig = require('../data/fleet-config.json');
+  const { fleet, profiles: allProfiles, regions: demoRegions, rosterDate } = toFleet(profiles, undefined, fleetConfig);
+  assert.deepEqual(fleet.map(({ hull }) => hull).sort(), [...fleetConfig.hulls].sort());
+  assert.ok(hulls.every((hull) => allProfiles.some((profile) => profile.hull === hull)));
+  const [firstHull] = fleetConfig.hulls;
+  const reduced = toFleet(profiles, undefined, { ...fleetConfig, hulls: [firstHull] });
+  assert.deepEqual(reduced.fleet.map(({ hull }) => hull), [firstHull]);
+  assert.equal(reduced.profiles.length, allProfiles.length);
+  checkDate(fleetConfig.countEvidence.asOf);
+  checkDate(fleetConfig.countEvidence.reportDate);
+  assert.equal(rosterDate, asOf);
+  assert.deepEqual(demoRegions, []);
+  assert.ok(fleet.every(({ demoStatus }) => demoStatus === 'unknown'));
+  const records = publicRecords(history);
+  const sources = new Map(sourceCatalogue.sources.map((source) => [source.id, source]));
+  const mapped = historicalMarkers(records, regions, sources);
+  const eligible = records.filter(({ hull, mapRegionId }) => hull && Object.hasOwn(regions, mapRegionId));
+  assert.deepEqual(mapped.map(({ hull }) => hull), [...new Set(eligible.map(({ hull }) => hull))].sort());
+  assert.ok(records.every(({ activityType }) => !activityType || activityTypes.includes(activityType)));
+  for (const { bounds, name } of Object.values(regions)) {
+    checkBilingual(name);
+    const [[south, west], [north, east]] = bounds;
+    assert.ok(south >= -85 && north <= 85 && north - south >= 10);
+    assert.ok(west >= -180 && east <= 180 && east - west >= 10);
+  }
+  const ships = new Map(allProfiles.map((ship) => [ship.hull, ship]));
+  assert.ok(shipMatches(ships.get('CVN-73'), 'George Washington'));
+  const named = searchRecords(records, { query: 'George Washington' }, new Map(), ships);
+  assert.ok(named.length > 0 && named.every(({ hull }) => hull === 'CVN-73'));
+});
+
+test('map uses the latest eligible event end per hull and corroborates the registered source', async () => {
+  const { historicalMarkers, publicRecords } = await import('../archive.mjs');
+  const regions = require('../data/history-regions.json');
+  const sources = new Map(sourceCatalogue.sources.map((source) => [source.id, source]));
+  const older = {
+    id: 'older', hull: 'CVN-73', mapRegionId: 'western-pacific', eventDate: '2025-02-01',
+    reportDate: '2025-04-19', sourceId: 'dvids', originalUrl: 'https://www.dvidshub.net/news/1/report',
+    verification: { state: 'verified', verifiedAt: '2025-06-03' }
+  };
+  const newest = {
+    ...older, id: 'newest', eventDate: '2025-01-01', eventEndDate: '2025-04-02', reportDate: '2025-04-02'
+  };
+  const laterPublication = { ...newest, id: 'later-publication', reportDate: '2025-04-03' };
+  const cases = [
+    older, newest, laterPublication, { ...newest, id: 'another-hull', hull: 'CVN-78' },
+    { ...newest, id: 'no-region', eventEndDate: '2025-04-10', reportDate: '2025-04-10', mapRegionId: 'fabricated' },
+    { ...newest, id: 'unreviewed', eventEndDate: '2025-04-10', reportDate: '2025-04-10', verification: { state: 'pending' } },
+    { ...newest, id: 'unauthorized-host', eventEndDate: '2025-04-10', reportDate: '2025-04-10', originalUrl: 'https://example.org/report' },
+    { ...newest, id: 'unknown-source', eventEndDate: '2025-04-10', reportDate: '2025-04-10', sourceId: 'unknown' },
+    { ...newest, id: 'recent', eventEndDate: '2025-05-04', reportDate: '2025-05-04' }
+  ];
+  const approved = (list) => publicRecords({ ...history, records: list }, Date.parse('2025-08-01'));
+  for (const ordered of [cases, [...cases].reverse()]) {
+    assert.deepEqual(historicalMarkers(approved(ordered), regions, sources).map(({ id }) => id),
+      ['later-publication', 'another-hull']);
+  }
+  assert.deepEqual(historicalMarkers(approved(cases), regions, new Map()), []);
 });

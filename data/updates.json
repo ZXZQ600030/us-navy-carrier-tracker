@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "work-import-c69e4cd32d525b50-2026-12-03",
+      "date": "2026-12-03",
+      "type": "data",
+      "state": "completed",
+      "sourceIds": [],
+      "summary": {
+        "zh": "导入已审核的研究资料",
+        "en": "Imported reviewed research data"
+      }
+    },
+    {
+      "id": "v1.1-verified-baseline",
+      "date": "2026-12-02",
+      "type": "verification",
+      "state": "completed",
+      "sourceIds": [
+        "crs",
+        "dvids",
+        "hii",
+        "navsource",
+        "usni"
+      ],
+      "summary": {
+        "zh": "以 CRS 有日期的名录更新首页口径，补录历史事件，并把有地理依据的历史记录连接至地图。",
+        "en": "Updated the homepage baseline using the dated CRS roster, added historical events, and mapped records with geographic evidence."
+      }
+    },
+    {
       "id": "phase5-public-history",
       "date": "2026-12-02",
       "type": "verification",
